@@ -6,11 +6,11 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v3">
-<link rel="manifest" href="manifest.webmanifest?v=3">
+<meta name="app-version" content="v4">
+<link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png">
-<title>五行部位・身體與情志對治</title>
+<title>五行部位・情緒消解與身體對照</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@ body{
   margin:0;
   background:#f4efe5;
   background-image:
-    radial-gradient(circle at 12% 6%, rgba(255,254,250,.95), transparent 46%),
+    radial-gradient(circle at 12% 6%, rgba(255,254,250,.96), transparent 46%),
     radial-gradient(circle at 88% 92%, rgba(226,214,194,.42), transparent 50%),
     linear-gradient(180deg,#f8f4ec 0%,#ede4d4 100%);
   background-attachment:fixed;
@@ -46,29 +46,28 @@ body{
   font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   font-size:17.5px;
   line-height:1.65;
-  padding:14px 12px max(36px,env(safe-area-inset-bottom));
+  padding:12px 12px max(36px,env(safe-area-inset-bottom));
 }
-@media(min-width:900px){body{font-size:18.5px;padding:22px 24px 56px}}
-.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+@media(min-width:900px){body{font-size:18.5px;padding:20px 24px 56px}}
+.wrap{max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 
 /* Header */
 .hero{
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 14px;
-  padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:18px;
-  box-shadow:0 6px 20px rgba(64,49,28,.07);
+  padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 4px 16px rgba(64,49,28,.06);
 }
 .hero-left{display:flex;align-items:center;gap:12px;min-width:0}
-.hero-ic{width:46px;height:46px;border-radius:12px;flex:0 0 46px;box-shadow:0 3px 10px rgba(43,35,29,.18);display:block;object-fit:cover;background:#f5efe2}
-.hero-title{margin:0;font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:1.55rem;line-height:1.2;font-weight:900;letter-spacing:.05em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hero-ic{width:44px;height:44px;border-radius:12px;flex:0 0 44px;box-shadow:0 3px 10px rgba(43,35,29,.18);display:block;object-fit:cover;background:#f5efe2}
+.hero-title{margin:0;font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:1.48rem;line-height:1.2;font-weight:900;letter-spacing:.05em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .hero-title .g{color:var(--jade)}
 .hero-title .r{color:#8f161b}
 .ver-pill{font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;background:#f2e6d6;color:#8f161b;border:1px solid #dfc5b8;font-family:ui-monospace,Consolas,sans-serif}
-.hero-sub{margin:3px 0 0;font-size:.88em;color:var(--mut)}
-.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.hero-sub{margin:2px 0 0;font-size:.86em;color:var(--mut)}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
-  min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line-strong);
-  background:var(--card);color:var(--ink);font:inherit;font-size:.92em;font-weight:800;cursor:pointer;white-space:nowrap;
+  min-height:40px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line-strong);
+  background:var(--card);color:var(--ink);font:inherit;font-size:.9em;font-weight:800;cursor:pointer;white-space:nowrap;
 }
 .btn:hover{background:var(--tray)}
 .btn-primary{background:linear-gradient(180deg,#276354 0%,#1a473c 100%);border-color:#15382f;color:#fff}
@@ -77,50 +76,140 @@ body{
 /* Cards */
 .card{
   background:var(--card);border:1px solid var(--line);border-radius:18px;
-  padding:16px 18px;box-shadow:0 6px 22px rgba(64,49,28,.06);
+  padding:16px 18px;box-shadow:0 6px 20px rgba(64,49,28,.06);
 }
 @media(min-width:900px){.card{padding:20px 22px}}
 .card-hd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #eae2d4}
-.card-hd h2{margin:0;font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:1.22rem;color:var(--ink);border-left:4px solid #8f161b;padding-left:10px;line-height:1.3}
+.card-hd h2{margin:0;font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:1.2rem;color:var(--ink);border-left:4px solid #8f161b;padding-left:10px;line-height:1.3}
 .hint{margin:0 0 10px;font-size:.9em;color:var(--mut)}
 
-/* Search & Quick Chips */
-.search-row{display:flex;gap:8px;align-items:center;margin-bottom:10px}
-.search-row input{
-  flex:1;min-width:0;min-height:46px;padding:8px 14px;border-radius:12px;
-  border:2px solid #d5c7b0;background:#fff;color:var(--ink);font:inherit;font-weight:700;
+/* Step-1 Guided Mood Picker (Hero Choice) */
+.guide-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.guide-q{margin:0;font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:1.26rem;font-weight:900;color:var(--ink);display:flex;align-items:center;gap:8px}
+.guide-step{display:inline-flex;align-items:center;justify-content:center;padding:2px 10px;border-radius:999px;background:#8f161b;color:#fff;font-family:"Noto Sans TC",sans-serif;font-size:.74em;font-weight:900;white-space:nowrap}
+.mood-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+@media(max-width:860px){.mood-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.mood-grid{gap:7px}}
+.mood-btn{
+  text-align:left;border:2px solid #dfd5c3;border-radius:15px;padding:11px 12px;
+  background:#faf6ee;color:var(--ink);cursor:pointer;font:inherit;
+  display:flex;flex-direction:column;gap:3px;transition:all .15s;position:relative;
 }
-.search-row input:focus{outline:none;border-color:var(--jade2);box-shadow:0 0 0 3px rgba(39,99,84,.16)}
-.search-row input::placeholder{color:#8a7e6e;font-weight:400;font-size:.92em}
-.chip-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
-.chip-line:last-child{margin-bottom:0}
-.chip-lbl{font-size:.86em;font-weight:800;color:var(--mut);white-space:nowrap;margin-right:2px}
-.chip{
-  display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:4px 13px;
-  border-radius:999px;border:1.5px solid #d8ccb8;background:#faf6ee;color:#3d352d;
-  font:inherit;font-size:.92em;font-weight:800;cursor:pointer;white-space:nowrap;transition:all .14s;
-}
-.chip:hover{border-color:var(--jade2);color:var(--jade)}
-.chip.on{background:linear-gradient(180deg,#276354 0%,#1a473c 100%);border-color:#15382f;color:#fff;box-shadow:0 2px 8px rgba(26,71,60,.25)}
+.mood-btn:hover{border-color:var(--jade2);background:#fff;transform:translateY(-1px)}
+.mood-btn .m-top{display:flex;align-items:center;gap:6px;font-size:1.02em;font-weight:900;line-height:1.25}
+.mood-btn .m-ico{font-size:1.25em;line-height:1}
+.mood-btn .m-sub{font-size:.78em;color:var(--mut);line-height:1.35;font-weight:700}
+.mood-btn .m-el{margin-top:4px;display:inline-flex;align-self:flex-start;padding:1px 8px;border-radius:999px;font-size:.74em;font-weight:900;color:#fff}
+.mood-btn.wood .m-el{background:#4d8f3b}
+.mood-btn.fire .m-el{background:#c62828}
+.mood-btn.earth .m-el{background:#bd860a}
+.mood-btn.metal .m-el{background:#596573}
+.mood-btn.water .m-el{background:#232327}
+.mood-btn.on{background:#fff;box-shadow:0 6px 18px rgba(43,35,29,.14);transform:translateY(-2px)}
+.mood-btn.wood.on{border-color:#4d8f3b;background:#f3faf0}
+.mood-btn.fire.on{border-color:#c62828;background:#fdf3f2}
+.mood-btn.earth.on{border-color:#bd860a;background:#fdf8ea}
+.mood-btn.metal.on{border-color:#475569;background:#f4f6f8}
+.mood-btn.water.on{border-color:#232327;background:#f1f1f3}
 
-/* Element 5 Big Selector Tabs */
-.el-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:4px}
-@media(max-width:640px){.el-bar{gap:5px}}
-.el-btn{
-  border:2px solid transparent;border-radius:14px;padding:10px 6px;cursor:pointer;
-  font:inherit;font-weight:900;display:flex;flex-direction:column;align-items:center;gap:2px;
-  transition:transform .14s,box-shadow .14s,opacity .14s;opacity:.84;
+.search-bar{
+  margin-top:11px;padding-top:11px;border-top:1px dashed #e2d7c5;
+  display:flex;gap:8px;align-items:center;
 }
-.el-btn:hover{opacity:1;transform:translateY(-1px)}
-.el-btn.on{opacity:1;transform:translateY(-2px);box-shadow:0 6px 16px rgba(43,35,29,.2);border-color:#2b231d}
-.el-btn .big{font-size:1.25em;line-height:1.15}
-.el-btn .sm{font-size:.76em;font-weight:700;opacity:.92;white-space:nowrap}
-.el-btn.wood{background:#5a9a42;color:#fff}
-.el-btn.fire{background:#c62828;color:#fff}
-.el-btn.earth{background:#c48e0c;color:#fff}
-.el-btn.metal{background:#f3f1ec;color:#231e18;border-color:#cbc2b2}
-.el-btn.metal.on{border-color:#231e18;background:#fff}
-.el-btn.water{background:#232327;color:#fff}
+.search-bar input{
+  flex:1;min-width:0;min-height:42px;padding:7px 13px;border-radius:11px;
+  border:1.5px solid #d5c7b0;background:#fff;color:var(--ink);font:inherit;font-size:.94em;font-weight:700;
+}
+.search-bar input:focus{outline:none;border-color:var(--jade2);box-shadow:0 0 0 3px rgba(39,99,84,.15)}
+.search-bar input::placeholder{color:#8a7e6e;font-weight:400}
+
+/* Immediate Relief Action Card (Right Below Mood Picker!) */
+.relief-card{
+  border-radius:18px;overflow:hidden;background:#fffdf9;
+  border:2px solid var(--jade);box-shadow:0 8px 26px rgba(30,75,64,.12);
+}
+.relief-hd{
+  padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  color:#fff;font-weight:900;
+}
+.relief-card.wood .relief-hd{background:linear-gradient(135deg,#4b8b39 0%,#336625 100%)}
+.relief-card.fire .relief-hd{background:linear-gradient(135deg,#c62828 0%,#8f161b 100%)}
+.relief-card.earth .relief-hd{background:linear-gradient(135deg,#c48b0a 0%,#916404 100%)}
+.relief-card.metal .relief-hd{background:linear-gradient(135deg,#4e5c6b 0%,#333d47 100%)}
+.relief-card.water .relief-hd{background:linear-gradient(135deg,#2a2c34 0%,#15161a 100%)}
+.relief-hd-main{font-size:1.18em;line-height:1.35}
+.relief-hd-sub{font-size:.82em;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.2);white-space:nowrap}
+
+.relief-body{padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+
+/* 3 Actionable Steps Right Up Front */
+.do-box{
+  background:#edf6f0;border:2px solid #9ec8ae;border-radius:15px;padding:14px 16px;
+}
+.do-title{margin:0 0 10px;font-size:1.08em;font-weight:900;color:#144636;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.do-pill{padding:2px 10px;border-radius:999px;background:#1e4b40;color:#fff;font-size:.78em;font-weight:800}
+.do-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:780px){.do-steps{grid-template-columns:1fr}}
+.do-step{
+  background:#fff;border:1.5px solid #c6dfd0;border-radius:13px;padding:11px 13px;
+  display:flex;flex-direction:column;gap:4px;
+}
+.do-step-hd{display:flex;align-items:center;gap:7px;font-weight:900;color:#174a3a;font-size:.98em}
+.do-num{
+  width:24px;height:24px;border-radius:999px;background:#1e4b40;color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:.82em;font-weight:900;flex:0 0 24px;
+}
+.do-step p{margin:0;font-size:.92em;color:#2c2620;line-height:1.58}
+
+/* Why & Body Summary Split */
+.info-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:780px){.info-2col{grid-template-columns:1fr}}
+.mini-box{border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:7px}
+.mini-box.hurt{background:#fdf2ef;border:1.5px solid #e6c0b6}
+.mini-box.feed{background:#fdf8ea;border:1.5px solid #e5cf99}
+.mini-box h3{margin:0;font-size:1em;font-weight:900}
+.mini-box.hurt h3{color:#8f161b}
+.mini-box.feed h3{color:#7c5203}
+.mini-box p{margin:0;font-size:.92em;line-height:1.6}
+.why-row{display:grid;grid-template-columns:148px minmax(0,1fr);gap:10px;align-items:center;background:#fff;border:1px solid rgba(43,35,29,.12);border-radius:11px;padding:8px}
+@media(max-width:480px){.why-row{grid-template-columns:1fr}}
+.why-row svg{width:100%;max-width:170px;height:auto;display:block;margin:0 auto;border-radius:8px}
+.sym-tags{display:flex;flex-wrap:wrap;gap:5px}
+.sym-tag{padding:2px 9px;border-radius:999px;background:#fff;border:1px solid #e2bfb5;color:#7a1c1f;font-size:.82em;font-weight:700}
+.parts-inline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+@media(max-width:560px){.parts-inline{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.p-chip{background:#fff;border:1px solid #e6c6bc;border-radius:10px;padding:6px 8px;text-align:center}
+.p-chip .k{display:block;font-size:.74em;color:var(--mut);font-weight:700}
+.p-chip .v{font-size:1em;font-weight:900;color:var(--ink)}
+
+/* Guided Next-Step Footer inside Relief Card */
+.next-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 14px;border-radius:12px;background:#faf6ee;border:1px dashed var(--line-strong);
+}
+.next-meta{font-size:.86em;color:var(--mut);font-weight:700}
+.next-btns{display:flex;flex-wrap:wrap;gap:7px}
+.next-btn{
+  min-height:36px;padding:4px 13px;border-radius:999px;border:1.5px solid var(--jade2);
+  background:#fff;color:var(--jade);font:inherit;font-size:.88em;font-weight:800;cursor:pointer;white-space:nowrap;
+}
+.next-btn:hover{background:#edf5f0}
+.empty-msg{padding:18px;border-radius:14px;background:#faf6ee;border:1.5px dashed var(--line-strong);text-align:center;color:var(--mut);font-weight:700}
+
+/* Clean Section Tabs Below */
+.sub-tabs{
+  display:flex;gap:6px;flex-wrap:wrap;
+  background:#e9e1d2;border:1px solid #dbd0bc;border-radius:14px;padding:5px;
+}
+.sub-tabs button{
+  flex:1 1 auto;min-height:42px;padding:6px 12px;border-radius:10px;border:1px solid transparent;
+  background:transparent;color:#4c4338;font:inherit;font-size:.94em;font-weight:800;cursor:pointer;white-space:nowrap;
+  transition:all .14s;
+}
+.sub-tabs button:hover{background:rgba(255,253,248,.65);color:var(--jade)}
+.sub-tabs button.on{background:linear-gradient(180deg,#276354 0%,#1a473c 100%);color:#fff;border-color:#15382f;box-shadow:0 3px 10px rgba(26,71,60,.24)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
 
 /* Visual Diagrams Grid */
 .vis-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:14px;align-items:stretch}
@@ -134,23 +223,19 @@ body{
 .vis-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.8em;color:var(--mut);font-weight:700}
 .vis-svg-wrap{width:100%;display:flex;align-items:center;justify-content:center;flex:1}
 .vis-svg-wrap svg{width:100%;height:auto;max-width:540px;display:block}
-.star-caption{
-  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-size:.88em;font-weight:800;
-  padding-top:4px;
-}
-.sc-pill{padding:4px 12px;border-radius:999px;line-height:1.45}
+.star-caption{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:.84em;font-weight:800;padding-top:4px}
+.sc-pill{padding:4px 11px;border-radius:999px;line-height:1.4}
 .sc-pill.cure{background:#fdf0ee;color:#8f161b;border:1px solid #e6c0b6}
 .sc-pill.feed{background:#e7f3ec;color:#174a3a;border:1px solid #b8d6c4}
 .sc-pill.out{background:#faf3e2;color:#7a4e06;border:1px solid #e6cb93}
 .seg-mini{display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;overflow:hidden;background:#fff}
-.seg-mini button{border:0;background:transparent;padding:4px 11px;font-size:.78em;font-weight:800;color:var(--mut);cursor:pointer;font-family:inherit;white-space:nowrap}
+.seg-mini button{border:0;background:transparent;padding:4px 10px;font-size:.78em;font-weight:800;color:var(--mut);cursor:pointer;font-family:inherit;white-space:nowrap}
 .seg-mini button.on{background:var(--jade);color:#fff}
 
 /* SVG interactive states */
 .svg-el{cursor:pointer;transition:opacity .18s}
 .svg-el.dim{opacity:.28}
-.svg-el.active{opacity:1}
-.svg-el:hover{opacity:1}
+.svg-el.active,.svg-el:hover{opacity:1}
 .callout-box{transition:stroke-width .15s,filter .15s}
 .svg-el.active .callout-box{stroke-width:2.6px;filter:drop-shadow(0 3px 6px rgba(43,35,29,.22))}
 .star-node{cursor:pointer;transition:opacity .18s}
@@ -163,45 +248,7 @@ body{
 .star-arrow.hi-feed{opacity:1;stroke-width:3.8}
 .star-arrow.hi-out{opacity:.82;stroke-width:2.8}
 
-/* Active Easy-Read Detail Card */
-.detail-wrap{display:flex;flex-direction:column;gap:12px}
-.detail-card{border:2px solid var(--line-strong);border-radius:18px;overflow:hidden;background:#fffdf9;box-shadow:0 4px 16px rgba(64,49,28,.08)}
-.detail-hd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:13px 18px;font-weight:900;font-size:1.18em}
-.detail-card.wood .detail-hd{background:#52943e;color:#fff}
-.detail-card.fire .detail-hd{background:#c62828;color:#fff}
-.detail-card.earth .detail-hd{background:#bf8909;color:#fff}
-.detail-card.metal .detail-hd{background:#ece9e1;color:#231e18;border-bottom:1px solid #d5ccbc}
-.detail-card.water .detail-hd{background:#232327;color:#fff}
-.hd-badge{font-size:.76em;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.22);font-weight:800;white-space:nowrap}
-.detail-card.metal .hd-badge{background:#fff;border:1px solid #cbc1af;color:#3f362c}
-.detail-body{padding:16px 18px;display:flex;flex-direction:column;gap:14px}
-
-.step-title{display:flex;align-items:center;gap:8px;font-size:1.02em;font-weight:900;color:var(--ink);margin:0 0 8px}
-.step-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:var(--jade);color:#fff;font-size:.82em;font-weight:900;flex:0 0 26px}
-.parts-4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-@media(max-width:680px){.parts-4{grid-template-columns:repeat(2,1fr)}}
-.part-tile{background:var(--tray);border:1px solid #e2d8c5;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
-.part-tile .k{font-size:.8em;font-weight:800;color:var(--mut)}
-.part-tile .v{font-size:1.12em;font-weight:900;color:var(--ink)}
-.part-tile .sub{font-size:.82em;color:var(--mut)}
-
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:760px){.two-col{grid-template-columns:1fr}}
-.box-hurt{background:#fdf2ef;border:1.5px solid #e6c0b6;border-radius:14px;padding:14px 16px}
-.box-hurt .step-num{background:#a62429}
-.box-hurt h3{margin:0 0 6px;font-size:1.06em;color:#8f161b}
-.box-cure{background:#edf5f0;border:1.5px solid #b9d5c3;border-radius:14px;padding:14px 16px}
-.box-cure h3{margin:0 0 6px;font-size:1.06em;color:#174a3a}
-.box-feed{background:#fdf8ea;border:1.5px solid #e5cf99;border-radius:14px;padding:14px 16px}
-.box-feed .step-num{background:#b57c08}
-.box-feed .cure-rule-pill{background:#9c6b06}
-.box-feed .why-inline{border-color:#e5d1a0}
-.box-feed .why-inline .why-cap b{color:#7c5203}
-.sub-rel-bar{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(43,35,29,.18);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:.88em;color:#4a4035}
-.mini-jump{border:1px solid var(--line-strong);background:#fff;color:var(--ink);border-radius:999px;padding:3px 11px;font:inherit;font-size:.92em;font-weight:800;cursor:pointer;white-space:nowrap}
-.mini-jump:hover{background:var(--tray);border-color:var(--jade2);color:var(--jade)}
-
-/* Interactive 2-Element Relation Checker */
+/* 2-Element Checker & Why Grid */
 .pair-box{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
 .pair-group{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .pair-lbl{font-size:.88em;font-weight:800;color:var(--mut)}
@@ -216,33 +263,22 @@ body{
 .pair-btn.on.metal{background:#475569;border-color:#1e293b;color:#fff}
 .pair-btn.on.water{background:#232327;border-color:#000;color:#fff}
 .pair-vs{font-weight:900;color:#8f161b;font-size:1.05em;padding:0 2px}
-.pair-res{display:grid;grid-template-columns:210px minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:#faf6ee;border:1.5px solid #dfd5c3}
+.pair-res{display:grid;grid-template-columns:210px minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:#faf6ee;border:1.5px solid #dfd5c3;margin-bottom:16px}
 @media(max-width:680px){.pair-res{grid-template-columns:1fr}}
 .pair-res.is-ke{background:#fdf4f2;border-color:#e5bfb5}
 .pair-res.is-sheng{background:#eff7f2;border-color:#bad6c4}
 .pair-res svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto;border-radius:10px;border:1px solid rgba(43,35,29,.1)}
 .pair-res-hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
-.pair-badge{padding:3px 12px;border-radius:999px;font-size:.86em;font-weight:900;color:#fff}
+.pair-badge{padding:3px 12px;border-radius:999px;font-size:.84em;font-weight:900;color:#fff}
 .pair-badge.ke{background:#a62429}
 .pair-badge.sheng{background:#1e4b40}
 .pair-badge.same{background:#7a6242}
-.pair-res-title{font-size:1.12em;font-weight:900;color:var(--ink)}
+.pair-res-title{font-size:1.1em;font-weight:900;color:var(--ink)}
 .pair-res-txt{margin:4px 0;font-size:.94em;line-height:1.68;color:#2c2620}
-.easy-list{margin:6px 0 0;padding-left:1.25em;line-height:1.72}
-.easy-list li{margin:4px 0}
-.sym-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.sym-tag{padding:3px 10px;border-radius:999px;background:#fff;border:1px solid #e2bfb5;color:#7a1c1f;font-size:.84em;font-weight:700}
-.cure-rule-pill{display:inline-block;margin:2px 0 6px;padding:3px 11px;border-radius:999px;background:#1e4b40;color:#fff;font-size:.86em;font-weight:800}
-.why-inline{display:grid;grid-template-columns:168px minmax(0,1fr);gap:10px;align-items:center;margin:8px 0;padding:8px 10px;border-radius:12px;background:#fff;border:1px solid #cde0d3}
-@media(max-width:560px){.why-inline{grid-template-columns:1fr}}
-.why-inline svg{width:100%;max-width:190px;height:auto;display:block;margin:0 auto;border-radius:9px}
-.why-inline .why-cap{font-size:.9em;line-height:1.6;color:#2c2620}
-.why-inline .why-cap b{color:#174a3a}
 
-/* Why-Control / Why-Feed Visual Story Cards */
-.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:12px}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(205px,100%),1fr));gap:11px}
 .why-card{
-  text-align:left;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;
+  text-align:left;border:1.5px solid var(--line);border-radius:15px;overflow:hidden;
   background:#fffdf9;cursor:pointer;font:inherit;color:var(--ink);padding:0;
   display:flex;flex-direction:column;transition:all .14s;
 }
@@ -251,24 +287,14 @@ body{
 .why-card .why-svg{width:100%;display:block;background:#faf6ee;border-bottom:1px solid #e7decb}
 .why-card .why-svg svg{width:100%;height:auto;display:block}
 .why-card .why-bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px}
-.why-card .why-t{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:900;font-size:1.04em;color:#8f161b}
+.why-card .why-t{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:900;font-size:1.02em;color:#8f161b}
 .why-card.feed .why-t{color:var(--jade)}
 .why-card .why-tag{font-size:.74em;padding:2px 8px;border-radius:999px;background:#efe6d7;color:#3f362c;font-weight:800;white-space:nowrap}
 .why-card.on .why-tag{background:var(--jade);color:#fff}
 .why-card .why-q{font-size:.88em;font-weight:800;color:var(--ink)}
-.why-card .why-a{font-size:.84em;color:#554c42;line-height:1.58}
+.why-card .why-a{font-size:.83em;color:#554c42;line-height:1.55}
 
-.meta-strip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:12px;background:#faf6ee;border:1px dashed var(--line-strong)}
-.meta-txt{font-size:.9em;color:#4a4035;line-height:1.6}
-.jump-btns{display:flex;flex-wrap:wrap;gap:8px}
-.jump-btn{
-  min-height:38px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--jade2);
-  background:#fff;color:var(--jade);font:inherit;font-size:.9em;font-weight:800;cursor:pointer;white-space:nowrap;
-}
-.jump-btn:hover{background:#edf5f0}
-.empty-msg{padding:18px;border-radius:14px;background:#faf6ee;border:1.5px dashed var(--line-strong);text-align:center;color:var(--mut);font-weight:700}
-
-/* 5 Emotion Remedies Grid */
+/* 5 Remedies Grid */
 .emo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:10px}
 .emo-card{
   text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;
@@ -277,7 +303,7 @@ body{
 }
 .emo-card:hover{border-color:var(--jade2);background:#f7fbf8}
 .emo-card.on{border-color:var(--jade);background:#edf5f0;box-shadow:0 3px 12px rgba(30,75,64,.16)}
-.emo-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:900;font-size:1.05em;color:var(--jade)}
+.emo-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:900;font-size:1.04em;color:var(--jade)}
 .emo-k{font-size:.76em;padding:2px 8px;border-radius:999px;background:#e8dfd0;color:#3f362c;font-weight:800;white-space:nowrap}
 .emo-card.on .emo-k{background:var(--jade);color:#fff}
 .emo-hurt{font-size:.88em;font-weight:800;color:#8f161b}
@@ -303,9 +329,10 @@ body{
 
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  body{background:#fff;padding:0;font-size:11pt}
-  .hero-actions,.search-row,.chip-line,.el-bar,.jump-btns,.seg-mini{display:none!important}
-  .card,.detail-card{box-shadow:none;break-inside:avoid}
+  body{background:#fff;padding:0;font-size:10.5pt}
+  .hero-actions,.search-bar,.next-btns,.sub-tabs,.seg-mini{display:none!important}
+  .tab-pane{display:block!important;margin-top:10px}
+  .card,.relief-card{box-shadow:none;break-inside:avoid}
   .vis-grid{grid-template-columns:1fr 1fr}
 }
 </style>
@@ -316,8 +343,8 @@ body{
     <div class="hero-left">
       <img class="hero-ic" src="icon-192.png" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v3</span></h1>
-        <p class="hero-sub">人體部位視覺圖・五行相生相剋星圖・情志對治與母子滋養・13 欄核對表</p>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v4</span></h1>
+        <p class="hero-sub">先點你的情緒或困擾 → 馬上告訴你怎麼消解、傷哪裡、看圖就懂</p>
       </div>
     </div>
     <div class="hero-actions">
@@ -325,113 +352,111 @@ body{
     </div>
   </header>
 
-  <!-- 1. 互動查詢與一鍵選五行 -->
-  <section class="card" aria-label="互動查詢">
-    <div class="card-hd">
-      <h2>🔍 輸入部位或情緒，馬上查對應與化解</h2>
+  <!-- 第一步：超直覺引導選擇器（不用懂五行，看人話點就對了） -->
+  <section class="card" aria-label="先選你現在的狀態">
+    <div class="guide-head">
+      <h2 class="guide-q"><span class="guide-step">第 1 步</span>你現在有哪種困擾？點一下看怎麼消解</h2>
     </div>
-    <div class="search-row">
-      <input type="text" id="qInput" placeholder="打字即時查：生氣、大哭、心悸、失眠、眼睛、肝、胃、焦慮、咳嗽、腰痠、兔、甲…" autocomplete="off" aria-label="關鍵字查詢">
+    <div class="mood-grid" id="moodGrid" role="tablist" aria-label="選擇目前情緒或狀態">
+      <button type="button" class="mood-btn wood on" data-pick="wood">
+        <span class="m-top"><span class="m-ico">😠</span>正在生氣／火大</span>
+        <span class="m-sub">胸悶・易怒・眼乾紅</span>
+        <span class="m-el">木・肝膽</span>
+      </button>
+      <button type="button" class="mood-btn fire" data-pick="fire">
+        <span class="m-top"><span class="m-ico">😵‍💫</span>太亢奮／睡不著</span>
+        <span class="m-sub">心悸・心神不寧</span>
+        <span class="m-el">火・心小腸</span>
+      </button>
+      <button type="button" class="mood-btn earth" data-pick="earth">
+        <span class="m-top"><span class="m-ico">🤯</span>想太多／焦慮</span>
+        <span class="m-sub">鑽牛角尖・胃脹氣</span>
+        <span class="m-el">土・脾胃</span>
+      </button>
+      <button type="button" class="mood-btn metal" data-pick="metal">
+        <span class="m-top"><span class="m-ico">😢</span>難過悲傷／低落</span>
+        <span class="m-sub">氣短嘆氣・鼻過敏</span>
+        <span class="m-el">金・肺大腸</span>
+      </button>
+      <button type="button" class="mood-btn water" data-pick="water">
+        <span class="m-top"><span class="m-ico">😨</span>害怕緊張／慌張</span>
+        <span class="m-sub">心慌腳軟・腰痠畏冷</span>
+        <span class="m-el">水・腎膀胱</span>
+      </button>
+    </div>
+    <div class="search-bar">
+      <input type="text" id="qInput" placeholder="🔍 或直接打字查：生氣、心悸、木剋土、培土生金、眼睛、胃、咳嗽、兔、甲…" autocomplete="off" aria-label="關鍵字查詢">
       <button type="button" class="btn" id="qClear">清除</button>
-    </div>
-    <div class="chip-line">
-      <span class="chip-lbl">查情緒化解：</span>
-      <button type="button" class="chip on" data-pick="wood">😠 生氣／怒</button>
-      <button type="button" class="chip" data-pick="fire">😄 亢奮／喜</button>
-      <button type="button" class="chip" data-pick="earth">🤔 焦慮／思</button>
-      <button type="button" class="chip" data-pick="metal">😢 悲傷／悲</button>
-      <button type="button" class="chip" data-pick="water">😨 害怕／恐</button>
-    </div>
-    <div class="el-bar" role="tablist" aria-label="選擇五行">
-      <button type="button" class="el-btn wood on" data-pick="wood"><span class="big">木</span><span class="sm">肝膽・怒</span></button>
-      <button type="button" class="el-btn fire" data-pick="fire"><span class="big">火</span><span class="sm">心小腸・喜</span></button>
-      <button type="button" class="el-btn earth" data-pick="earth"><span class="big">土</span><span class="sm">脾胃・思</span></button>
-      <button type="button" class="el-btn metal" data-pick="metal"><span class="big">金</span><span class="sm">肺大腸・悲</span></button>
-      <button type="button" class="el-btn water" data-pick="water"><span class="big">水</span><span class="sm">腎膀胱・恐</span></button>
     </div>
   </section>
 
-  <!-- 2. 雙互動視覺圖 -->
-  <section class="card" aria-label="互動視覺圖">
+  <!-- 第二步：正下方立刻給出「現在怎麼消解？」3 招行動指引！ -->
+  <section id="reliefArea" aria-live="polite"></section>
+
+  <!-- 第三步：下方用 4 個大頁籤分流，畫面清爽不雜亂 -->
+  <nav class="sub-tabs" id="subTabs" role="tablist" aria-label="深入圖解與核對切換">
+    <button type="button" class="on" data-pane="pane-visual">🎨 人體圖＋生剋星圖</button>
+    <button type="button" data-pane="pane-why">🌱 為什麼木剋土＆兩行查表</button>
+    <button type="button" data-pane="pane-remedy">🧠 五組情緒對治＆相生滋養</button>
+    <button type="button" data-pane="pane-table">📊 13 欄五行核對總表</button>
+  </nav>
+
+  <!-- 頁籤 1：人體部位圖＋生剋星圖 -->
+  <section class="card tab-pane on" id="pane-visual" aria-label="互動視覺圖">
     <div class="card-hd">
-      <h2>🎨 互動視覺圖（點身體部位或五行圓圈都會連動）</h2>
+      <h2>🎨 互動視覺圖（點身體部位或五行圓圈，上方消解指引立刻跟著變）</h2>
     </div>
     <div class="vis-grid">
-      <!-- 視覺圖 A：人體五行部位圖 -->
       <div class="vis-box">
         <div class="vis-hd">
           <h3>🧍 人體五行部位對照圖</h3>
-          <span class="vis-legend">點任一部位或標籤看說明</span>
+          <span class="vis-legend">亮起的就是目前選中的部位</span>
         </div>
         <div class="vis-svg-wrap">
           <svg id="humanSvg" viewBox="0 0 540 420" role="img" aria-label="人體五行部位互動圖">
-            <defs>
-              <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="4" result="b"/>
-                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-            </defs>
-            <!-- 人體溫和剪影 -->
             <g fill="#f1e4cf" stroke="#c5b293" stroke-width="2">
-              <!-- 頭與耳 -->
               <ellipse cx="236" cy="64" rx="5.5" ry="10"/>
               <ellipse cx="304" cy="64" rx="5.5" ry="10"/>
               <circle cx="270" cy="62" r="32"/>
-              <!-- 頸與軀幹四肢 -->
               <path d="M259 92 L259 110 Q222 115 212 136 L192 232 Q188 244 198 247 Q208 249 212 236 L225 162 L228 268 L220 398 Q220 408 232 408 Q244 408 246 396 L263 292 L277 292 L294 396 Q296 408 308 408 Q320 408 320 398 L312 268 L315 162 L328 236 Q332 249 342 247 Q352 244 348 232 L328 136 Q318 115 281 110 L281 92 Z"/>
             </g>
-            <!-- 淡淡脊椎線（骨骼象徵） -->
             <line x1="270" y1="112" x2="270" y2="274" stroke="#d8c7ab" stroke-width="2.5" stroke-dasharray="4 4"/>
 
-            <!-- 木：眼睛＋肝膽＋筋 -->
             <g class="svg-el" data-pick="wood" tabindex="0">
               <circle cx="258" cy="57" r="5" fill="#4d8f3b"/>
               <circle cx="282" cy="57" r="5" fill="#4d8f3b"/>
-              <!-- 肝膽（解剖右側＝畫面左側上腹） -->
               <path d="M236 184 Q256 176 268 188 Q264 206 239 206 Q230 198 236 184 Z" fill="#4d8f3b" opacity=".92"/>
               <circle cx="250" cy="208" r="5.5" fill="#77b85e" stroke="#2f5f22" stroke-width="1.3"/>
-              <!-- 筋（手臂線條） -->
               <path d="M214 148 L201 232" stroke="#4d8f3b" stroke-width="3.5" stroke-linecap="round" opacity=".75"/>
-              <!-- 導線與標籤 -->
               <polyline points="168,48 228,48 253,56" fill="none" stroke="#4d8f3b" stroke-width="1.8" stroke-dasharray="3 2"/>
               <rect class="callout-box" x="10" y="28" width="158" height="40" rx="10" fill="#eef7eb" stroke="#4d8f3b" stroke-width="1.6"/>
               <text x="89" y="45" text-anchor="middle" font-size="13" font-weight="900" fill="#2d6320">木｜目（眼睛）</text>
               <text x="89" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="#4b6b42">怒傷肝・易眼乾紅</text>
-
               <polyline points="168,196 234,196" fill="none" stroke="#4d8f3b" stroke-width="1.8"/>
               <rect class="callout-box" x="10" y="172" width="158" height="48" rx="10" fill="#eef7eb" stroke="#4d8f3b" stroke-width="1.6"/>
               <text x="89" y="192" text-anchor="middle" font-size="13.5" font-weight="900" fill="#2d6320">木｜肝・膽・筋</text>
               <text x="89" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#4b6b42">情志：怒（以悲勝怒）</text>
             </g>
 
-            <!-- 金：鼻＋肺＋大腸＋皮毛 -->
             <g class="svg-el" data-pick="metal" tabindex="0">
               <polygon points="270,58 266,68 274,68" fill="#64748b"/>
-              <!-- 雙肺 -->
               <ellipse cx="250" cy="148" rx="15" ry="22" fill="#ffffff" stroke="#596573" stroke-width="2"/>
               <ellipse cx="290" cy="148" rx="15" ry="22" fill="#ffffff" stroke="#596573" stroke-width="2"/>
-              <!-- 大腸框線 -->
               <path d="M242 252 Q242 266 270 266 Q298 266 298 252" fill="none" stroke="#596573" stroke-width="4.5" stroke-linecap="round"/>
-              <!-- 導線與標籤 -->
               <polyline points="168,120 218,120 242,140" fill="none" stroke="#596573" stroke-width="1.8"/>
               <polyline points="168,266 240,262" fill="none" stroke="#596573" stroke-width="1.8" stroke-dasharray="3 2"/>
               <rect class="callout-box" x="10" y="96" width="158" height="48" rx="10" fill="#ffffff" stroke="#596573" stroke-width="1.6"/>
               <text x="89" y="116" text-anchor="middle" font-size="13.5" font-weight="900" fill="#2c343e">金｜肺・鼻・皮毛</text>
               <text x="89" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#596573">情志：悲（以喜勝悲）</text>
-
               <rect class="callout-box" x="10" y="246" width="158" height="40" rx="10" fill="#ffffff" stroke="#596573" stroke-width="1.6"/>
               <text x="89" y="263" text-anchor="middle" font-size="13" font-weight="900" fill="#2c343e">金｜大腸（排濁）</text>
               <text x="89" y="279" text-anchor="middle" font-size="11" font-weight="700" fill="#596573">悲傷肺・呼吸與皮膚</text>
             </g>
 
-            <!-- 火：舌＋心＋小腸＋血脈 -->
             <g class="svg-el" data-pick="fire" tabindex="0">
               <ellipse cx="270" cy="77" rx="8" ry="4" fill="#c62828"/>
-              <!-- 心臟 -->
               <path d="M278 152 C278 145 288 144 291 151 C295 144 304 146 303 155 C302 165 291 173 288 176 C285 173 276 164 278 152 Z" fill="#c62828"/>
-              <!-- 小腸 -->
               <rect x="256" y="232" width="28" height="16" rx="7" fill="#e05353" opacity=".88"/>
-              <!-- 導線與標籤 -->
               <polyline points="372,120 326,120 298,154" fill="none" stroke="#c62828" stroke-width="1.8"/>
               <polyline points="372,110 315,78 279,77" fill="none" stroke="#c62828" stroke-width="1.5" stroke-dasharray="3 2"/>
               <rect class="callout-box" x="372" y="96" width="158" height="48" rx="10" fill="#fdf0ee" stroke="#c62828" stroke-width="1.6"/>
@@ -439,12 +464,9 @@ body{
               <text x="451" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#8f3636">情志：喜（以恐勝喜）</text>
             </g>
 
-            <!-- 土：口＋脾胃＋肌肉 -->
             <g class="svg-el" data-pick="earth" tabindex="0">
-              <!-- 胃與脾（解剖左側＝畫面右側上腹） -->
               <path d="M276 190 Q300 186 302 204 Q300 220 278 218 Q268 208 276 190 Z" fill="#c8910b"/>
               <circle cx="305" cy="204" r="6" fill="#e0aa22" stroke="#8a6104" stroke-width="1.3"/>
-              <!-- 肌肉四肢示意 -->
               <path d="M326 150 L339 232" stroke="#c8910b" stroke-width="4" stroke-linecap="round" opacity=".7"/>
               <polyline points="372,198 308,202" fill="none" stroke="#bd860a" stroke-width="1.8"/>
               <rect class="callout-box" x="372" y="174" width="158" height="48" rx="10" fill="#fdf7e5" stroke="#bd860a" stroke-width="1.6"/>
@@ -452,23 +474,18 @@ body{
               <text x="451" y="212" text-anchor="middle" font-size="11" font-weight="700" fill="#7c5e1b">情志：思（以怒勝思）</text>
             </g>
 
-            <!-- 水：耳＋腎＋膀胱＋骨 -->
             <g class="svg-el" data-pick="water" tabindex="0">
               <ellipse cx="304" cy="64" rx="5.5" ry="10" fill="#232327"/>
               <ellipse cx="236" cy="64" rx="5.5" ry="10" fill="#232327"/>
-              <!-- 雙腎與膀胱 -->
               <ellipse cx="249" cy="228" rx="7.5" ry="11" fill="#232327"/>
               <ellipse cx="291" cy="228" rx="7.5" ry="11" fill="#232327"/>
               <circle cx="270" cy="278" r="9.5" fill="#3a3a42" stroke="#18181b" stroke-width="1.5"/>
-              <!-- 骨骼（下肢） -->
               <line x1="238" y1="306" x2="233" y2="386" stroke="#232327" stroke-width="3.5" stroke-linecap="round" opacity=".75"/>
               <line x1="302" y1="306" x2="307" y2="386" stroke="#232327" stroke-width="3.5" stroke-linecap="round" opacity=".75"/>
-
               <polyline points="372,48 334,48 310,62" fill="none" stroke="#232327" stroke-width="1.8" stroke-dasharray="3 2"/>
               <rect class="callout-box" x="372" y="28" width="158" height="40" rx="10" fill="#efeff2" stroke="#232327" stroke-width="1.6"/>
               <text x="451" y="45" text-anchor="middle" font-size="13" font-weight="900" fill="#1d1d21">水｜耳（聽力）</text>
               <text x="451" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="#4b4b54">恐傷腎・腰膝與牙齒</text>
-
               <polyline points="372,276 282,278" fill="none" stroke="#232327" stroke-width="1.8"/>
               <polyline points="372,262 325,232 298,228" fill="none" stroke="#232327" stroke-width="1.5" stroke-dasharray="3 2"/>
               <rect class="callout-box" x="372" y="252" width="158" height="48" rx="10" fill="#efeff2" stroke="#232327" stroke-width="1.6"/>
@@ -479,10 +496,9 @@ body{
         </div>
       </div>
 
-      <!-- 視覺圖 B：五行相生相剋（情緒對治）五角星圖 -->
       <div class="vis-box">
         <div class="vis-hd">
-          <h3>⭐ 五行相生・相剋（情志對治星圖）</h3>
+          <h3>⭐ 五行相生・相剋星圖</h3>
           <div class="seg-mini" id="starModeSeg" role="group" aria-label="連線顯示模式">
             <button type="button" class="on" data-mode="focus">目前生剋</button>
             <button type="button" data-mode="sheng">只看相生</button>
@@ -500,9 +516,7 @@ body{
                 <path d="M0 1 L10 5 L0 9 Z" fill="#b82428"/>
               </marker>
             </defs>
-            <!-- 外圈淡淡輔助圓 -->
             <circle cx="210" cy="200" r="134" fill="none" stroke="#e4dac8" stroke-width="1.5" stroke-dasharray="5 5"/>
-            <!-- 外圈相生箭頭（順時針：木→火→土→金→水→木） -->
             <g id="starFeedLayer" fill="none" stroke="#2e7d52" stroke-width="2.4" marker-end="url(#arrFeed)">
               <line class="star-arrow" data-kind="feed" data-from="wood" data-to="fire" x1="120" y1="133" x2="173" y2="94"/>
               <line class="star-arrow" data-kind="feed" data-from="fire" data-to="earth" x1="247" y1="94" x2="300" y2="133"/>
@@ -510,7 +524,6 @@ body{
               <line class="star-arrow" data-kind="feed" data-from="metal" data-to="water" x1="243" y1="308" x2="177" y2="308"/>
               <line class="star-arrow" data-kind="feed" data-from="water" data-to="wood" x1="117" y1="266" x2="97" y2="204"/>
             </g>
-            <!-- 內星相剋箭頭（情緒對治：金剋木、木剋土、土剋水、水剋火、火剋金） -->
             <g id="starCureLayer" fill="none" stroke="#b82428" stroke-width="2.4" stroke-dasharray="6 3" marker-end="url(#arrCure)">
               <line class="star-arrow" data-kind="cure" data-from="metal" data-to="wood" x1="252" y1="281" x2="122" y2="188"/>
               <line class="star-arrow" data-kind="cure" data-from="wood" data-to="earth" x1="129" y1="159" x2="291" y2="159"/>
@@ -518,7 +531,6 @@ body{
               <line class="star-arrow" data-kind="cure" data-from="water" data-to="fire" x1="145" y1="264" x2="195" y2="112"/>
               <line class="star-arrow" data-kind="cure" data-from="fire" data-to="metal" x1="225" y1="112" x2="275" y2="264"/>
             </g>
-            <!-- 五行節點 -->
             <g id="starNodes">
               <g class="star-node" data-pick="fire" transform="translate(210,66)" tabindex="0">
                 <circle class="halo" r="45" fill="none" stroke="#c62828" stroke-width="3" opacity="0"/>
@@ -562,15 +574,12 @@ body{
     </div>
   </section>
 
-  <!-- 3. 易讀型三步解析卡 -->
-  <section class="detail-wrap" id="detailArea" aria-live="polite"></section>
-
-  <!-- 4. 互動雙行關係速查器（任選兩行立刻看相生或相剋圖解） -->
-  <section class="card" aria-label="任選兩行查相生相剋">
+  <!-- 頁籤 2：為什麼木剋土＆任選兩行查相生相剋 -->
+  <section class="card tab-pane" id="pane-why" aria-label="相剋相生原理與兩行查詢">
     <div class="card-hd">
       <h2>🔄 任選兩行，馬上查「相生」還是「相剋」</h2>
     </div>
-    <p class="hint">點選「第一行」和「第二行」（例：木＋土、土＋金、金＋木、水＋木），立刻看自然原理視覺圖與身體情緒對照！</p>
+    <p class="hint">點選「第一行」配「第二行」（例：木＋土、土＋金、金＋木），立刻看自然原理圖解！</p>
     <div class="pair-box">
       <div class="pair-group" id="pairA"><span class="pair-lbl">第一行：</span>
         <button type="button" class="pair-btn wood on" data-pa="wood">木</button>
@@ -589,40 +598,37 @@ body{
       </div>
     </div>
     <div id="pairResult" aria-live="polite"></div>
-  </section>
 
-  <!-- 5. 為什麼相剋／相生？自然視覺圖解 -->
-  <section class="card" aria-label="五行相剋相生原理視覺圖解">
-    <div class="card-hd">
-      <h2>🌱 為什麼「木剋土」「水生木」？五行相剋・相生自然圖解</h2>
+    <div class="card-hd" style="margin-top:6px">
+      <h2>🌱 為什麼「木剋土」「水生木」？10 張自然插畫</h2>
       <div class="seg-mini" id="whyModeSeg" role="group" aria-label="切換相剋或相生原理">
         <button type="button" class="on" data-wmode="ke">相剋 5 組（為什麼能剋）</button>
         <button type="button" data-wmode="sheng">相生 5 組（為什麼能生）</button>
       </div>
     </div>
-    <p class="hint" id="whyHint">用大自然一眼看懂「為什麼木剋土、金剋木、水剋火…」，點任一張圖立即連動上方人體圖與情志化解！</p>
+    <p class="hint" id="whyHint"></p>
     <div class="why-grid" id="whyGrid"></div>
   </section>
 
-  <!-- 6. 中醫情志療法（相剋）與母子滋養（相生）速查 -->
-  <section class="card" aria-label="五志情緒對治與相生滋養速查">
+  <!-- 頁籤 3：五組情緒對治＆五組相生滋養 -->
+  <section class="card tab-pane" id="pane-remedy" aria-label="五組情緒對治與相生滋養">
     <div class="card-hd">
-      <h2>🧠 中醫調理速查：相剋「以情勝情」＋ 相生「虛則補其母」</h2>
+      <h2>🧠 中醫調理總覽：相剋「以情勝情」＋ 相生「虛則補其母」</h2>
       <div class="seg-mini" id="emoModeSeg" role="group" aria-label="切換相剋對治或相生滋養">
         <button type="button" class="on" data-emode="ke">相剋・情緒對治（5 組）</button>
         <button type="button" data-emode="sheng">相生・臟腑滋養（5 組）</button>
       </div>
     </div>
-    <p class="hint" id="emoHint">依五行相剋，用另一種情緒中和過旺情緒（點任一張卡片，上方人體圖與星圖同步切換）。</p>
+    <p class="hint" id="emoHint"></p>
     <div class="emo-grid" id="emoGrid"></div>
   </section>
 
-  <!-- 5. 13欄完整核對總表 -->
-  <section class="card" aria-label="五行13欄核對總表">
+  <!-- 頁籤 4：13 欄核對總表 -->
+  <section class="card tab-pane" id="pane-table" aria-label="五行13欄核對總表">
     <div class="card-hd">
-      <h2>📊 五行對應總表（13 欄核對表・點任一列可互動）</h2>
+      <h2>📊 五行對應總表（13 欄核對表・點任一列切換上方消解指引）</h2>
     </div>
-    <p class="hint">手機可左右滑動看完整 13 欄，最左欄「五行」固定不動；點任一列立刻連動上方視覺圖與三步解析。</p>
+    <p class="hint">手機可左右滑動核對完整 13 欄，最左欄「五行」固定不動。</p>
     <div class="tbl-wrap">
       <table class="ref-tbl" id="refTbl">
         <thead>
@@ -640,7 +646,7 @@ body{
     <p class="hint" style="margin:8px 0 0">※ 五體依傳統《黃帝內經》正確對應校正：肝主筋（木）、心主脈（火）、脾主肉（土）、肺主皮毛（金）、腎主骨（水）。</p>
   </section>
 
-  <footer class="foot">五行部位 v3｜傳統五行相生相剋與中醫情志基礎對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v4｜傳統五行相生相剋與中醫情志基礎對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <script>
@@ -650,18 +656,18 @@ body{
 var ORDER = ["wood","fire","earth","metal","water"];
 var DATA = {
   wood:{
-    key:"wood", name:"木", title:"木｜肝膽・目（眼睛）・筋", badge:"東・酸・青・春・虎兔・甲乙",
-    zang:"肝", zangSub:"疏泄解毒", fu:"膽", fuSub:"決斷膽汁", guan:"目", guanSub:"眼睛視力", ti:"筋", tiSub:"筋膜與指甲",
-    zhi:"怒",
-    hurtHead:"怒傷肝（怒火直接傷的是「肝」）",
-    hurtDesc:"生氣、發怒直接損傷屬「木」的肝臟，容易讓肝氣鬱結卡住、氣往上衝。",
+    key:"wood", name:"木", moodTitle:"正在生氣火大 → 傷的是「肝（木）」", badge:"用「悲／宣洩（金）」來消氣",
+    zang:"肝", fu:"膽", guan:"目（眼睛）", ti:"筋（筋膜）", zhi:"怒",
+    doSteps:[
+      { t:"先停 3 分鐘降火", d:"立刻離開爭執現場或放下手機，慢慢「吸氣 4 秒、吐氣 6 秒」做 5 次，先別急著回嘴。" },
+      { t:"以悲勝怒（宣洩）", d:"中醫「金剋木」：想哭就大哭一場、看段感人影片或聽慢歌，把悶住的委屈哭出來，怒氣退最快。" },
+      { t:"幫肝放鬆＋早睡", d:"拉筋伸展肩頸、喝杯溫開水，今晚早睡不熬夜（水生木，靠腎水把過旺肝火滋潤下來）。" }
+    ],
+    hurtHead:"怒傷肝（生氣直接傷肝臟）",
+    hurtDesc:"發怒讓肝氣往上衝、氣血卡住，最容易出現胸悶、頭痛、血壓飆升與眼乾紅。",
     hurtSyms:["胸悶嘆氣","頭痛眼紅","血壓升高","肩頸筋緊","淺眠煩躁"],
     cureHead:"以悲勝怒（用悲傷化解怒火）",
     cureRule:"金剋木：肝屬木主怒；肺屬金主悲",
-    curePoints:[
-      "過度憤怒（木旺）時，用「悲傷／感動」（金）來克制與宣洩，最能快速降火。",
-      "大哭一場、看感人片段、或慢慢深呼吸放慢語速，都能讓暴怒情緒冷靜下來。"
-    ],
     cureShort:"暴怒時大哭宣洩或靜心深呼吸，用「金」的收斂讓怒火降溫。",
     cureFrom:"metal", cureFromLbl:"金（肺・悲）",
     cureTo:"earth", cureToLbl:"土（脾・思：木剋土／以怒勝思）",
@@ -669,35 +675,30 @@ var DATA = {
     feedTo:"fire", feedToLbl:"火（心・木生火）",
     feedHead:"滋水涵木（補腎水來養肝木）",
     feedRule:"水生木：腎屬水為母；肝屬木為子",
-    feedDetail:"中醫講「虛則補其母」，腎（水）是肝（木）的根本。腎精充足、睡得飽，肝血就不易乾枯，眼睛不乾澀、情緒也更穩。",
-    feedPoints:[
-      "早睡不熬夜養腎水，隔天肝氣自然順、眼睛較不易乾紅。",
-      "腰腳保暖、多喝溫水，可適量吃黑芝麻、黑豆等黑色食材滋養肝木。"
-    ],
-    meta:"方位：東｜五味：酸｜五色：青綠｜五季：春｜五氣：風｜生肖：虎、兔｜天干：甲、乙",
-    care:"早睡養肝、少熬夜動怒、適度拉筋伸展、多吃深綠色蔬果。",
+    feedDetail:"腎精充足、睡眠夠，肝血才不會乾枯，眼睛較不乾澀、平常也比較不容易動怒。",
+    meta:"方位：東｜味：酸｜色：青綠｜季：春｜氣：風｜生肖：虎、兔｜天干：甲、乙",
     whyKeTitle:"金為什麼剋木？",
     whyKeShort:"金屬斧頭與剪刀能砍伐、修剪過旺的樹木枝葉。",
-    whyKeDetail:"就像果樹長太狂需要金屬剪刀修枝，肝火過旺暴怒時，用屬「金」的收斂宣洩（大哭、深呼吸）就能把衝太猛的怒氣修平冷靜。",
+    whyKeDetail:"就像樹枝長太狂需要金屬剪刀修剪，肝火過旺暴怒時，用屬「金」的收斂宣洩（大哭、深呼吸）就能把怒氣修平冷靜。",
     whyKeSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="金剋木：斧頭修剪樹木"><rect width="220" height="118" fill="#f7f3ea"/><rect x="0" y="92" width="220" height="26" fill="#e5d7be"/><rect x="134" y="46" width="16" height="50" rx="3" fill="#7c5333"/><circle cx="142" cy="36" r="24" fill="#52943e"/><circle cx="126" cy="44" r="16" fill="#63a84d"/><circle cx="158" cy="44" r="16" fill="#468134"/><path d="M98 72 L132 62" stroke="#b82428" stroke-width="2.2" stroke-dasharray="4 2"/><g transform="translate(56,42) rotate(-18)"><rect x="0" y="18" width="52" height="8" rx="4" fill="#9a6b42"/><path d="M38 6 L60 2 Q66 18 58 34 L38 28 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2.2"/><path d="M55 4 Q62 18 55 32" fill="none" stroke="#94a3b8" stroke-width="2"/></g><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#2b231d">金斧修木：收斂過旺怒火</text></svg>',
     whyShengTitle:"水為什麼生木？",
-    whyShengShort:"雨水與水分澆灌土壤，樹木吸收水分才能發芽茁壯。",
+    whyShengShort:"雨水澆灌土壤，樹木喝飽水分才能抽芽茁壯。",
     whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="水生木：雨水澆灌樹木"><rect width="220" height="118" fill="#eef6f2"/><rect x="0" y="92" width="220" height="26" fill="#dfd2bc"/><path d="M58 22 Q58 38 48 38 Q38 38 38 22 Q48 8 58 22 Z" fill="#2c3e50"/><path d="M84 36 Q84 48 76 48 Q68 48 68 36 Q76 24 84 36 Z" fill="#3b5978"/><path d="M86 58 Q106 58 118 66" fill="none" stroke="#2e7d52" stroke-width="2.4" stroke-dasharray="4 2"/><rect x="140" y="50" width="14" height="44" rx="3" fill="#7c5333"/><circle cx="147" cy="38" r="22" fill="#52943e"/><circle cx="133" cy="46" r="14" fill="#63a84d"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">雨水潤木：腎精充足養肝氣</text></svg>',
-    keys:"木 東 酸 青 綠 風 春 肝 膽 目 眼 眼睛 視力 筋 筋膜 指甲 肩頸 抽筋 怒 生氣 發怒 暴怒 煩躁 脾氣 胸悶 鬱結 血壓 虎 兔 甲 乙 哭 大哭 悲勝怒 金剋木 水生木 滋水涵木 養肝"
+    keys:"木 東 酸 青 綠 風 春 肝 膽 目 眼 眼睛 視力 筋 筋膜 指甲 肩頸 抽筋 怒 生氣 火大 發怒 暴怒 煩躁 脾氣 胸悶 鬱結 血壓 虎 兔 甲 乙 哭 大哭 悲勝怒 金剋木 水生木 滋水涵木 養肝"
   },
   fire:{
-    key:"fire", name:"火", title:"火｜心・小腸・舌・脈（血脈）", badge:"南・苦・紅・夏・蛇馬・丙丁",
-    zang:"心", zangSub:"血脈與神志", fu:"小腸", fuSub:"消化吸收", guan:"舌", guanSub:"舌頭口腔", ti:"脈", tiSub:"血脈與循環",
-    zhi:"喜",
-    hurtHead:"喜傷心（「心」對應的是「喜」）",
-    hurtDesc:"平常開心很好，但過度亢奮、大喜過望或長期處在高度刺激狀態，就會「喜傷心」、耗散心神。",
+    key:"fire", name:"火", moodTitle:"太亢奮睡不著 → 傷的是「心（火）」", badge:"用「冷靜敬畏（水）」來穩心神",
+    zang:"心", fu:"小腸", guan:"舌（舌頭）", ti:"脈（血脈）", zhi:"喜",
+    doSteps:[
+      { t:"冷水降溫切斷刺激", d:"立刻關掉刺激的手機／短影音，用涼水洗把臉、喝口溫開水，讓高漲的交感神經先降下來。" },
+      { t:"以恐勝喜（冷靜自省）", d:"中醫「水剋火」：心太嗨會散神，刻意想一下明天要早起或潛在風險，用理性敬畏把心火收回來。" },
+      { t:"靜坐緩吐氣助入睡", d:"關暗燈光安靜坐著慢呼吸 3 分鐘，平常順好肝氣（木生火），晚上心神自然安穩好睡。" }
+    ],
+    hurtHead:"喜傷心（過度亢奮耗散心神）",
+    hurtDesc:"「心屬火，主喜」；大喜過望、太激動或睡前過度刺激，容易讓心神浮躁、心悸失眠。",
     hurtSyms:["心神不寧","心悸胸跳","興奮失眠","口乾舌破","注意力散"],
     cureHead:"以恐勝喜（用冷靜敬畏收斂亢奮）",
     cureRule:"水剋火：心屬火主喜；腎屬水主恐",
-    curePoints:[
-      "情緒太嗨、得意忘形或興奮睡不著（火旺）時，用「冷靜敬畏」（水）幫心神降溫。",
-      "提醒自己可能的風險、用冷水洗臉、或安靜坐下深呼吸 3 分鐘，就能穩住心神。"
-    ],
     cureShort:"過度亢奮心悸時，提醒風險、冷水洗臉靜坐，用「水」穩住心神。",
     cureFrom:"water", cureFromLbl:"水（腎・恐）",
     cureTo:"metal", cureToLbl:"金（肺・悲：火剋金／以喜勝悲）",
@@ -705,13 +706,8 @@ var DATA = {
     feedTo:"earth", feedToLbl:"土（脾・火生土）",
     feedHead:"疏肝養心（木火通明・順肝氣助心血）",
     feedRule:"木生火：肝屬木為母；心屬火為子",
-    feedDetail:"肝（木）負責藏血與疏通氣機，像幫心臟（火）備好燃料；肝血足、心情舒展，心臟循環和晚上的睡眠就會平穩安神。",
-    feedPoints:[
-      "每天拉筋伸展、多散步排解悶氣，肝氣不堵心火就穩。",
-      "多吃深綠色蔬果與規律作息，從源頭幫心血循環加分。"
-    ],
-    meta:"方位：南｜五味：苦｜五色：紅｜五季：夏｜五氣：熱｜生肖：蛇、馬｜天干：丙、丁",
-    care:"情緒平穩戒大起大落、少熬夜與過量咖啡因、適度有氧運動顧循環。",
+    feedDetail:"肝負責藏血與疏通氣機，像幫心臟備好燃料；肝血充足、心情舒展，心臟循環與睡眠就穩。",
+    meta:"方位：南｜味：苦｜色：紅｜季：夏｜氣：熱｜生肖：蛇、馬｜天干：丙、丁",
     whyKeTitle:"水為什麼剋火？",
     whyKeShort:"清水澆在熊熊烈火上，能立刻降溫、熄滅過旺火勢。",
     whyKeDetail:"就像滾燙火焰遇水立刻降溫，當心神太嗨亢奮、睡不著（火過旺）時，用屬「水」的冷靜敬畏與沉澱，就能讓浮躁心火平靜下來。",
@@ -722,18 +718,18 @@ var DATA = {
     keys:"火 南 苦 紅 熱 夏 心 心臟 小腸 舌 舌頭 口破 脈 血脈 血管 循環 喜 開心 亢奮 興奮 大喜 激動 心悸 失眠 睡不著 心神不寧 蛇 馬 丙 丁 恐勝喜 水剋火 木生火 養心 疏肝養心"
   },
   earth:{
-    key:"earth", name:"土", title:"土｜脾胃・口（嘴唇）・肉（肌肉）", badge:"中央・甘・黃・長夏・牛龍羊狗・戊己",
-    zang:"脾", zangSub:"運化營養", fu:"胃", fuSub:"受納食物", guan:"口", guanSub:"口腔與嘴唇", ti:"肉", tiSub:"肌肉與四肢",
-    zhi:"思",
-    hurtHead:"思傷脾（思慮過度最傷脾胃）",
-    hurtDesc:"操心太多、胡思亂想或邊吃飯邊煩惱，會把屬「土」的脾胃運化功能整個困住。",
+    key:"earth", name:"土", moodTitle:"想太多焦慮 → 傷的是「脾胃（土）」", badge:"用「行動果斷（木）」破開鑽牛角尖",
+    zang:"脾", fu:"胃", guan:"口（嘴唇）", ti:"肉（肌肉）", zhi:"思",
+    doSteps:[
+      { t:"立刻起身動身體", d:"別坐在原地越想越卡！立刻站起來快走 10 分鐘、做伸展或整理房間，先打斷反覆打轉的念頭。" },
+      { t:"以怒勝思（果斷破結）", d:"中醫「木剋土」像樹根破開硬土：乾脆做個決定、大聲說出想法或唱歌流汗，把憋住的思緒衝開。" },
+      { t:"喝溫飲暖脾胃", d:"喝杯溫熱開水或熱茶、三餐吃溫熱熟食少冰飲（火生土，心暖胃就順），減少胃脹沒胃口。" }
+    ],
+    hurtHead:"思傷脾（操心過度最傷脾胃）",
+    hurtDesc:"胡思亂想、邊吃飯邊煩惱，會把屬「土」的脾胃運化整個困住，導致脹氣、沒胃口、身體沉重。",
     hurtSyms:["沒胃口","胃脹氣","消化不良","四肢沉重","容易水腫"],
     cureHead:"以怒勝思（用果斷行動打破鑽牛角尖）",
     cureRule:"木剋土：脾屬土主思；肝屬木主怒",
-    curePoints:[
-      "鑽牛角尖、想太多卡住（土鬱）時，需要一點「木」的疏通與果斷力把結衝開。",
-      "乾脆起身運動流汗、果斷說出心裡話、或大聲唱歌抒發，思緒就不會一直打轉。"
-    ],
     cureShort:"胡思亂想卡住時，起身運動流汗或果斷表態，用「木」疏通思慮。",
     cureFrom:"wood", cureFromLbl:"木（肝・怒）",
     cureTo:"water", cureToLbl:"水（腎・恐：土剋水／以思勝恐）",
@@ -741,35 +737,30 @@ var DATA = {
     feedTo:"metal", feedToLbl:"金（肺・土生金）",
     feedHead:"暖心健脾（補火生土・心情暖腸胃順）",
     feedRule:"火生土：心屬火為母；脾胃屬土為子",
-    feedDetail:"心（火）的陽氣與愉快心情能溫暖脾胃（土），像爐火把冰冷鍋子溫熱；心暖血暢，胃口與消化運化就順，不易脹氣怕冷。",
-    feedPoints:[
-      "吃飯時保持輕鬆好心情、不邊吃邊滑手機生悶氣，消化馬上順一半。",
-      "多吃溫熱熟食、適度快走暖身，讓心陽溫暖脾胃。"
-    ],
-    meta:"方位：中央｜五味：甘（甜）｜五色：黃｜五季：長夏｜五氣：濕｜生肖：牛、龍、羊、狗｜天干：戊、己",
-    care:"三餐定時吃溫熱食物、少冰飲甜膩、飯後輕鬆散步、減少過度操心。",
+    feedDetail:"吃飯時保持輕鬆好心情、身體暖起來，就像爐火溫熱脾胃，消化吸收自然順暢。",
+    meta:"方位：中央｜味：甘（甜）｜色：黃｜季：長夏｜氣：濕｜生肖：牛、龍、羊、狗｜天干：戊、己",
     whyKeTitle:"木為什麼剋土？",
     whyKeShort:"樹根深深扎進土裡、破開板結硬土並吸收土壤養分！",
-    whyKeDetail:"泥土太硬或積水板結時，只有樹木的根系能鑽進去「鬆土、破土、抓牢土壤」。對應身體與情緒：想太多鑽牛角尖（土鬱板結）時，用屬「木」的舒展與果斷行動（運動流汗、乾脆表態），就能把打結的思緒一舉破開！",
+    whyKeDetail:"泥土太硬板結時，只有樹根能鑽進去「鬆土破土」。想太多鑽牛角尖（土鬱板結）時，用屬「木」的舒展與果斷行動（運動流汗、說出想法），就能把打結的思緒一舉破開！",
     whyKeSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="木剋土：樹根扎入並破開硬土"><rect width="220" height="118" fill="#faf5e6"/><rect x="0" y="64" width="220" height="54" fill="#c8910b"/><path d="M0 64 Q55 58 110 64 Q165 70 220 64 L220 74 L0 74 Z" fill="#d9a520"/><rect x="102" y="34" width="16" height="34" rx="3" fill="#6d472a"/><circle cx="110" cy="24" r="22" fill="#4d8f3b"/><circle cx="92" cy="32" r="14" fill="#61a54d"/><circle cx="128" cy="32" r="14" fill="#3f7a2f"/><path d="M108 66 Q94 78 72 86 M110 66 Q106 84 96 94 M112 66 Q124 80 148 87 M110 66 Q118 82 126 94" fill="none" stroke="#3b2614" stroke-width="3.2" stroke-linecap="round"/><path d="M78 74 L68 70 M142 75 L154 71" stroke="#fff6d6" stroke-width="2" stroke-linecap="round"/><rect x="18" y="96" width="184" height="18" rx="9" fill="rgba(255,253,245,.92)"/><text x="110" y="109" text-anchor="middle" font-size="11.5" font-weight="900" fill="#2b231d">樹根破土：鬆開鬱結與鑽牛角尖</text></svg>',
     whyShengTitle:"火為什麼生土？",
-    whyShengShort:"烈火燒盡草木後化成灰燼，化作肥沃泥土滋養大地。",
+    whyShengShort:"烈火燒盡草木化成溫暖灰燼，滋養肥沃泥土。",
     whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="火生土：火焰化灰成土"><rect width="220" height="118" fill="#fdf6eb"/><path d="M58 24 C74 42 78 58 66 72 C58 78 46 76 42 68 C34 54 44 38 50 32 C48 42 54 42 58 24 Z" fill="#c62828"/><path d="M84 58 L114 58" stroke="#2e7d52" stroke-width="2.5" stroke-dasharray="4 2"/><path d="M112 90 Q152 44 196 90 Z" fill="#c48e0c"/><path d="M126 90 Q154 62 184 90 Z" fill="#d9a520"/><rect x="0" y="90" width="220" height="28" fill="#eadcc4"/><text x="110" y="109" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">火化灰成土：心陽溫暖助脾胃</text></svg>',
-    keys:"土 中央 甘 甜 黃 濕 長夏 脾 胃 腸胃 消化 脹氣 胃痛 胃口 口 嘴 嘴唇 肉 肌肉 四肢 水腫 疲倦 思 思慮 焦慮 操心 多慮 鑽牛角尖 牛 龍 羊 狗 戊 己 怒勝思 木剋土 為什麼木剋土 樹根 火生土 健脾 暖胃"
+    keys:"土 中央 甘 甜 黃 濕 長夏 脾 胃 腸胃 消化 脹氣 胃痛 胃口 口 嘴 嘴唇 肉 肌肉 四肢 水腫 疲倦 思 思慮 焦慮 操心 多慮 鑽牛角尖 想太多 牛 龍 羊 狗 戊 己 怒勝思 木剋土 為什麼木剋土 樹根 火生土 健脾 暖胃"
   },
   metal:{
-    key:"metal", name:"金", title:"金｜肺・大腸・鼻・皮毛（皮膚毛髮）", badge:"西・辛・白・秋・猴雞・庚辛",
-    zang:"肺", zangSub:"呼吸主氣", fu:"大腸", fuSub:"傳導排便", guan:"鼻", guanSub:"鼻腔呼吸", ti:"皮毛", tiSub:"皮膚與毛髮",
-    zhi:"悲",
-    hurtHead:"悲傷肺（長期悲傷最耗損肺氣）",
-    hurtDesc:"長期難過、憂鬱寡歡或壓抑委屈，會耗散屬「金」的肺氣，讓呼吸與防禦力變弱。",
+    key:"metal", name:"金", moodTitle:"難過悲傷低落 → 傷的是「肺（金）」", badge:"用「喜悅溫暖（火）」化開憂傷",
+    zang:"肺", fu:"大腸", guan:"鼻（呼吸）", ti:"皮毛（皮膚）", zhi:"悲",
+    doSteps:[
+      { t:"曬太陽＋打開胸口", d:"拉開窗簾去戶外曬 10 分鐘太陽，挺胸深吸幾口新鮮空氣，先把鬱在肺裡的悶氣換出來。" },
+      { t:"以喜勝悲（溫暖愉悅）", d:"中醫「火剋金」像爐火融化冰冷金屬：看部輕鬆喜劇、找開朗親友聊天或做一件讓自己笑的小事。" },
+      { t:"顧好腸胃養肺氣", d:"喝溫熱水、吃溫軟好消化食物（山藥、小米、銀耳），中醫「培土生金」，脾胃暖了肺氣就足。" }
+    ],
+    hurtHead:"悲傷肺（長期憂傷耗損肺氣）",
+    hurtDesc:"難過委屈或悶悶不樂，最容易耗掉屬「金」的肺氣，出現胸悶嘆氣、乾咳過敏、皮膚乾癢。",
     hurtSyms:["氣短胸悶","常嘆氣","鼻過敏乾咳","皮膚乾燥癢","排便不順"],
     cureHead:"以喜勝悲（用溫暖愉悅驅散低落）",
     cureRule:"火剋金：肺屬金主悲；心屬火主喜",
-    curePoints:[
-      "陷入悲傷低潮、悶悶不樂（金鬱）時，用「喜悅與溫暖」（火）來溫煦化開憂鬱。",
-      "看輕鬆喜劇、白天去曬曬太陽、找開朗親友聊天或做一件讓自己開心的小事。"
-    ],
     cureShort:"長期難過氣短時，看喜劇、曬太陽、找親友聊聊，用「火」溫暖化開。",
     cureFrom:"fire", cureFromLbl:"火（心・喜）",
     cureTo:"wood", cureToLbl:"木（肝・怒：金剋木／以悲勝怒）",
@@ -777,35 +768,30 @@ var DATA = {
     feedTo:"water", feedToLbl:"水（腎・金生水）",
     feedHead:"培土生金（顧好脾胃就是最好的養肺法）",
     feedRule:"土生金：脾胃屬土為母；肺屬金為子",
-    feedDetail:"這是中醫最有名的相生調理法！脾胃（土）吸收的營養是肺氣（金）的直接補給，腸胃強健了，鼻過敏、容易感冒與皮膚乾癢都會跟著改善。",
-    feedPoints:[
-      "想顧肺、少過敏，先從三餐溫熱好消化做起（小米、山藥、南瓜、蓮子）。",
-      "少喝冰飲甜食避免脾胃生濕生痰，肺與氣管自然清爽。"
-    ],
-    meta:"方位：西｜五味：辛｜五色：白｜五季：秋｜五氣：燥｜生肖：猴、雞｜天干：庚、辛",
-    care:"常做腹式深呼吸、多喝溫水保濕、秋冬防燥，可吃梨子、銀耳、山藥等白色食材。",
+    feedDetail:"脾胃吸收的營養是肺氣的直接補給；少喝冰飲、三餐溫熱顧好腸胃，鼻過敏與氣管都會跟著強健。",
+    meta:"方位：西｜味：辛｜色：白｜季：秋｜氣：燥｜生肖：猴、雞｜天干：庚、辛",
     whyKeTitle:"火為什麼剋金？",
     whyKeShort:"高溫烈火能把冰冷堅硬的金屬燒紅、熔化並重新塑形。",
-    whyKeDetail:"金屬又冷又硬，但遇到熊熊爐火就會軟化流動。當心情陷入悲傷低落、胸口悶硬（金鬱）時，用屬「火」的溫暖與喜悅（陽光、笑聲、陪伴）就能把冰冷憂鬱融化開來。",
+    whyKeDetail:"金屬又冷又硬，但遇到熊熊爐火就會軟化流動。心情陷入悲傷低落、胸口悶硬（金鬱）時，用屬「火」的陽光、笑聲與溫暖陪伴就能化開憂鬱。",
     whyKeSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="火剋金：烈火熔化金屬"><rect width="220" height="118" fill="#f7f5f0"/><rect x="0" y="92" width="220" height="26" fill="#e5dccb"/><path d="M90 54 C104 38 118 38 132 54 C140 68 134 86 110 88 C86 86 82 68 90 54 Z" fill="#c62828"/><path d="M100 62 C108 52 114 52 122 62 C126 72 120 82 110 82 C100 82 96 72 100 62 Z" fill="#f59e0b"/><polygon points="74,26 146,26 136,48 84,48" fill="#ffffff" stroke="#596573" stroke-width="2.4"/><circle cx="102" cy="54" r="3.5" fill="#e2e8f0" stroke="#596573" stroke-width="1"/><circle cx="118" cy="56" r="3" fill="#e2e8f0" stroke="#596573" stroke-width="1"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#2b231d">烈火熔金：溫暖喜悅化憂傷</text></svg>',
     whyShengTitle:"土為什麼生金？",
-    whyShengShort:"金屬礦石埋藏在山川大地之中，從厚實泥土裡開採孕育而出。",
+    whyShengShort:"金屬礦石埋藏在山川大地之中，從厚實泥土孕育而出。",
     whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="土生金：大地孕育礦石"><rect width="220" height="118" fill="#f8f4ea"/><path d="M22 92 L92 26 L150 92 Z" fill="#c48e0c"/><path d="M94 92 L152 38 L206 92 Z" fill="#a87708"/><polygon points="94,76 110,58 128,74 112,88" fill="#ffffff" stroke="#596573" stroke-width="2.2"/><polygon points="134,82 146,70 158,82 146,90" fill="#f1f5f9" stroke="#596573" stroke-width="1.8"/><rect x="0" y="92" width="220" height="26" fill="#e5d7be"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">土藏金礦：脾胃強健養肺氣</text></svg>',
-    keys:"金 西 辛 辣 白 燥 秋 肺 氣管 呼吸 咳嗽 乾咳 氣短 大腸 便秘 排便 鼻 鼻子 過敏 鼻塞 皮毛 皮膚 乾燥 毛髮 悲 悲傷 難過 憂鬱 委屈 嘆氣 哭 猴 雞 庚 辛 喜勝悲 火剋金 土生金 培土生金 養肺"
+    keys:"金 西 辛 辣 白 燥 秋 肺 氣管 呼吸 咳嗽 乾咳 氣短 大腸 便秘 排便 鼻 鼻子 過敏 鼻塞 皮毛 皮膚 乾燥 毛髮 悲 悲傷 難過 憂鬱 低落 委屈 嘆氣 哭 猴 雞 庚 辛 喜勝悲 火剋金 土生金 培土生金 養肺"
   },
   water:{
-    key:"water", name:"水", title:"水｜腎・膀胱・耳（聽力）・骨（牙齒）", badge:"北・鹹・黑・冬・豬鼠・壬癸",
-    zang:"腎", zangSub:"藏精根本", fu:"膀胱", fuSub:"水分泌尿", guan:"耳", guanSub:"耳朵聽力", ti:"骨", tiSub:"骨骼牙齒腰膝",
-    zhi:"恐",
+    key:"water", name:"水", moodTitle:"害怕緊張慌張 → 傷的是「腎（水）」", badge:"用「理性思考（土）」築堤止慌",
+    zang:"腎", fu:"膀胱", guan:"耳（聽力）", ti:"骨（骨骼牙齒）", zhi:"恐",
+    doSteps:[
+      { t:"把擔心的事寫下來", d:"恐懼多半來自腦中模糊放大！拿張紙把「最怕發生什麼」寫成 1、2 條，看清問題先少慌一半。" },
+      { t:"以思勝恐（理性拆解）", d:"中醫「土剋水」像土堤擋洪水：查清楚實際資訊、列出下一步能做的 1 件小事，理性一上來就不怕了。" },
+      { t:"保暖腰腳＋深呼吸", d:"披件外套暖好後腰與雙腳，慢慢腹式深呼吸（金生水，肺氣向下歸腎），讓元氣穩住不再心慌。" }
+    ],
     hurtHead:"恐傷腎（長期恐懼耗傷腎精）",
-    hurtDesc:"處在驚嚇、害怕或高度緊張狀態，會讓屬「水」的腎氣往下散掉、消耗元氣。",
+    hurtDesc:"處在驚嚇、害怕或緊繃狀態，會讓屬「水」的腎氣往下散、消耗元氣，易心慌腳軟與腰痠。",
     hurtSyms:["心慌腳軟","腰痠畏冷","頻尿水腫","耳鳴聽力弱","掉髮疲倦"],
     cureHead:"以思勝恐（用理性思考安撫恐懼）",
     cureRule:"土剋水：腎屬水主恐；脾屬土主思",
-    curePoints:[
-      "覺得害怕、驚慌失措（水寒動盪）時，用「理性思考分析」（土）築起堤防穩住它。",
-      "把擔心的事寫在紙上、查清楚事實、列出 1、2、3 步驟，看清楚後恐懼自然退去。"
-    ],
     cureShort:"害怕慌張時把問題寫下來、理性分析對策，用「土」穩住恐懼。",
     cureFrom:"earth", cureFromLbl:"土（脾・思）",
     cureTo:"fire", cureToLbl:"火（心・喜：水剋火／以恐勝喜）",
@@ -813,31 +799,28 @@ var DATA = {
     feedTo:"wood", feedToLbl:"木（肝・水生木）",
     feedHead:"金水相生（潤肺氣往下滋補腎水）",
     feedRule:"金生水：肺屬金為母；腎屬水為子",
-    feedDetail:"肺（金）就像上方的雲氣，把呼吸的清氣與津液往下輸送滋養腎（水）；呼吸深沉、肺不乾燥，腎氣與體力才不會透支。",
-    feedPoints:[
-      "常練習慢吸慢吐的腹式深呼吸，讓肺氣向下歸納進腎。",
-      "多喝溫開水、吃銀耳、梨子、百合潤肺，能間接幫腎水補元氣。"
-    ],
-    meta:"方位：北｜五味：鹹｜五色：黑｜五季：冬｜五氣：寒｜生肖：豬、鼠｜天干：壬、癸",
-    care:"腰腹與雙腳保暖、飲食少過鹹、睡眠充足不透支，可適量吃黑芝麻、黑豆。",
+    feedDetail:"肺像天上雲氣，把呼吸的清氣與津液往下送進腎；多深呼吸、多喝溫水潤肺，腎氣與體力才飽滿。",
+    meta:"方位：北｜味：鹹｜色：黑｜季：冬｜氣：寒｜生肖：豬、鼠｜天干：壬、癸",
     whyKeTitle:"土為什麼剋水？",
-    whyKeShort:"厚實的泥土能築起堤防與水壩，擋住氾濫奔流的洪水！",
-    whyKeDetail:"洪水到處亂流時，堆起土石堤防就能把水擋住、引導歸位。當人感到恐懼驚慌、心慌意亂（水亂流）時，用屬「土」的理性思考（寫下事實與步驟）築好心理堤防，恐懼立刻安定下來。",
+    whyKeShort:"厚實泥土能築起堤防與水壩，擋住氾濫奔流的洪水！",
+    whyKeDetail:"洪水到處亂流時，堆起土石堤防就能把水擋住、引導歸位。感到恐懼驚慌（水亂流）時，用屬「土」的理性思考（寫下事實與步驟）築好堤防，恐懼立刻安定。",
     whyKeSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="土剋水：土堤擋住洪水"><rect width="220" height="118" fill="#f2f4f7"/><path d="M0 54 Q26 42 52 54 Q78 66 106 54 L106 94 L0 94 Z" fill="#232327"/><path d="M0 68 Q26 58 52 68 Q78 78 106 68" fill="none" stroke="#94a3b8" stroke-width="2"/><polygon points="98,94 122,34 156,34 182,94" fill="#c48e0c" stroke="#8a6104" stroke-width="2"/><path d="M180 78 Q200 76 220 78 L220 94 L180 94 Z" fill="#475569" opacity=".45"/><rect x="0" y="92" width="220" height="26" fill="#e2d7c3"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#2b231d">土築堤防：理性思考止恐慌</text></svg>',
     whyShengTitle:"金為什麼生水？",
-    whyShengShort:"冰涼金屬表面能凝結清晨露水，且金屬受熱可熔成液體流泉。",
+    whyShengShort:"冰涼金屬表面能凝結清晨露水，受熱也能化作液態流泉。",
     whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="金生水：金屬凝露成水"><rect width="220" height="118" fill="#f3f5f8"/><rect x="44" y="28" width="52" height="36" rx="8" fill="#ffffff" stroke="#596573" stroke-width="2.4"/><path d="M100 46 L128 46" stroke="#2e7d52" stroke-width="2.4" stroke-dasharray="4 2"/><path d="M156 26 Q174 52 156 66 Q138 52 156 26 Z" fill="#232327"/><path d="M132 62 Q142 76 132 84 Q122 76 132 62 Z" fill="#3a4556"/><rect x="0" y="92" width="220" height="26" fill="#e4dccb"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">金凝水露：肺氣充足生腎水</text></svg>',
     keys:"水 北 鹹 黑 寒 冬 腎 腎臟 膀胱 泌尿 頻尿 水腫 耳 耳朵 聽力 耳鳴 骨 骨骼 牙齒 腰痠 掉髮 畏冷 恐 恐懼 害怕 驚嚇 緊張 慌張 豬 鼠 壬 癸 思勝恐 土剋水 金生水 金水相生 養腎"
   }
 };
 
 var activeKey = "wood";
-var starMode = "focus"; // "focus" | "sheng" | "ke" | "all"
-var whyMode = "ke"; // "ke" | "sheng"
-var emoMode = "ke"; // "ke" | "sheng"
+var activePane = "pane-visual";
+var starMode = "focus";
+var whyMode = "ke";
+var emoMode = "ke";
 var pairA = "wood", pairB = "earth";
+
 var qInput = document.getElementById("qInput");
-var detailArea = document.getElementById("detailArea");
+var reliefArea = document.getElementById("reliefArea");
 var starCaption = document.getElementById("starCaption");
 var emoGrid = document.getElementById("emoGrid");
 var emoHint = document.getElementById("emoHint");
@@ -847,17 +830,71 @@ var pairResult = document.getElementById("pairResult");
 
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];});}
 
+function switchPane(paneId, shouldScroll){
+  activePane = paneId;
+  document.querySelectorAll("#subTabs button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-pane") === paneId); });
+  document.querySelectorAll(".tab-pane").forEach(function(p){ p.classList.toggle("on", p.id === paneId); });
+  if(shouldScroll){
+    var el = document.getElementById(paneId);
+    if(el) el.scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+}
+
+function reliefCardHtml(k, matchNote){
+  var d = DATA[k];
+  return '<article class="relief-card '+k+'">'+
+    '<div class="relief-hd">'+
+      '<div class="relief-hd-main">💡 '+esc(d.moodTitle)+(matchNote?' <small style="font-weight:700;opacity:.92">（'+esc(matchNote)+'）</small>':'')+'</div>'+
+      '<span class="relief-hd-sub">'+esc(d.badge)+'</span>'+
+    '</div>'+
+    '<div class="relief-body">'+
+      '<div class="do-box">'+
+        '<div class="do-title">✅ 現在怎麼消解？照這 3 招做 <span class="do-pill">'+esc(d.cureHead)+'・'+esc(d.cureRule.split("：")[0])+'</span></div>'+
+        '<div class="do-steps">'+d.doSteps.map(function(s,idx){
+          return '<div class="do-step"><div class="do-step-hd"><span class="do-num">'+(idx+1)+'</span><span>'+esc(s.t)+'</span></div><p>'+esc(s.d)+'</p></div>';
+        }).join("")+'</div>'+
+      '</div>'+
+      '<div class="info-2col">'+
+        '<div class="mini-box hurt">'+
+          '<h3>🩺 為什麼會不舒服？'+esc(d.hurtHead)+'</h3>'+
+          '<p>'+esc(d.hurtDesc)+'</p>'+
+          '<div class="parts-inline">'+
+            '<div class="p-chip"><span class="k">五臟</span><span class="v">'+esc(d.zang)+'</span></div>'+
+            '<div class="p-chip"><span class="k">五腑</span><span class="v">'+esc(d.fu)+'</span></div>'+
+            '<div class="p-chip"><span class="k">五官</span><span class="v">'+esc(d.guan)+'</span></div>'+
+            '<div class="p-chip"><span class="k">五體</span><span class="v">'+esc(d.ti)+'</span></div>'+
+          '</div>'+
+          '<div class="sym-tags">'+d.hurtSyms.map(function(s){return '<span class="sym-tag">'+esc(s)+'</span>';}).join("")+'</div>'+
+        '</div>'+
+        '<div class="mini-box feed">'+
+          '<h3>🌱 原理圖解＆日常補養（'+esc(d.feedHead.split("（")[0])+'）</h3>'+
+          '<div class="why-row">'+d.whyKeSvg+'<div><b>'+esc(d.whyKeTitle)+'</b><p>'+esc(d.whyKeDetail)+'</p></div></div>'+
+          '<div class="why-row">'+d.whyShengSvg+'<div><b>'+esc(d.feedHead)+'（'+esc(d.feedRule.split("：")[0])+'）</b><p>'+esc(d.feedDetail)+'</p></div></div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="next-bar">'+
+        '<div class="next-meta">'+esc(d.meta)+'</div>'+
+        '<div class="next-btns">'+
+          '<button type="button" class="next-btn" data-go-pane="pane-visual">🧍 看人體圖＆星圖</button>'+
+          '<button type="button" class="next-btn" data-go-pane="pane-why">🌱 看木剋土＆兩行查表</button>'+
+          '<button type="button" class="next-btn" data-pick="'+d.cureFrom+'">🛡️ 換看化解方：'+esc(d.cureFromLbl)+'</button>'+
+          '<button type="button" class="next-btn" data-pick="'+d.feedFrom+'">💧 換看滋養方：'+esc(d.feedFromLbl)+'</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+  '</article>';
+}
+
 function renderWhyGrid(){
   var isKe = whyMode === "ke";
   whyHint.textContent = isKe
-    ? "用大自然一眼看懂「為什麼木剋土、金剋木、水剋火…」，點任一張圖立即連動上方人體圖與情志化解！"
+    ? "用大自然一眼看懂「為什麼木剋土、金剋木、水剋火…」，點任一張圖立即連動上方消解指引！"
     : "用大自然一眼看懂「為什麼水生木、木生火、火生土…」，了解哪一行負責日常滋養！";
-  // 排序讓「木剋土」排第一張，使用者打開一眼就看到！
   var seq = isKe ? ["earth","water","fire","metal","wood"] : ["wood","fire","earth","metal","water"];
   whyGrid.innerHTML = seq.map(function(k){
     var d = DATA[k];
-    var pairLbl = isKe ? d.cureRule.split("：")[0] : d.feedFromLbl.replace(/^.*（|）$/g,"").split("・").pop();
-    var tag = isKe ? d.cureHead.split("（")[0] : ("滋養" + d.name + "（" + d.zang + "）");
+    var pairLbl = isKe ? d.cureRule.split("：")[0] : d.feedRule.split("：")[0];
+    var tag = isKe ? d.cureHead.split("（")[0] : d.feedHead.split("（")[0];
     var title = isKe ? d.whyKeTitle : d.whyShengTitle;
     var desc = isKe ? d.whyKeShort : d.whyShengShort;
     var svg = isKe ? d.whyKeSvg : d.whyShengSvg;
@@ -875,21 +912,19 @@ function renderWhyGrid(){
 function renderEmoGrid(){
   var isKe = emoMode === "ke";
   emoHint.textContent = isKe
-    ? "依五行相剋，用另一種情緒中和過旺情緒（點任一張卡片，上方人體圖與星圖同步切換）。"
+    ? "依五行相剋，用另一種情緒中和過旺情緒（點任一張卡片，上方立即顯示 3 招消解方法）。"
     : "依五行相生「虛則補其母」，補好上一行臟腑就能自然滋養這一行（點任一張卡片同步切換）。";
   emoGrid.innerHTML = ORDER.map(function(k){
     var d = DATA[k];
     if(isKe){
-      var cr = d.cureRule.split("：")[0];
       return '<button type="button" class="emo-card'+(k===activeKey?' on':'')+'" data-pick="'+k+'">'+
-        '<div class="emo-top"><span>'+esc(d.cureHead.split("（")[0])+'</span><span class="emo-k">'+esc(cr)+'</span></div>'+
+        '<div class="emo-top"><span>'+esc(d.cureHead.split("（")[0])+'</span><span class="emo-k">'+esc(d.cureRule.split("：")[0])+'</span></div>'+
         '<div class="emo-hurt">'+esc(d.hurtHead.split("（")[0])+'（'+d.name+'）</div>'+
         '<div class="emo-say">'+esc(d.cureShort)+'</div>'+
       '</button>';
     }
-    var fr = d.feedRule.split("：")[0];
     return '<button type="button" class="emo-card'+(k===activeKey?' on':'')+'" data-pick="'+k+'">'+
-      '<div class="emo-top"><span>'+esc(d.feedHead.split("（")[0])+'</span><span class="emo-k">'+esc(fr)+'</span></div>'+
+      '<div class="emo-top"><span>'+esc(d.feedHead.split("（")[0])+'</span><span class="emo-k">'+esc(d.feedRule.split("：")[0])+'</span></div>'+
       '<div class="emo-hurt" style="color:#1e4b40">'+esc(d.feedRule.split("：")[1])+'</div>'+
       '<div class="emo-say">'+esc(d.whyShengShort)+'</div>'+
     '</button>';
@@ -905,7 +940,7 @@ function renderPairResult(){
       '<div>'+a.whyShengSvg+'</div>'+
       '<div>'+
         '<div class="pair-res-hd"><span class="pair-badge same">同五行・比和</span><span class="pair-res-title">'+a.name+' 配 '+b.name+'（同氣相求）</span></div>'+
-        '<p class="pair-res-txt">兩邊都屬「<b>'+a.name+'（'+a.zang+'・'+a.zhi+'）</b>」，氣場相同容易共鳴，但也要避免過旺失衡；可搭配<b>'+esc(a.cureFromLbl)+'</b>來平衡，或用<b>'+esc(a.feedFromLbl)+'</b>來滋養。</p>'+
+        '<p class="pair-res-txt">兩邊都屬「<b>'+a.name+'（'+a.zang+'・'+a.zhi+'）</b>」，氣場相同容易共鳴，也要避免過旺失衡；可搭配<b>'+esc(a.cureFromLbl)+'</b>來平衡，或用<b>'+esc(a.feedFromLbl)+'</b>來滋養。</p>'+
       '</div></div>';
     return;
   }
@@ -924,67 +959,18 @@ function renderPairResult(){
     '<div>'+
       '<div class="pair-res-hd"><span class="pair-badge '+(isKe?'ke':'sheng')+'">'+(isKe?'相剋・情緒對治':'相生・母子滋養')+'</span><span class="pair-res-title">'+esc(title)+'</span></div>'+
       '<p class="pair-res-txt"><b>'+esc(whyT)+'</b> '+esc(whyBody)+'</p>'+
-      '<div class="jump-btns" style="margin-top:8px"><button type="button" class="jump-btn" data-pick="'+target.key+'">🔎 在上方人體圖與星圖查看「'+target.name+'（'+target.zang+'）」</button></div>'+
+      '<div class="next-btns" style="margin-top:8px"><button type="button" class="next-btn" data-pick="'+target.key+'">💡 帶入上方看「'+target.name+'（'+target.zang+'）」怎麼消解</button></div>'+
     '</div></div>';
-}
-
-function detailCardHtml(k, note){
-  var d = DATA[k];
-  return '<article class="detail-card '+k+'">'+
-    '<div class="detail-hd"><span>'+esc(d.title)+(note?' <small style="font-weight:700;opacity:.92">（'+esc(note)+'）</small>':'')+'</span><span class="hd-badge">'+esc(d.badge)+'</span></div>'+
-    '<div class="detail-body">'+
-      '<div>'+
-        '<div class="step-title"><span class="step-num">1</span>身體對應部位（一眼對照）</div>'+
-        '<div class="parts-4">'+
-          '<div class="part-tile"><span class="k">五臟</span><span class="v">'+esc(d.zang)+'</span><span class="sub">'+esc(d.zangSub)+'</span></div>'+
-          '<div class="part-tile"><span class="k">五腑</span><span class="v">'+esc(d.fu)+'</span><span class="sub">'+esc(d.fuSub)+'</span></div>'+
-          '<div class="part-tile"><span class="k">五官</span><span class="v">'+esc(d.guan)+'</span><span class="sub">'+esc(d.guanSub)+'</span></div>'+
-          '<div class="part-tile"><span class="k">五體</span><span class="v">'+esc(d.ti)+'</span><span class="sub">'+esc(d.tiSub)+'</span></div>'+
-        '</div>'+
-      '</div>'+
-      '<div class="two-col">'+
-        '<div class="box-hurt">'+
-          '<div class="step-title"><span class="step-num">2</span>臟腑對應：'+esc(d.hurtHead)+'</div>'+
-          '<p style="margin:0">'+esc(d.hurtDesc)+'</p>'+
-          '<div class="sym-tags">'+d.hurtSyms.map(function(s){return '<span class="sym-tag">'+esc(s)+'</span>';}).join("")+'</div>'+
-        '</div>'+
-        '<div class="box-cure">'+
-          '<div class="step-title"><span class="step-num">3</span>相剋對治：'+esc(d.cureHead)+'</div>'+
-          '<span class="cure-rule-pill">'+esc(d.cureRule)+'</span>'+
-          '<div class="why-inline">'+d.whyKeSvg+'<div class="why-cap"><b>'+esc(d.whyKeTitle)+'</b><br>'+esc(d.whyKeDetail)+'</div></div>'+
-          '<ul class="easy-list">'+d.curePoints.map(function(p){return '<li>'+esc(p)+'</li>';}).join("")+'</ul>'+
-          '<div class="sub-rel-bar"><span>⚡ 我能制衡：<b>'+esc(d.cureToLbl)+'</b></span><button type="button" class="mini-jump" data-pick="'+d.cureTo+'">去看 '+DATA[d.cureTo].name+' →</button></div>'+
-        '</div>'+
-      '</div>'+
-      '<div class="box-feed">'+
-        '<div class="step-title"><span class="step-num">4</span>相生滋養：'+esc(d.feedHead)+'</div>'+
-        '<span class="cure-rule-pill">'+esc(d.feedRule)+'</span>'+
-        '<div class="why-inline">'+d.whyShengSvg+'<div class="why-cap"><b>'+esc(d.whyShengTitle)+'</b><br>'+esc(d.whyShengShort)+' '+esc(d.feedDetail)+'</div></div>'+
-        '<ul class="easy-list">'+d.feedPoints.map(function(p){return '<li>'+esc(p)+'</li>';}).join("")+'</ul>'+
-        '<div class="sub-rel-bar"><span>🌱 我去滋養（子）：<b>'+esc(d.feedToLbl)+'</b></span><button type="button" class="mini-jump" data-pick="'+d.feedTo+'">去看 '+DATA[d.feedTo].name+' →</button></div>'+
-      '</div>'+
-      '<div class="meta-strip">'+
-        '<div class="meta-txt"><b>日常保養：</b>'+esc(d.care)+'<br><span style="color:var(--mut)">'+esc(d.meta)+'</span></div>'+
-        '<div class="jump-btns">'+
-          '<button type="button" class="jump-btn" data-pick="'+d.cureFrom+'">🛡️ 看化解方：'+esc(d.cureFromLbl)+'</button>'+
-          '<button type="button" class="jump-btn" data-pick="'+d.feedFrom+'">🌱 看滋養方：'+esc(d.feedFromLbl)+'</button>'+
-        '</div>'+
-      '</div>'+
-    '</div>'+
-  '</article>';
 }
 
 function updateVisuals(keys){
   var mainKey = keys[0] || activeKey;
   var d = DATA[mainKey];
-  // 1. Update human SVG
   document.querySelectorAll("#humanSvg .svg-el").forEach(function(g){
-    var k = g.getAttribute("data-pick");
-    var hit = keys.indexOf(k) >= 0;
+    var hit = keys.indexOf(g.getAttribute("data-pick")) >= 0;
     g.classList.toggle("active", hit);
     g.classList.toggle("dim", !hit);
   });
-  // 2. Update star SVG nodes & arrows
   document.querySelectorAll("#starSvg .star-node").forEach(function(n){
     var k = n.getAttribute("data-pick");
     var isSel = k === mainKey;
@@ -1012,15 +998,14 @@ function updateVisuals(keys){
     a.classList.toggle("hide-mode", hide);
     a.classList.toggle("dim", starMode === "all" && !isCureIn && !isFeedIn);
   });
-  // 3. Star caption (all 4 relations clearly labeled!)
   starCaption.innerHTML =
     '<span class="sc-pill feed">🌱 誰生'+d.name+'：'+esc(d.feedFromLbl)+'</span>'+
     '<span class="sc-pill out">🌿 '+d.name+'生誰：'+esc(d.feedToLbl)+'</span>'+
     '<span class="sc-pill cure">🛡️ 誰剋'+d.name+'：'+esc(d.cureRule.split("：")[0])+'（'+esc(d.cureHead.split("（")[0])+'）</span>'+
     '<span class="sc-pill out">⚡ '+d.name+'剋誰：'+esc(d.cureToLbl.split("：")[1].split("／")[0])+'</span>';
-  // 4. Sync buttons, emotion cards & 13-col table
+
   document.querySelectorAll("[data-pick]").forEach(function(el){
-    if(el.closest("#humanSvg") || el.closest("#starSvg") || el.classList.contains("jump-btn")) return;
+    if(el.closest("#humanSvg") || el.closest("#starSvg") || el.classList.contains("next-btn")) return;
     var hit = keys.indexOf(el.getAttribute("data-pick")) >= 0;
     if(el.tagName === "TR") el.classList.toggle("sel", hit);
     else el.classList.toggle("on", hit);
@@ -1031,9 +1016,9 @@ function selectKey(k, opts){
   if(!DATA[k]) return;
   activeKey = k;
   if(!opts || !opts.keepInput) qInput.value = "";
-  detailArea.innerHTML = detailCardHtml(k, "");
+  reliefArea.innerHTML = reliefCardHtml(k, "");
   updateVisuals([k]);
-  if(opts && opts.scroll) detailArea.scrollIntoView({ behavior:"smooth", block:"nearest" });
+  if(opts && opts.scrollTop) reliefArea.scrollIntoView({ behavior:"smooth", block:"nearest" });
 }
 
 function runSearch(){
@@ -1042,19 +1027,23 @@ function runSearch(){
   var tokens = q.split(/[\s、,，/]+/).filter(Boolean);
   var hits = ORDER.filter(function(k){
     var d = DATA[k];
-    var hay = [d.keys, d.hurtHead, d.hurtDesc, d.cureHead, d.cureRule, d.curePoints.join(" "), d.feedHead, d.feedRule, d.feedDetail, d.feedPoints.join(" "), d.care].join(" ");
+    var hay = [d.keys, d.moodTitle, d.hurtHead, d.hurtDesc, d.cureHead, d.cureRule, d.feedHead, d.feedRule, d.feedDetail, d.doSteps.map(function(s){return s.t+s.d;}).join(" ")].join(" ");
     return tokens.every(function(tk){ return hay.indexOf(tk) >= 0; });
   });
   if(!hits.length){
-    detailArea.innerHTML = '<div class="empty-msg">找不到「'+esc(q)+'」的對應，試試輸入：生氣、大哭、心悸、失眠、眼睛、肝、胃、焦慮、咳嗽、腰痠、恐懼、酸、兔、甲。</div>';
+    reliefArea.innerHTML = '<div class="empty-msg">找不到「'+esc(q)+'」，試試輸入：生氣、心悸、木剋土、培土生金、眼睛、胃、焦慮、咳嗽、腰痠、兔、甲。</div>';
     return;
   }
   activeKey = hits[0];
-  detailArea.innerHTML = hits.map(function(k){ return detailCardHtml(k, "符合「"+q+"」"); }).join("");
+  reliefArea.innerHTML = hits.map(function(k){ return reliefCardHtml(k, "符合「"+q+"」"); }).join("");
   updateVisuals(hits);
 }
 
 document.addEventListener("click", function(e){
+  var gp = e.target.closest("[data-go-pane]");
+  if(gp){ switchPane(gp.getAttribute("data-go-pane"), true); return; }
+  var tb = e.target.closest("#subTabs button");
+  if(tb){ switchPane(tb.getAttribute("data-pane"), false); return; }
   var pa = e.target.closest("[data-pa]");
   if(pa){ pairA = pa.getAttribute("data-pa"); renderPairResult(); return; }
   var pb = e.target.closest("[data-pb]");
@@ -1062,8 +1051,8 @@ document.addEventListener("click", function(e){
   var pick = e.target.closest("[data-pick]");
   if(pick){
     var k = pick.getAttribute("data-pick");
-    var shouldScroll = !!(pick.closest("#refTbl") || pick.closest("#emoGrid") || pick.closest("#whyGrid") || pick.closest("#pairResult"));
-    selectKey(k, { scroll: shouldScroll });
+    var scrollUp = !!(pick.closest("#pane-why") || pick.closest("#pane-remedy") || pick.closest("#pane-table") || pick.closest("#humanSvg") || pick.closest("#starSvg"));
+    selectKey(k, { scrollTop: scrollUp });
     return;
   }
   var wm = e.target.closest("#whyModeSeg button");
@@ -1092,7 +1081,7 @@ document.addEventListener("keydown", function(e){
   var pick = e.target.closest("[data-pick]");
   if(pick && (pick.closest("#humanSvg") || pick.closest("#starSvg"))){
     e.preventDefault();
-    selectKey(pick.getAttribute("data-pick"));
+    selectKey(pick.getAttribute("data-pick"), { scrollTop: true });
   }
 });
 qInput.addEventListener("input", runSearch);
@@ -1107,7 +1096,7 @@ renderPairResult();
 renderWhyGrid();
 renderEmoGrid();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=3").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=4").catch(function(){}); }
 })();
 </script>
 </body>
