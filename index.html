@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v1">
-<link rel="manifest" href="manifest.webmanifest?v=1">
+<meta name="app-version" content="v2">
+<link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png">
 <title>五行部位・身體與情志對治</title>
@@ -195,6 +195,30 @@ body{
 .sym-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .sym-tag{padding:3px 10px;border-radius:999px;background:#fff;border:1px solid #e2bfb5;color:#7a1c1f;font-size:.84em;font-weight:700}
 .cure-rule-pill{display:inline-block;margin:2px 0 6px;padding:3px 11px;border-radius:999px;background:#1e4b40;color:#fff;font-size:.86em;font-weight:800}
+.why-inline{display:grid;grid-template-columns:168px minmax(0,1fr);gap:10px;align-items:center;margin:8px 0;padding:8px 10px;border-radius:12px;background:#fff;border:1px solid #cde0d3}
+@media(max-width:560px){.why-inline{grid-template-columns:1fr}}
+.why-inline svg{width:100%;max-width:190px;height:auto;display:block;margin:0 auto;border-radius:9px}
+.why-inline .why-cap{font-size:.9em;line-height:1.6;color:#2c2620}
+.why-inline .why-cap b{color:#174a3a}
+
+/* Why-Control / Why-Feed Visual Story Cards */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:12px}
+.why-card{
+  text-align:left;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;
+  background:#fffdf9;cursor:pointer;font:inherit;color:var(--ink);padding:0;
+  display:flex;flex-direction:column;transition:all .14s;
+}
+.why-card:hover{border-color:var(--jade2);transform:translateY(-1px);box-shadow:0 4px 14px rgba(43,35,29,.09)}
+.why-card.on{border-color:var(--jade);box-shadow:0 4px 16px rgba(30,75,64,.2);background:#f3faf6}
+.why-card .why-svg{width:100%;display:block;background:#faf6ee;border-bottom:1px solid #e7decb}
+.why-card .why-svg svg{width:100%;height:auto;display:block}
+.why-card .why-bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px}
+.why-card .why-t{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:900;font-size:1.04em;color:#8f161b}
+.why-card.feed .why-t{color:var(--jade)}
+.why-card .why-tag{font-size:.74em;padding:2px 8px;border-radius:999px;background:#efe6d7;color:#3f362c;font-weight:800;white-space:nowrap}
+.why-card.on .why-tag{background:var(--jade);color:#fff}
+.why-card .why-q{font-size:.88em;font-weight:800;color:var(--ink)}
+.why-card .why-a{font-size:.84em;color:#554c42;line-height:1.58}
 
 .meta-strip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:12px;background:#faf6ee;border:1px dashed var(--line-strong)}
 .meta-txt{font-size:.9em;color:#4a4035;line-height:1.6}
@@ -254,7 +278,7 @@ body{
     <div class="hero-left">
       <img class="hero-ic" src="icon-192.png" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v1</span></h1>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v2</span></h1>
         <p class="hero-sub">人體部位視覺圖・五行生剋星圖・中醫情緒對治・13 欄核對總表</p>
       </div>
     </div>
@@ -501,7 +525,20 @@ body{
   <!-- 3. 易讀型三步解析卡 -->
   <section class="detail-wrap" id="detailArea" aria-live="polite"></section>
 
-  <!-- 4. 中醫情志療法五組速查 -->
+  <!-- 4. 為什麼相剋／相生？自然視覺圖解 -->
+  <section class="card" aria-label="五行相剋相生原理視覺圖解">
+    <div class="card-hd">
+      <h2>🌱 為什麼「木剋土」？五行相剋・相生自然圖解</h2>
+      <div class="seg-mini" id="whyModeSeg" role="group" aria-label="切換相剋或相生原理">
+        <button type="button" class="on" data-wmode="ke">相剋 5 組（為什麼能剋）</button>
+        <button type="button" data-wmode="sheng">相生 5 組（為什麼能生）</button>
+      </div>
+    </div>
+    <p class="hint" id="whyHint">用大自然一眼看懂「為什麼木剋土、金剋木、水剋火…」，點任一張圖立即連動上方人體圖與情志化解！</p>
+    <div class="why-grid" id="whyGrid"></div>
+  </section>
+
+  <!-- 5. 中醫情志療法五組速查 -->
   <section class="card" aria-label="五志情緒對治速查">
     <div class="card-hd">
       <h2>🧠 中醫情志療法・五組「以情勝情」速查</h2>
@@ -533,7 +570,7 @@ body{
     <p class="hint" style="margin:8px 0 0">※ 五體依傳統《黃帝內經》正確對應校正：肝主筋（木）、心主脈（火）、脾主肉（土）、肺主皮毛（金）、腎主骨（水）。</p>
   </section>
 
-  <footer class="foot">五行部位 v1｜傳統五行與中醫情志基礎對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v2｜傳統五行與中醫情志基礎對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <script>
@@ -560,7 +597,14 @@ var DATA = {
     feedFrom:"water", feedFromLbl:"水（腎・水生木）",
     meta:"方位：東｜五味：酸｜五色：青綠｜五季：春｜五氣：風｜生肖：虎、兔｜天干：甲、乙",
     care:"早睡養肝、少熬夜動怒、適度拉筋伸展、多吃深綠色蔬果。",
-    keys:"木 東 酸 青 綠 風 春 肝 膽 目 眼 眼睛 視力 筋 筋膜 指甲 肩頸 抽筋 怒 生氣 發怒 暴怒 煩躁 脾氣 胸悶 鬱結 血壓 虎 兔 甲 乙 哭 大哭 悲勝怒"
+    whyKeTitle:"金為什麼剋木？",
+    whyKeShort:"金屬斧頭與剪刀能砍伐、修剪過旺的樹木枝葉。",
+    whyKeDetail:"就像果樹長太狂需要金屬剪刀修枝，肝火過旺暴怒時，用屬「金」的收斂宣洩（大哭、深呼吸）就能把衝太猛的怒氣修平冷靜。",
+    whyKeSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="金剋木：斧頭修剪樹木"><rect width="220" height="118" fill="#f7f3ea"/><rect x="0" y="92" width="220" height="26" fill="#e5d7be"/><rect x="134" y="46" width="16" height="50" rx="3" fill="#7c5333"/><circle cx="142" cy="36" r="24" fill="#52943e"/><circle cx="126" cy="44" r="16" fill="#63a84d"/><circle cx="158" cy="44" r="16" fill="#468134"/><path d="M98 72 L132 62" stroke="#b82428" stroke-width="2.2" stroke-dasharray="4 2"/><g transform="translate(56,42) rotate(-18)"><rect x="0" y="18" width="52" height="8" rx="4" fill="#9a6b42"/><path d="M38 6 L60 2 Q66 18 58 34 L38 28 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2.2"/><path d="M55 4 Q62 18 55 32" fill="none" stroke="#94a3b8" stroke-width="2"/></g><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#2b231d">金斧修木：收斂過旺怒火</text></svg>',
+    whyShengTitle:"水為什麼生木？",
+    whyShengShort:"雨水與水分澆灌土壤，樹木吸收水分才能發芽茁壯。",
+    whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="水生木：雨水澆灌樹木"><rect width="220" height="118" fill="#eef6f2"/><rect x="0" y="92" width="220" height="26" fill="#dfd2bc"/><path d="M58 22 Q58 38 48 38 Q38 38 38 22 Q48 8 58 22 Z" fill="#2c3e50"/><path d="M84 36 Q84 48 76 48 Q68 48 68 36 Q76 24 84 36 Z" fill="#3b5978"/><path d="M86 58 Q106 58 118 66" fill="none" stroke="#2e7d52" stroke-width="2.4" stroke-dasharray="4 2"/><rect x="140" y="50" width="14" height="44" rx="3" fill="#7c5333"/><circle cx="147" cy="38" r="22" fill="#52943e"/><circle cx="133" cy="46" r="14" fill="#63a84d"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">雨水潤木：腎精充足養肝氣</text></svg>',
+    keys:"木 東 酸 青 綠 風 春 肝 膽 目 眼 眼睛 視力 筋 筋膜 指甲 肩頸 抽筋 怒 生氣 發怒 暴怒 煩躁 脾氣 胸悶 鬱結 血壓 虎 兔 甲 乙 哭 大哭 悲勝怒 金剋木"
   },
   fire:{
     key:"fire", name:"火", title:"火｜心・小腸・舌・脈（血脈）", badge:"南・苦・紅・夏・蛇馬・丙丁",
@@ -580,7 +624,14 @@ var DATA = {
     feedFrom:"wood", feedFromLbl:"木（肝・木生火）",
     meta:"方位：南｜五味：苦｜五色：紅｜五季：夏｜五氣：熱｜生肖：蛇、馬｜天干：丙、丁",
     care:"情緒平穩戒大起大落、少熬夜與過量咖啡因、適度有氧運動顧循環。",
-    keys:"火 南 苦 紅 熱 夏 心 心臟 小腸 舌 舌頭 口破 脈 血脈 血管 循環 喜 開心 亢奮 興奮 大喜 激動 心悸 失眠 睡不著 心神不寧 蛇 馬 丙 丁 恐勝喜"
+    whyKeTitle:"水為什麼剋火？",
+    whyKeShort:"清水澆在熊熊烈火上，能立刻降溫、熄滅過旺火勢。",
+    whyKeDetail:"就像滾燙火焰遇水立刻降溫，當心神太嗨亢奮、睡不著（火過旺）時，用屬「水」的冷靜敬畏與沉澱，就能讓浮躁心火平靜下來。",
+    whyKeSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="水剋火：水澆熄烈火"><rect width="220" height="118" fill="#fdf4f1"/><rect x="0" y="92" width="220" height="26" fill="#e6d6c3"/><path d="M74 14 Q90 36 74 48 Q58 36 74 14 Z" fill="#232327"/><path d="M104 20 Q116 36 104 45 Q92 36 104 20 Z" fill="#3a4556"/><path d="M96 48 L124 62" stroke="#232327" stroke-width="2.2" stroke-dasharray="4 2"/><path d="M144 36 C160 54 166 72 152 88 C144 94 128 94 122 86 C112 72 122 52 132 46 C130 56 138 56 144 36 Z" fill="#c62828"/><path d="M140 58 C148 68 150 78 142 86 C136 88 130 84 130 76 C130 68 136 64 140 58 Z" fill="#f59e0b"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#2b231d">水澆烈火：冷靜降溫定心神</text></svg>',
+    whyShengTitle:"木為什麼生火？",
+    whyShengShort:"乾燥木柴燃燒生火，木頭是火焰持續發亮的燃料。",
+    whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="木生火：木柴燃燒生火"><rect width="220" height="118" fill="#fdf5ee"/><rect x="0" y="92" width="220" height="26" fill="#e5d6c0"/><rect x="66" y="76" width="88" height="12" rx="5" fill="#7c5333" transform="rotate(-10 110 82)"/><rect x="66" y="76" width="88" height="12" rx="5" fill="#5e3d23" transform="rotate(10 110 82)"/><path d="M110 22 C130 42 136 62 122 76 C114 82 104 82 98 76 C84 62 92 40 102 34 C100 44 106 44 110 22 Z" fill="#c62828"/><path d="M110 46 C119 56 121 68 113 74 C108 77 102 74 101 66 C100 58 106 52 110 46 Z" fill="#fbbf24"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">木柴生火：肝氣順暢助心血</text></svg>',
+    keys:"火 南 苦 紅 熱 夏 心 心臟 小腸 舌 舌頭 口破 脈 血脈 血管 循環 喜 開心 亢奮 興奮 大喜 激動 心悸 失眠 睡不著 心神不寧 蛇 馬 丙 丁 恐勝喜 水剋火"
   },
   earth:{
     key:"earth", name:"土", title:"土｜脾胃・口（嘴唇）・肉（肌肉）", badge:"中央・甘・黃・長夏・牛龍羊狗・戊己",
@@ -600,7 +651,14 @@ var DATA = {
     feedFrom:"fire", feedFromLbl:"火（心・火生土）",
     meta:"方位：中央｜五味：甘（甜）｜五色：黃｜五季：長夏｜五氣：濕｜生肖：牛、龍、羊、狗｜天干：戊、己",
     care:"三餐定時吃溫熱食物、少冰飲甜膩、飯後輕鬆散步、減少過度操心。",
-    keys:"土 中央 甘 甜 黃 濕 長夏 脾 胃 腸胃 消化 脹氣 胃痛 胃口 口 嘴 嘴唇 肉 肌肉 四肢 水腫 疲倦 思 思慮 焦慮 操心 多慮 鑽牛角尖 牛 龍 羊 狗 戊 己 怒勝思"
+    whyKeTitle:"木為什麼剋土？",
+    whyKeShort:"樹根深深扎進土裡、破開板結硬土並吸收土壤養分！",
+    whyKeDetail:"泥土太硬或積水板結時，只有樹木的根系能鑽進去「鬆土、破土、抓牢土壤」。對應身體與情緒：想太多鑽牛角尖（土鬱板結）時，用屬「木」的舒展與果斷行動（運動流汗、乾脆表態），就能把打結的思緒一舉破開！",
+    whyKeSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="木剋土：樹根扎入並破開硬土"><rect width="220" height="118" fill="#faf5e6"/><rect x="0" y="64" width="220" height="54" fill="#c8910b"/><path d="M0 64 Q55 58 110 64 Q165 70 220 64 L220 74 L0 74 Z" fill="#d9a520"/><rect x="102" y="34" width="16" height="34" rx="3" fill="#6d472a"/><circle cx="110" cy="24" r="22" fill="#4d8f3b"/><circle cx="92" cy="32" r="14" fill="#61a54d"/><circle cx="128" cy="32" r="14" fill="#3f7a2f"/><path d="M108 66 Q94 78 72 86 M110 66 Q106 84 96 94 M112 66 Q124 80 148 87 M110 66 Q118 82 126 94" fill="none" stroke="#3b2614" stroke-width="3.2" stroke-linecap="round"/><path d="M78 74 L68 70 M142 75 L154 71" stroke="#fff6d6" stroke-width="2" stroke-linecap="round"/><rect x="18" y="96" width="184" height="18" rx="9" fill="rgba(255,253,245,.92)"/><text x="110" y="109" text-anchor="middle" font-size="11.5" font-weight="900" fill="#2b231d">樹根破土：鬆開鬱結與鑽牛角尖</text></svg>',
+    whyShengTitle:"火為什麼生土？",
+    whyShengShort:"烈火燒盡草木後化成灰燼，化作肥沃泥土滋養大地。",
+    whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="火生土：火焰化灰成土"><rect width="220" height="118" fill="#fdf6eb"/><path d="M58 24 C74 42 78 58 66 72 C58 78 46 76 42 68 C34 54 44 38 50 32 C48 42 54 42 58 24 Z" fill="#c62828"/><path d="M84 58 L114 58" stroke="#2e7d52" stroke-width="2.5" stroke-dasharray="4 2"/><path d="M112 90 Q152 44 196 90 Z" fill="#c48e0c"/><path d="M126 90 Q154 62 184 90 Z" fill="#d9a520"/><rect x="0" y="90" width="220" height="28" fill="#eadcc4"/><text x="110" y="109" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">火化灰成土：心陽溫暖助脾胃</text></svg>',
+    keys:"土 中央 甘 甜 黃 濕 長夏 脾 胃 腸胃 消化 脹氣 胃痛 胃口 口 嘴 嘴唇 肉 肌肉 四肢 水腫 疲倦 思 思慮 焦慮 操心 多慮 鑽牛角尖 牛 龍 羊 狗 戊 己 怒勝思 木剋土 為什麼木剋土 樹根"
   },
   metal:{
     key:"metal", name:"金", title:"金｜肺・大腸・鼻・皮毛（皮膚毛髮）", badge:"西・辛・白・秋・猴雞・庚辛",
@@ -620,7 +678,14 @@ var DATA = {
     feedFrom:"earth", feedFromLbl:"土（脾・土生金）",
     meta:"方位：西｜五味：辛｜五色：白｜五季：秋｜五氣：燥｜生肖：猴、雞｜天干：庚、辛",
     care:"常做腹式深呼吸、多喝溫水保濕、秋冬防燥，可吃梨子、銀耳、山藥等白色食材。",
-    keys:"金 西 辛 辣 白 燥 秋 肺 氣管 呼吸 咳嗽 乾咳 氣短 大腸 便秘 排便 鼻 鼻子 過敏 鼻塞 皮毛 皮膚 乾燥 毛髮 悲 悲傷 難過 憂鬱 委屈 嘆氣 哭 猴 雞 庚 辛 喜勝悲"
+    whyKeTitle:"火為什麼剋金？",
+    whyKeShort:"高溫烈火能把冰冷堅硬的金屬燒紅、熔化並重新塑形。",
+    whyKeDetail:"金屬又冷又硬，但遇到熊熊爐火就會軟化流動。當心情陷入悲傷低落、胸口悶硬（金鬱）時，用屬「火」的溫暖與喜悅（陽光、笑聲、陪伴）就能把冰冷憂鬱融化開來。",
+    whyKeSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="火剋金：烈火熔化金屬"><rect width="220" height="118" fill="#f7f5f0"/><rect x="0" y="92" width="220" height="26" fill="#e5dccb"/><path d="M90 54 C104 38 118 38 132 54 C140 68 134 86 110 88 C86 86 82 68 90 54 Z" fill="#c62828"/><path d="M100 62 C108 52 114 52 122 62 C126 72 120 82 110 82 C100 82 96 72 100 62 Z" fill="#f59e0b"/><polygon points="74,26 146,26 136,48 84,48" fill="#ffffff" stroke="#596573" stroke-width="2.4"/><circle cx="102" cy="54" r="3.5" fill="#e2e8f0" stroke="#596573" stroke-width="1"/><circle cx="118" cy="56" r="3" fill="#e2e8f0" stroke="#596573" stroke-width="1"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#2b231d">烈火熔金：溫暖喜悅化憂傷</text></svg>',
+    whyShengTitle:"土為什麼生金？",
+    whyShengShort:"金屬礦石埋藏在山川大地之中，從厚實泥土裡開採孕育而出。",
+    whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="土生金：大地孕育礦石"><rect width="220" height="118" fill="#f8f4ea"/><path d="M22 92 L92 26 L150 92 Z" fill="#c48e0c"/><path d="M94 92 L152 38 L206 92 Z" fill="#a87708"/><polygon points="94,76 110,58 128,74 112,88" fill="#ffffff" stroke="#596573" stroke-width="2.2"/><polygon points="134,82 146,70 158,82 146,90" fill="#f1f5f9" stroke="#596573" stroke-width="1.8"/><rect x="0" y="92" width="220" height="26" fill="#e5d7be"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">土藏金礦：脾胃強健養肺氣</text></svg>',
+    keys:"金 西 辛 辣 白 燥 秋 肺 氣管 呼吸 咳嗽 乾咳 氣短 大腸 便秘 排便 鼻 鼻子 過敏 鼻塞 皮毛 皮膚 乾燥 毛髮 悲 悲傷 難過 憂鬱 委屈 嘆氣 哭 猴 雞 庚 辛 喜勝悲 火剋金"
   },
   water:{
     key:"water", name:"水", title:"水｜腎・膀胱・耳（聽力）・骨（牙齒）", badge:"北・鹹・黑・冬・豬鼠・壬癸",
@@ -640,18 +705,53 @@ var DATA = {
     feedFrom:"metal", feedFromLbl:"金（肺・金生水）",
     meta:"方位：北｜五味：鹹｜五色：黑｜五季：冬｜五氣：寒｜生肖：豬、鼠｜天干：壬、癸",
     care:"腰腹與雙腳保暖、飲食少過鹹、睡眠充足不透支，可適量吃黑芝麻、黑豆。",
-    keys:"水 北 鹹 黑 寒 冬 腎 腎臟 膀胱 泌尿 頻尿 水腫 耳 耳朵 聽力 耳鳴 骨 骨骼 牙齒 腰痠 掉髮 畏冷 恐 恐懼 害怕 驚嚇 緊張 慌張 豬 鼠 壬 癸 思勝恐"
+    whyKeTitle:"土為什麼剋水？",
+    whyKeShort:"厚實的泥土能築起堤防與水壩，擋住氾濫奔流的洪水！",
+    whyKeDetail:"洪水到處亂流時，堆起土石堤防就能把水擋住、引導歸位。當人感到恐懼驚慌、心慌意亂（水亂流）時，用屬「土」的理性思考（寫下事實與步驟）築好心理堤防，恐懼立刻安定下來。",
+    whyKeSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="土剋水：土堤擋住洪水"><rect width="220" height="118" fill="#f2f4f7"/><path d="M0 54 Q26 42 52 54 Q78 66 106 54 L106 94 L0 94 Z" fill="#232327"/><path d="M0 68 Q26 58 52 68 Q78 78 106 68" fill="none" stroke="#94a3b8" stroke-width="2"/><polygon points="98,94 122,34 156,34 182,94" fill="#c48e0c" stroke="#8a6104" stroke-width="2"/><path d="M180 78 Q200 76 220 78 L220 94 L180 94 Z" fill="#475569" opacity=".45"/><rect x="0" y="92" width="220" height="26" fill="#e2d7c3"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#2b231d">土築堤防：理性思考止恐慌</text></svg>',
+    whyShengTitle:"金為什麼生水？",
+    whyShengShort:"冰涼金屬表面能凝結清晨露水，且金屬受熱可熔成液體流泉。",
+    whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="金生水：金屬凝露成水"><rect width="220" height="118" fill="#f3f5f8"/><rect x="44" y="28" width="52" height="36" rx="8" fill="#ffffff" stroke="#596573" stroke-width="2.4"/><path d="M100 46 L128 46" stroke="#2e7d52" stroke-width="2.4" stroke-dasharray="4 2"/><path d="M156 26 Q174 52 156 66 Q138 52 156 26 Z" fill="#232327"/><path d="M132 62 Q142 76 132 84 Q122 76 132 62 Z" fill="#3a4556"/><rect x="0" y="92" width="220" height="26" fill="#e4dccb"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">金凝水露：肺氣充足生腎水</text></svg>',
+    keys:"水 北 鹹 黑 寒 冬 腎 腎臟 膀胱 泌尿 頻尿 水腫 耳 耳朵 聽力 耳鳴 骨 骨骼 牙齒 腰痠 掉髮 畏冷 恐 恐懼 害怕 驚嚇 緊張 慌張 豬 鼠 壬 癸 思勝恐 土剋水"
   }
 };
 
 var activeKey = "wood";
 var starMode = "focus"; // "focus" | "all"
+var whyMode = "ke"; // "ke" | "sheng"
 var qInput = document.getElementById("qInput");
 var detailArea = document.getElementById("detailArea");
 var starCaption = document.getElementById("starCaption");
 var emoGrid = document.getElementById("emoGrid");
+var whyGrid = document.getElementById("whyGrid");
+var whyHint = document.getElementById("whyHint");
 
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];});}
+
+function renderWhyGrid(){
+  var isKe = whyMode === "ke";
+  whyHint.textContent = isKe
+    ? "用大自然一眼看懂「為什麼木剋土、金剋木、水剋火…」，點任一張圖立即連動上方人體圖與情志化解！"
+    : "用大自然一眼看懂「為什麼水生木、木生火、火生土…」，了解哪一行負責日常滋養！";
+  // 排序讓「木剋土」排第一張，使用者打開一眼就看到！
+  var seq = isKe ? ["earth","water","fire","metal","wood"] : ["wood","fire","earth","metal","water"];
+  whyGrid.innerHTML = seq.map(function(k){
+    var d = DATA[k];
+    var pairLbl = isKe ? d.cureRule.split("：")[0] : d.feedFromLbl.replace(/^.*（|）$/g,"").split("・").pop();
+    var tag = isKe ? d.cureHead.split("（")[0] : ("滋養" + d.name + "（" + d.zang + "）");
+    var title = isKe ? d.whyKeTitle : d.whyShengTitle;
+    var desc = isKe ? d.whyKeShort : d.whyShengShort;
+    var svg = isKe ? d.whyKeSvg : d.whyShengSvg;
+    return '<button type="button" class="why-card'+(isKe?'':' feed')+(k===activeKey?' on':'')+'" data-pick="'+k+'">'+
+      '<div class="why-svg">'+svg+'</div>'+
+      '<div class="why-bd">'+
+        '<div class="why-t"><span>'+esc(pairLbl)+'</span><span class="why-tag">'+esc(tag)+'</span></div>'+
+        '<div class="why-q">'+esc(title)+'</div>'+
+        '<div class="why-a">'+esc(desc)+'</div>'+
+      '</div>'+
+    '</button>';
+  }).join("");
+}
 
 function renderEmoGrid(){
   emoGrid.innerHTML = ORDER.map(function(k){
@@ -688,6 +788,7 @@ function detailCardHtml(k, note){
         '<div class="box-cure">'+
           '<div class="step-title"><span class="step-num">3</span>情緒對治：'+esc(d.cureHead)+'</div>'+
           '<span class="cure-rule-pill">'+esc(d.cureRule)+'</span>'+
+          '<div class="why-inline">'+d.whyKeSvg+'<div class="why-cap"><b>'+esc(d.whyKeTitle)+'</b><br>'+esc(d.whyKeDetail)+'</div></div>'+
           '<ul class="easy-list">'+d.curePoints.map(function(p){return '<li>'+esc(p)+'</li>';}).join("")+'</ul>'+
         '</div>'+
       '</div>'+
@@ -776,8 +877,15 @@ document.addEventListener("click", function(e){
   var pick = e.target.closest("[data-pick]");
   if(pick){
     var k = pick.getAttribute("data-pick");
-    var shouldScroll = !!(pick.closest("#refTbl") || pick.closest("#emoGrid"));
+    var shouldScroll = !!(pick.closest("#refTbl") || pick.closest("#emoGrid") || pick.closest("#whyGrid"));
     selectKey(k, { scroll: shouldScroll });
+    return;
+  }
+  var wm = e.target.closest("#whyModeSeg button");
+  if(wm){
+    whyMode = wm.getAttribute("data-wmode");
+    document.querySelectorAll("#whyModeSeg button").forEach(function(b){ b.classList.toggle("on", b === wm); });
+    renderWhyGrid();
     return;
   }
   var sm = e.target.closest("#starModeSeg button");
@@ -803,9 +911,10 @@ document.getElementById("qClear").addEventListener("click", function(){
 });
 document.getElementById("btnPrint").addEventListener("click", function(){ window.print(); });
 
+renderWhyGrid();
 renderEmoGrid();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=1").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=2").catch(function(){}); }
 })();
 </script>
 </body>
