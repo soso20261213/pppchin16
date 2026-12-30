@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v2">
-<link rel="manifest" href="manifest.webmanifest?v=2">
+<meta name="app-version" content="v3">
+<link rel="manifest" href="manifest.webmanifest?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png">
 <title>五行部位・身體與情志對治</title>
@@ -139,10 +139,11 @@ body{
   padding-top:4px;
 }
 .sc-pill{padding:4px 12px;border-radius:999px;line-height:1.45}
-.sc-pill.cure{background:#e7f3ec;color:#174a3a;border:1px solid #b8d6c4}
-.sc-pill.feed{background:#fdf3df;color:#7a4e06;border:1px solid #e6cb93}
+.sc-pill.cure{background:#fdf0ee;color:#8f161b;border:1px solid #e6c0b6}
+.sc-pill.feed{background:#e7f3ec;color:#174a3a;border:1px solid #b8d6c4}
+.sc-pill.out{background:#faf3e2;color:#7a4e06;border:1px solid #e6cb93}
 .seg-mini{display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;overflow:hidden;background:#fff}
-.seg-mini button{border:0;background:transparent;padding:4px 11px;font-size:.78em;font-weight:800;color:var(--mut);cursor:pointer;font-family:inherit}
+.seg-mini button{border:0;background:transparent;padding:4px 11px;font-size:.78em;font-weight:800;color:var(--mut);cursor:pointer;font-family:inherit;white-space:nowrap}
 .seg-mini button.on{background:var(--jade);color:#fff}
 
 /* SVG interactive states */
@@ -156,10 +157,11 @@ body{
 .star-node.dim{opacity:.42}
 .star-node:hover{opacity:1}
 .star-arrow{transition:opacity .2s,stroke-width .2s}
-.star-arrow.dim{opacity:.12}
+.star-arrow.dim{opacity:.14}
 .star-arrow.hide-mode{opacity:0}
 .star-arrow.hi-cure{opacity:1;stroke-width:4.2}
-.star-arrow.hi-feed{opacity:1;stroke-width:3.4}
+.star-arrow.hi-feed{opacity:1;stroke-width:3.8}
+.star-arrow.hi-out{opacity:.82;stroke-width:2.8}
 
 /* Active Easy-Read Detail Card */
 .detail-wrap{display:flex;flex-direction:column;gap:12px}
@@ -190,6 +192,42 @@ body{
 .box-hurt h3{margin:0 0 6px;font-size:1.06em;color:#8f161b}
 .box-cure{background:#edf5f0;border:1.5px solid #b9d5c3;border-radius:14px;padding:14px 16px}
 .box-cure h3{margin:0 0 6px;font-size:1.06em;color:#174a3a}
+.box-feed{background:#fdf8ea;border:1.5px solid #e5cf99;border-radius:14px;padding:14px 16px}
+.box-feed .step-num{background:#b57c08}
+.box-feed .cure-rule-pill{background:#9c6b06}
+.box-feed .why-inline{border-color:#e5d1a0}
+.box-feed .why-inline .why-cap b{color:#7c5203}
+.sub-rel-bar{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(43,35,29,.18);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:.88em;color:#4a4035}
+.mini-jump{border:1px solid var(--line-strong);background:#fff;color:var(--ink);border-radius:999px;padding:3px 11px;font:inherit;font-size:.92em;font-weight:800;cursor:pointer;white-space:nowrap}
+.mini-jump:hover{background:var(--tray);border-color:var(--jade2);color:var(--jade)}
+
+/* Interactive 2-Element Relation Checker */
+.pair-box{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.pair-group{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.pair-lbl{font-size:.88em;font-weight:800;color:var(--mut)}
+.pair-btn{
+  min-width:44px;min-height:38px;padding:4px 11px;border-radius:10px;border:1.5px solid #d5c7b0;
+  background:#fff;color:var(--ink);font:inherit;font-size:.95em;font-weight:900;cursor:pointer;transition:all .14s;
+}
+.pair-btn:hover{border-color:var(--jade2)}
+.pair-btn.on.wood{background:#52943e;border-color:#2f5f22;color:#fff}
+.pair-btn.on.fire{background:#c62828;border-color:#8a1616;color:#fff}
+.pair-btn.on.earth{background:#c48e0c;border-color:#875d04;color:#fff}
+.pair-btn.on.metal{background:#475569;border-color:#1e293b;color:#fff}
+.pair-btn.on.water{background:#232327;border-color:#000;color:#fff}
+.pair-vs{font-weight:900;color:#8f161b;font-size:1.05em;padding:0 2px}
+.pair-res{display:grid;grid-template-columns:210px minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:#faf6ee;border:1.5px solid #dfd5c3}
+@media(max-width:680px){.pair-res{grid-template-columns:1fr}}
+.pair-res.is-ke{background:#fdf4f2;border-color:#e5bfb5}
+.pair-res.is-sheng{background:#eff7f2;border-color:#bad6c4}
+.pair-res svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto;border-radius:10px;border:1px solid rgba(43,35,29,.1)}
+.pair-res-hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.pair-badge{padding:3px 12px;border-radius:999px;font-size:.86em;font-weight:900;color:#fff}
+.pair-badge.ke{background:#a62429}
+.pair-badge.sheng{background:#1e4b40}
+.pair-badge.same{background:#7a6242}
+.pair-res-title{font-size:1.12em;font-weight:900;color:var(--ink)}
+.pair-res-txt{margin:4px 0;font-size:.94em;line-height:1.68;color:#2c2620}
 .easy-list{margin:6px 0 0;padding-left:1.25em;line-height:1.72}
 .easy-list li{margin:4px 0}
 .sym-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -278,8 +316,8 @@ body{
     <div class="hero-left">
       <img class="hero-ic" src="icon-192.png" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v2</span></h1>
-        <p class="hero-sub">人體部位視覺圖・五行生剋星圖・中醫情緒對治・13 欄核對總表</p>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v3</span></h1>
+        <p class="hero-sub">人體部位視覺圖・五行相生相剋星圖・情志對治與母子滋養・13 欄核對表</p>
       </div>
     </div>
     <div class="hero-actions">
@@ -446,8 +484,10 @@ body{
         <div class="vis-hd">
           <h3>⭐ 五行相生・相剋（情志對治星圖）</h3>
           <div class="seg-mini" id="starModeSeg" role="group" aria-label="連線顯示模式">
-            <button type="button" class="on" data-mode="focus">只看目前生剋</button>
-            <button type="button" data-mode="all">看全部連線</button>
+            <button type="button" class="on" data-mode="focus">目前生剋</button>
+            <button type="button" data-mode="sheng">只看相生</button>
+            <button type="button" data-mode="ke">只看相剋</button>
+            <button type="button" data-mode="all">全部連線</button>
           </div>
         </div>
         <div class="vis-svg-wrap">
@@ -525,10 +565,36 @@ body{
   <!-- 3. 易讀型三步解析卡 -->
   <section class="detail-wrap" id="detailArea" aria-live="polite"></section>
 
-  <!-- 4. 為什麼相剋／相生？自然視覺圖解 -->
+  <!-- 4. 互動雙行關係速查器（任選兩行立刻看相生或相剋圖解） -->
+  <section class="card" aria-label="任選兩行查相生相剋">
+    <div class="card-hd">
+      <h2>🔄 任選兩行，馬上查「相生」還是「相剋」</h2>
+    </div>
+    <p class="hint">點選「第一行」和「第二行」（例：木＋土、土＋金、金＋木、水＋木），立刻看自然原理視覺圖與身體情緒對照！</p>
+    <div class="pair-box">
+      <div class="pair-group" id="pairA"><span class="pair-lbl">第一行：</span>
+        <button type="button" class="pair-btn wood on" data-pa="wood">木</button>
+        <button type="button" class="pair-btn fire" data-pa="fire">火</button>
+        <button type="button" class="pair-btn earth" data-pa="earth">土</button>
+        <button type="button" class="pair-btn metal" data-pa="metal">金</button>
+        <button type="button" class="pair-btn water" data-pa="water">水</button>
+      </div>
+      <span class="pair-vs">配</span>
+      <div class="pair-group" id="pairB"><span class="pair-lbl">第二行：</span>
+        <button type="button" class="pair-btn wood" data-pb="wood">木</button>
+        <button type="button" class="pair-btn fire" data-pb="fire">火</button>
+        <button type="button" class="pair-btn earth on" data-pb="earth">土</button>
+        <button type="button" class="pair-btn metal" data-pb="metal">金</button>
+        <button type="button" class="pair-btn water" data-pb="water">水</button>
+      </div>
+    </div>
+    <div id="pairResult" aria-live="polite"></div>
+  </section>
+
+  <!-- 5. 為什麼相剋／相生？自然視覺圖解 -->
   <section class="card" aria-label="五行相剋相生原理視覺圖解">
     <div class="card-hd">
-      <h2>🌱 為什麼「木剋土」？五行相剋・相生自然圖解</h2>
+      <h2>🌱 為什麼「木剋土」「水生木」？五行相剋・相生自然圖解</h2>
       <div class="seg-mini" id="whyModeSeg" role="group" aria-label="切換相剋或相生原理">
         <button type="button" class="on" data-wmode="ke">相剋 5 組（為什麼能剋）</button>
         <button type="button" data-wmode="sheng">相生 5 組（為什麼能生）</button>
@@ -538,12 +604,16 @@ body{
     <div class="why-grid" id="whyGrid"></div>
   </section>
 
-  <!-- 5. 中醫情志療法五組速查 -->
-  <section class="card" aria-label="五志情緒對治速查">
+  <!-- 6. 中醫情志療法（相剋）與母子滋養（相生）速查 -->
+  <section class="card" aria-label="五志情緒對治與相生滋養速查">
     <div class="card-hd">
-      <h2>🧠 中醫情志療法・五組「以情勝情」速查</h2>
+      <h2>🧠 中醫調理速查：相剋「以情勝情」＋ 相生「虛則補其母」</h2>
+      <div class="seg-mini" id="emoModeSeg" role="group" aria-label="切換相剋對治或相生滋養">
+        <button type="button" class="on" data-emode="ke">相剋・情緒對治（5 組）</button>
+        <button type="button" data-emode="sheng">相生・臟腑滋養（5 組）</button>
+      </div>
     </div>
-    <p class="hint">依五行相剋，用另一種情緒中和過旺情緒（點任一張卡片，上方人體圖與星圖同步切換）。</p>
+    <p class="hint" id="emoHint">依五行相剋，用另一種情緒中和過旺情緒（點任一張卡片，上方人體圖與星圖同步切換）。</p>
     <div class="emo-grid" id="emoGrid"></div>
   </section>
 
@@ -570,7 +640,7 @@ body{
     <p class="hint" style="margin:8px 0 0">※ 五體依傳統《黃帝內經》正確對應校正：肝主筋（木）、心主脈（火）、脾主肉（土）、肺主皮毛（金）、腎主骨（水）。</p>
   </section>
 
-  <footer class="foot">五行部位 v2｜傳統五行與中醫情志基礎對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v3｜傳統五行相生相剋與中醫情志基礎對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <script>
@@ -594,7 +664,16 @@ var DATA = {
     ],
     cureShort:"暴怒時大哭宣洩或靜心深呼吸，用「金」的收斂讓怒火降溫。",
     cureFrom:"metal", cureFromLbl:"金（肺・悲）",
+    cureTo:"earth", cureToLbl:"土（脾・思：木剋土／以怒勝思）",
     feedFrom:"water", feedFromLbl:"水（腎・水生木）",
+    feedTo:"fire", feedToLbl:"火（心・木生火）",
+    feedHead:"滋水涵木（補腎水來養肝木）",
+    feedRule:"水生木：腎屬水為母；肝屬木為子",
+    feedDetail:"中醫講「虛則補其母」，腎（水）是肝（木）的根本。腎精充足、睡得飽，肝血就不易乾枯，眼睛不乾澀、情緒也更穩。",
+    feedPoints:[
+      "早睡不熬夜養腎水，隔天肝氣自然順、眼睛較不易乾紅。",
+      "腰腳保暖、多喝溫水，可適量吃黑芝麻、黑豆等黑色食材滋養肝木。"
+    ],
     meta:"方位：東｜五味：酸｜五色：青綠｜五季：春｜五氣：風｜生肖：虎、兔｜天干：甲、乙",
     care:"早睡養肝、少熬夜動怒、適度拉筋伸展、多吃深綠色蔬果。",
     whyKeTitle:"金為什麼剋木？",
@@ -604,7 +683,7 @@ var DATA = {
     whyShengTitle:"水為什麼生木？",
     whyShengShort:"雨水與水分澆灌土壤，樹木吸收水分才能發芽茁壯。",
     whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="水生木：雨水澆灌樹木"><rect width="220" height="118" fill="#eef6f2"/><rect x="0" y="92" width="220" height="26" fill="#dfd2bc"/><path d="M58 22 Q58 38 48 38 Q38 38 38 22 Q48 8 58 22 Z" fill="#2c3e50"/><path d="M84 36 Q84 48 76 48 Q68 48 68 36 Q76 24 84 36 Z" fill="#3b5978"/><path d="M86 58 Q106 58 118 66" fill="none" stroke="#2e7d52" stroke-width="2.4" stroke-dasharray="4 2"/><rect x="140" y="50" width="14" height="44" rx="3" fill="#7c5333"/><circle cx="147" cy="38" r="22" fill="#52943e"/><circle cx="133" cy="46" r="14" fill="#63a84d"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">雨水潤木：腎精充足養肝氣</text></svg>',
-    keys:"木 東 酸 青 綠 風 春 肝 膽 目 眼 眼睛 視力 筋 筋膜 指甲 肩頸 抽筋 怒 生氣 發怒 暴怒 煩躁 脾氣 胸悶 鬱結 血壓 虎 兔 甲 乙 哭 大哭 悲勝怒 金剋木"
+    keys:"木 東 酸 青 綠 風 春 肝 膽 目 眼 眼睛 視力 筋 筋膜 指甲 肩頸 抽筋 怒 生氣 發怒 暴怒 煩躁 脾氣 胸悶 鬱結 血壓 虎 兔 甲 乙 哭 大哭 悲勝怒 金剋木 水生木 滋水涵木 養肝"
   },
   fire:{
     key:"fire", name:"火", title:"火｜心・小腸・舌・脈（血脈）", badge:"南・苦・紅・夏・蛇馬・丙丁",
@@ -621,7 +700,16 @@ var DATA = {
     ],
     cureShort:"過度亢奮心悸時，提醒風險、冷水洗臉靜坐，用「水」穩住心神。",
     cureFrom:"water", cureFromLbl:"水（腎・恐）",
+    cureTo:"metal", cureToLbl:"金（肺・悲：火剋金／以喜勝悲）",
     feedFrom:"wood", feedFromLbl:"木（肝・木生火）",
+    feedTo:"earth", feedToLbl:"土（脾・火生土）",
+    feedHead:"疏肝養心（木火通明・順肝氣助心血）",
+    feedRule:"木生火：肝屬木為母；心屬火為子",
+    feedDetail:"肝（木）負責藏血與疏通氣機，像幫心臟（火）備好燃料；肝血足、心情舒展，心臟循環和晚上的睡眠就會平穩安神。",
+    feedPoints:[
+      "每天拉筋伸展、多散步排解悶氣，肝氣不堵心火就穩。",
+      "多吃深綠色蔬果與規律作息，從源頭幫心血循環加分。"
+    ],
     meta:"方位：南｜五味：苦｜五色：紅｜五季：夏｜五氣：熱｜生肖：蛇、馬｜天干：丙、丁",
     care:"情緒平穩戒大起大落、少熬夜與過量咖啡因、適度有氧運動顧循環。",
     whyKeTitle:"水為什麼剋火？",
@@ -631,7 +719,7 @@ var DATA = {
     whyShengTitle:"木為什麼生火？",
     whyShengShort:"乾燥木柴燃燒生火，木頭是火焰持續發亮的燃料。",
     whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="木生火：木柴燃燒生火"><rect width="220" height="118" fill="#fdf5ee"/><rect x="0" y="92" width="220" height="26" fill="#e5d6c0"/><rect x="66" y="76" width="88" height="12" rx="5" fill="#7c5333" transform="rotate(-10 110 82)"/><rect x="66" y="76" width="88" height="12" rx="5" fill="#5e3d23" transform="rotate(10 110 82)"/><path d="M110 22 C130 42 136 62 122 76 C114 82 104 82 98 76 C84 62 92 40 102 34 C100 44 106 44 110 22 Z" fill="#c62828"/><path d="M110 46 C119 56 121 68 113 74 C108 77 102 74 101 66 C100 58 106 52 110 46 Z" fill="#fbbf24"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">木柴生火：肝氣順暢助心血</text></svg>',
-    keys:"火 南 苦 紅 熱 夏 心 心臟 小腸 舌 舌頭 口破 脈 血脈 血管 循環 喜 開心 亢奮 興奮 大喜 激動 心悸 失眠 睡不著 心神不寧 蛇 馬 丙 丁 恐勝喜 水剋火"
+    keys:"火 南 苦 紅 熱 夏 心 心臟 小腸 舌 舌頭 口破 脈 血脈 血管 循環 喜 開心 亢奮 興奮 大喜 激動 心悸 失眠 睡不著 心神不寧 蛇 馬 丙 丁 恐勝喜 水剋火 木生火 養心 疏肝養心"
   },
   earth:{
     key:"earth", name:"土", title:"土｜脾胃・口（嘴唇）・肉（肌肉）", badge:"中央・甘・黃・長夏・牛龍羊狗・戊己",
@@ -648,7 +736,16 @@ var DATA = {
     ],
     cureShort:"胡思亂想卡住時，起身運動流汗或果斷表態，用「木」疏通思慮。",
     cureFrom:"wood", cureFromLbl:"木（肝・怒）",
+    cureTo:"water", cureToLbl:"水（腎・恐：土剋水／以思勝恐）",
     feedFrom:"fire", feedFromLbl:"火（心・火生土）",
+    feedTo:"metal", feedToLbl:"金（肺・土生金）",
+    feedHead:"暖心健脾（補火生土・心情暖腸胃順）",
+    feedRule:"火生土：心屬火為母；脾胃屬土為子",
+    feedDetail:"心（火）的陽氣與愉快心情能溫暖脾胃（土），像爐火把冰冷鍋子溫熱；心暖血暢，胃口與消化運化就順，不易脹氣怕冷。",
+    feedPoints:[
+      "吃飯時保持輕鬆好心情、不邊吃邊滑手機生悶氣，消化馬上順一半。",
+      "多吃溫熱熟食、適度快走暖身，讓心陽溫暖脾胃。"
+    ],
     meta:"方位：中央｜五味：甘（甜）｜五色：黃｜五季：長夏｜五氣：濕｜生肖：牛、龍、羊、狗｜天干：戊、己",
     care:"三餐定時吃溫熱食物、少冰飲甜膩、飯後輕鬆散步、減少過度操心。",
     whyKeTitle:"木為什麼剋土？",
@@ -658,7 +755,7 @@ var DATA = {
     whyShengTitle:"火為什麼生土？",
     whyShengShort:"烈火燒盡草木後化成灰燼，化作肥沃泥土滋養大地。",
     whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="火生土：火焰化灰成土"><rect width="220" height="118" fill="#fdf6eb"/><path d="M58 24 C74 42 78 58 66 72 C58 78 46 76 42 68 C34 54 44 38 50 32 C48 42 54 42 58 24 Z" fill="#c62828"/><path d="M84 58 L114 58" stroke="#2e7d52" stroke-width="2.5" stroke-dasharray="4 2"/><path d="M112 90 Q152 44 196 90 Z" fill="#c48e0c"/><path d="M126 90 Q154 62 184 90 Z" fill="#d9a520"/><rect x="0" y="90" width="220" height="28" fill="#eadcc4"/><text x="110" y="109" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">火化灰成土：心陽溫暖助脾胃</text></svg>',
-    keys:"土 中央 甘 甜 黃 濕 長夏 脾 胃 腸胃 消化 脹氣 胃痛 胃口 口 嘴 嘴唇 肉 肌肉 四肢 水腫 疲倦 思 思慮 焦慮 操心 多慮 鑽牛角尖 牛 龍 羊 狗 戊 己 怒勝思 木剋土 為什麼木剋土 樹根"
+    keys:"土 中央 甘 甜 黃 濕 長夏 脾 胃 腸胃 消化 脹氣 胃痛 胃口 口 嘴 嘴唇 肉 肌肉 四肢 水腫 疲倦 思 思慮 焦慮 操心 多慮 鑽牛角尖 牛 龍 羊 狗 戊 己 怒勝思 木剋土 為什麼木剋土 樹根 火生土 健脾 暖胃"
   },
   metal:{
     key:"metal", name:"金", title:"金｜肺・大腸・鼻・皮毛（皮膚毛髮）", badge:"西・辛・白・秋・猴雞・庚辛",
@@ -675,7 +772,16 @@ var DATA = {
     ],
     cureShort:"長期難過氣短時，看喜劇、曬太陽、找親友聊聊，用「火」溫暖化開。",
     cureFrom:"fire", cureFromLbl:"火（心・喜）",
+    cureTo:"wood", cureToLbl:"木（肝・怒：金剋木／以悲勝怒）",
     feedFrom:"earth", feedFromLbl:"土（脾・土生金）",
+    feedTo:"water", feedToLbl:"水（腎・金生水）",
+    feedHead:"培土生金（顧好脾胃就是最好的養肺法）",
+    feedRule:"土生金：脾胃屬土為母；肺屬金為子",
+    feedDetail:"這是中醫最有名的相生調理法！脾胃（土）吸收的營養是肺氣（金）的直接補給，腸胃強健了，鼻過敏、容易感冒與皮膚乾癢都會跟著改善。",
+    feedPoints:[
+      "想顧肺、少過敏，先從三餐溫熱好消化做起（小米、山藥、南瓜、蓮子）。",
+      "少喝冰飲甜食避免脾胃生濕生痰，肺與氣管自然清爽。"
+    ],
     meta:"方位：西｜五味：辛｜五色：白｜五季：秋｜五氣：燥｜生肖：猴、雞｜天干：庚、辛",
     care:"常做腹式深呼吸、多喝溫水保濕、秋冬防燥，可吃梨子、銀耳、山藥等白色食材。",
     whyKeTitle:"火為什麼剋金？",
@@ -685,7 +791,7 @@ var DATA = {
     whyShengTitle:"土為什麼生金？",
     whyShengShort:"金屬礦石埋藏在山川大地之中，從厚實泥土裡開採孕育而出。",
     whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="土生金：大地孕育礦石"><rect width="220" height="118" fill="#f8f4ea"/><path d="M22 92 L92 26 L150 92 Z" fill="#c48e0c"/><path d="M94 92 L152 38 L206 92 Z" fill="#a87708"/><polygon points="94,76 110,58 128,74 112,88" fill="#ffffff" stroke="#596573" stroke-width="2.2"/><polygon points="134,82 146,70 158,82 146,90" fill="#f1f5f9" stroke="#596573" stroke-width="1.8"/><rect x="0" y="92" width="220" height="26" fill="#e5d7be"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">土藏金礦：脾胃強健養肺氣</text></svg>',
-    keys:"金 西 辛 辣 白 燥 秋 肺 氣管 呼吸 咳嗽 乾咳 氣短 大腸 便秘 排便 鼻 鼻子 過敏 鼻塞 皮毛 皮膚 乾燥 毛髮 悲 悲傷 難過 憂鬱 委屈 嘆氣 哭 猴 雞 庚 辛 喜勝悲 火剋金"
+    keys:"金 西 辛 辣 白 燥 秋 肺 氣管 呼吸 咳嗽 乾咳 氣短 大腸 便秘 排便 鼻 鼻子 過敏 鼻塞 皮毛 皮膚 乾燥 毛髮 悲 悲傷 難過 憂鬱 委屈 嘆氣 哭 猴 雞 庚 辛 喜勝悲 火剋金 土生金 培土生金 養肺"
   },
   water:{
     key:"water", name:"水", title:"水｜腎・膀胱・耳（聽力）・骨（牙齒）", badge:"北・鹹・黑・冬・豬鼠・壬癸",
@@ -702,7 +808,16 @@ var DATA = {
     ],
     cureShort:"害怕慌張時把問題寫下來、理性分析對策，用「土」穩住恐懼。",
     cureFrom:"earth", cureFromLbl:"土（脾・思）",
+    cureTo:"fire", cureToLbl:"火（心・喜：水剋火／以恐勝喜）",
     feedFrom:"metal", feedFromLbl:"金（肺・金生水）",
+    feedTo:"wood", feedToLbl:"木（肝・水生木）",
+    feedHead:"金水相生（潤肺氣往下滋補腎水）",
+    feedRule:"金生水：肺屬金為母；腎屬水為子",
+    feedDetail:"肺（金）就像上方的雲氣，把呼吸的清氣與津液往下輸送滋養腎（水）；呼吸深沉、肺不乾燥，腎氣與體力才不會透支。",
+    feedPoints:[
+      "常練習慢吸慢吐的腹式深呼吸，讓肺氣向下歸納進腎。",
+      "多喝溫開水、吃銀耳、梨子、百合潤肺，能間接幫腎水補元氣。"
+    ],
     meta:"方位：北｜五味：鹹｜五色：黑｜五季：冬｜五氣：寒｜生肖：豬、鼠｜天干：壬、癸",
     care:"腰腹與雙腳保暖、飲食少過鹹、睡眠充足不透支，可適量吃黑芝麻、黑豆。",
     whyKeTitle:"土為什麼剋水？",
@@ -712,19 +827,23 @@ var DATA = {
     whyShengTitle:"金為什麼生水？",
     whyShengShort:"冰涼金屬表面能凝結清晨露水，且金屬受熱可熔成液體流泉。",
     whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="金生水：金屬凝露成水"><rect width="220" height="118" fill="#f3f5f8"/><rect x="44" y="28" width="52" height="36" rx="8" fill="#ffffff" stroke="#596573" stroke-width="2.4"/><path d="M100 46 L128 46" stroke="#2e7d52" stroke-width="2.4" stroke-dasharray="4 2"/><path d="M156 26 Q174 52 156 66 Q138 52 156 26 Z" fill="#232327"/><path d="M132 62 Q142 76 132 84 Q122 76 132 62 Z" fill="#3a4556"/><rect x="0" y="92" width="220" height="26" fill="#e4dccb"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">金凝水露：肺氣充足生腎水</text></svg>',
-    keys:"水 北 鹹 黑 寒 冬 腎 腎臟 膀胱 泌尿 頻尿 水腫 耳 耳朵 聽力 耳鳴 骨 骨骼 牙齒 腰痠 掉髮 畏冷 恐 恐懼 害怕 驚嚇 緊張 慌張 豬 鼠 壬 癸 思勝恐 土剋水"
+    keys:"水 北 鹹 黑 寒 冬 腎 腎臟 膀胱 泌尿 頻尿 水腫 耳 耳朵 聽力 耳鳴 骨 骨骼 牙齒 腰痠 掉髮 畏冷 恐 恐懼 害怕 驚嚇 緊張 慌張 豬 鼠 壬 癸 思勝恐 土剋水 金生水 金水相生 養腎"
   }
 };
 
 var activeKey = "wood";
-var starMode = "focus"; // "focus" | "all"
+var starMode = "focus"; // "focus" | "sheng" | "ke" | "all"
 var whyMode = "ke"; // "ke" | "sheng"
+var emoMode = "ke"; // "ke" | "sheng"
+var pairA = "wood", pairB = "earth";
 var qInput = document.getElementById("qInput");
 var detailArea = document.getElementById("detailArea");
 var starCaption = document.getElementById("starCaption");
 var emoGrid = document.getElementById("emoGrid");
+var emoHint = document.getElementById("emoHint");
 var whyGrid = document.getElementById("whyGrid");
 var whyHint = document.getElementById("whyHint");
+var pairResult = document.getElementById("pairResult");
 
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];});}
 
@@ -754,15 +873,59 @@ function renderWhyGrid(){
 }
 
 function renderEmoGrid(){
+  var isKe = emoMode === "ke";
+  emoHint.textContent = isKe
+    ? "依五行相剋，用另一種情緒中和過旺情緒（點任一張卡片，上方人體圖與星圖同步切換）。"
+    : "依五行相生「虛則補其母」，補好上一行臟腑就能自然滋養這一行（點任一張卡片同步切換）。";
   emoGrid.innerHTML = ORDER.map(function(k){
     var d = DATA[k];
-    var cr = d.cureRule.split("：")[0];
+    if(isKe){
+      var cr = d.cureRule.split("：")[0];
+      return '<button type="button" class="emo-card'+(k===activeKey?' on':'')+'" data-pick="'+k+'">'+
+        '<div class="emo-top"><span>'+esc(d.cureHead.split("（")[0])+'</span><span class="emo-k">'+esc(cr)+'</span></div>'+
+        '<div class="emo-hurt">'+esc(d.hurtHead.split("（")[0])+'（'+d.name+'）</div>'+
+        '<div class="emo-say">'+esc(d.cureShort)+'</div>'+
+      '</button>';
+    }
+    var fr = d.feedRule.split("：")[0];
     return '<button type="button" class="emo-card'+(k===activeKey?' on':'')+'" data-pick="'+k+'">'+
-      '<div class="emo-top"><span>'+esc(d.cureHead.split("（")[0])+'</span><span class="emo-k">'+esc(cr)+'</span></div>'+
-      '<div class="emo-hurt">'+esc(d.hurtHead.split("（")[0])+'（'+d.name+'）</div>'+
-      '<div class="emo-say">'+esc(d.cureShort)+'</div>'+
+      '<div class="emo-top"><span>'+esc(d.feedHead.split("（")[0])+'</span><span class="emo-k">'+esc(fr)+'</span></div>'+
+      '<div class="emo-hurt" style="color:#1e4b40">'+esc(d.feedRule.split("：")[1])+'</div>'+
+      '<div class="emo-say">'+esc(d.whyShengShort)+'</div>'+
     '</button>';
   }).join("");
+}
+
+function renderPairResult(){
+  var a = DATA[pairA], b = DATA[pairB];
+  document.querySelectorAll("#pairA [data-pa]").forEach(function(btn){ btn.classList.toggle("on", btn.getAttribute("data-pa") === pairA); });
+  document.querySelectorAll("#pairB [data-pb]").forEach(function(btn){ btn.classList.toggle("on", btn.getAttribute("data-pb") === pairB); });
+  if(pairA === pairB){
+    pairResult.innerHTML = '<div class="pair-res">'+
+      '<div>'+a.whyShengSvg+'</div>'+
+      '<div>'+
+        '<div class="pair-res-hd"><span class="pair-badge same">同五行・比和</span><span class="pair-res-title">'+a.name+' 配 '+b.name+'（同氣相求）</span></div>'+
+        '<p class="pair-res-txt">兩邊都屬「<b>'+a.name+'（'+a.zang+'・'+a.zhi+'）</b>」，氣場相同容易共鳴，但也要避免過旺失衡；可搭配<b>'+esc(a.cureFromLbl)+'</b>來平衡，或用<b>'+esc(a.feedFromLbl)+'</b>來滋養。</p>'+
+      '</div></div>';
+    return;
+  }
+  var kind = "", target = null, dir = "";
+  if(a.feedTo === pairB){ kind = "sheng"; target = b; dir = a.name+" 生 "+b.name; }
+  else if(b.feedTo === pairA){ kind = "sheng"; target = a; dir = b.name+" 生 "+a.name; }
+  else if(a.cureTo === pairB){ kind = "ke"; target = b; dir = a.name+" 剋 "+b.name; }
+  else if(b.cureTo === pairA){ kind = "ke"; target = a; dir = b.name+" 剋 "+a.name; }
+  var isKe = kind === "ke";
+  var svg = isKe ? target.whyKeSvg : target.whyShengSvg;
+  var title = isKe ? (dir + "（" + target.cureHead.split("（")[0] + "）") : (dir + "（" + target.feedHead.split("（")[0] + "）");
+  var whyT = isKe ? target.whyKeTitle : target.whyShengTitle;
+  var whyBody = isKe ? target.whyKeDetail : (target.whyShengShort + " " + target.feedDetail);
+  pairResult.innerHTML = '<div class="pair-res '+(isKe?'is-ke':'is-sheng')+'">'+
+    '<div>'+svg+'</div>'+
+    '<div>'+
+      '<div class="pair-res-hd"><span class="pair-badge '+(isKe?'ke':'sheng')+'">'+(isKe?'相剋・情緒對治':'相生・母子滋養')+'</span><span class="pair-res-title">'+esc(title)+'</span></div>'+
+      '<p class="pair-res-txt"><b>'+esc(whyT)+'</b> '+esc(whyBody)+'</p>'+
+      '<div class="jump-btns" style="margin-top:8px"><button type="button" class="jump-btn" data-pick="'+target.key+'">🔎 在上方人體圖與星圖查看「'+target.name+'（'+target.zang+'）」</button></div>'+
+    '</div></div>';
 }
 
 function detailCardHtml(k, note){
@@ -786,11 +949,19 @@ function detailCardHtml(k, note){
           '<div class="sym-tags">'+d.hurtSyms.map(function(s){return '<span class="sym-tag">'+esc(s)+'</span>';}).join("")+'</div>'+
         '</div>'+
         '<div class="box-cure">'+
-          '<div class="step-title"><span class="step-num">3</span>情緒對治：'+esc(d.cureHead)+'</div>'+
+          '<div class="step-title"><span class="step-num">3</span>相剋對治：'+esc(d.cureHead)+'</div>'+
           '<span class="cure-rule-pill">'+esc(d.cureRule)+'</span>'+
           '<div class="why-inline">'+d.whyKeSvg+'<div class="why-cap"><b>'+esc(d.whyKeTitle)+'</b><br>'+esc(d.whyKeDetail)+'</div></div>'+
           '<ul class="easy-list">'+d.curePoints.map(function(p){return '<li>'+esc(p)+'</li>';}).join("")+'</ul>'+
+          '<div class="sub-rel-bar"><span>⚡ 我能制衡：<b>'+esc(d.cureToLbl)+'</b></span><button type="button" class="mini-jump" data-pick="'+d.cureTo+'">去看 '+DATA[d.cureTo].name+' →</button></div>'+
         '</div>'+
+      '</div>'+
+      '<div class="box-feed">'+
+        '<div class="step-title"><span class="step-num">4</span>相生滋養：'+esc(d.feedHead)+'</div>'+
+        '<span class="cure-rule-pill">'+esc(d.feedRule)+'</span>'+
+        '<div class="why-inline">'+d.whyShengSvg+'<div class="why-cap"><b>'+esc(d.whyShengTitle)+'</b><br>'+esc(d.whyShengShort)+' '+esc(d.feedDetail)+'</div></div>'+
+        '<ul class="easy-list">'+d.feedPoints.map(function(p){return '<li>'+esc(p)+'</li>';}).join("")+'</ul>'+
+        '<div class="sub-rel-bar"><span>🌱 我去滋養（子）：<b>'+esc(d.feedToLbl)+'</b></span><button type="button" class="mini-jump" data-pick="'+d.feedTo+'">去看 '+DATA[d.feedTo].name+' →</button></div>'+
       '</div>'+
       '<div class="meta-strip">'+
         '<div class="meta-txt"><b>日常保養：</b>'+esc(d.care)+'<br><span style="color:var(--mut)">'+esc(d.meta)+'</span></div>'+
@@ -817,7 +988,7 @@ function updateVisuals(keys){
   document.querySelectorAll("#starSvg .star-node").forEach(function(n){
     var k = n.getAttribute("data-pick");
     var isSel = k === mainKey;
-    var isRel = (k === d.cureFrom || k === d.feedFrom);
+    var isRel = (k === d.cureFrom || k === d.feedFrom || k === d.feedTo || k === d.cureTo);
     n.classList.toggle("dim", starMode === "focus" && !isSel && !isRel);
     var halo = n.querySelector(".halo");
     if(halo) halo.setAttribute("opacity", isSel ? "1" : "0");
@@ -826,17 +997,27 @@ function updateVisuals(keys){
     var kind = a.getAttribute("data-kind");
     var from = a.getAttribute("data-from");
     var to = a.getAttribute("data-to");
-    var isCure = (kind === "cure" && from === d.cureFrom && to === mainKey);
-    var isFeed = (kind === "feed" && from === d.feedFrom && to === mainKey);
-    a.classList.toggle("hi-cure", isCure);
-    a.classList.toggle("hi-feed", isFeed);
-    a.classList.toggle("hide-mode", starMode === "focus" && !isCure && !isFeed);
-    a.classList.toggle("dim", starMode === "all" && !isCure && !isFeed);
+    var isCureIn = (kind === "cure" && from === d.cureFrom && to === mainKey);
+    var isFeedIn = (kind === "feed" && from === d.feedFrom && to === mainKey);
+    var isFeedOut = (kind === "feed" && from === mainKey && to === d.feedTo);
+    var isCureOut = (kind === "cure" && from === mainKey && to === d.cureTo);
+    var hiCure = isCureIn || (starMode === "ke" && isCureOut);
+    var hiFeed = isFeedIn || (starMode === "sheng" && isFeedOut);
+    a.classList.toggle("hi-cure", hiCure);
+    a.classList.toggle("hi-feed", hiFeed);
+    a.classList.toggle("hi-out", (starMode === "focus" && (isFeedOut || isCureOut)) || (starMode === "sheng" && kind === "feed" && !hiFeed) || (starMode === "ke" && kind === "cure" && !hiCure));
+    var hide = (starMode === "focus" && !isCureIn && !isFeedIn && !isFeedOut && !isCureOut) ||
+               (starMode === "sheng" && kind !== "feed") ||
+               (starMode === "ke" && kind !== "cure");
+    a.classList.toggle("hide-mode", hide);
+    a.classList.toggle("dim", starMode === "all" && !isCureIn && !isFeedIn);
   });
-  // 3. Star caption
+  // 3. Star caption (all 4 relations clearly labeled!)
   starCaption.innerHTML =
-    '<span class="sc-pill cure">🛡️ 情緒化解：'+esc(d.cureRule.split("：")[0])+'（'+esc(d.cureHead.split("（")[0])+'）</span>'+
-    '<span class="sc-pill feed">🌱 日常滋養：'+esc(d.feedFromLbl)+'</span>';
+    '<span class="sc-pill feed">🌱 誰生'+d.name+'：'+esc(d.feedFromLbl)+'</span>'+
+    '<span class="sc-pill out">🌿 '+d.name+'生誰：'+esc(d.feedToLbl)+'</span>'+
+    '<span class="sc-pill cure">🛡️ 誰剋'+d.name+'：'+esc(d.cureRule.split("：")[0])+'（'+esc(d.cureHead.split("（")[0])+'）</span>'+
+    '<span class="sc-pill out">⚡ '+d.name+'剋誰：'+esc(d.cureToLbl.split("：")[1].split("／")[0])+'</span>';
   // 4. Sync buttons, emotion cards & 13-col table
   document.querySelectorAll("[data-pick]").forEach(function(el){
     if(el.closest("#humanSvg") || el.closest("#starSvg") || el.classList.contains("jump-btn")) return;
@@ -861,7 +1042,7 @@ function runSearch(){
   var tokens = q.split(/[\s、,，/]+/).filter(Boolean);
   var hits = ORDER.filter(function(k){
     var d = DATA[k];
-    var hay = [d.keys, d.hurtHead, d.hurtDesc, d.cureHead, d.cureRule, d.curePoints.join(" "), d.care].join(" ");
+    var hay = [d.keys, d.hurtHead, d.hurtDesc, d.cureHead, d.cureRule, d.curePoints.join(" "), d.feedHead, d.feedRule, d.feedDetail, d.feedPoints.join(" "), d.care].join(" ");
     return tokens.every(function(tk){ return hay.indexOf(tk) >= 0; });
   });
   if(!hits.length){
@@ -874,10 +1055,14 @@ function runSearch(){
 }
 
 document.addEventListener("click", function(e){
+  var pa = e.target.closest("[data-pa]");
+  if(pa){ pairA = pa.getAttribute("data-pa"); renderPairResult(); return; }
+  var pb = e.target.closest("[data-pb]");
+  if(pb){ pairB = pb.getAttribute("data-pb"); renderPairResult(); return; }
   var pick = e.target.closest("[data-pick]");
   if(pick){
     var k = pick.getAttribute("data-pick");
-    var shouldScroll = !!(pick.closest("#refTbl") || pick.closest("#emoGrid") || pick.closest("#whyGrid"));
+    var shouldScroll = !!(pick.closest("#refTbl") || pick.closest("#emoGrid") || pick.closest("#whyGrid") || pick.closest("#pairResult"));
     selectKey(k, { scroll: shouldScroll });
     return;
   }
@@ -886,6 +1071,13 @@ document.addEventListener("click", function(e){
     whyMode = wm.getAttribute("data-wmode");
     document.querySelectorAll("#whyModeSeg button").forEach(function(b){ b.classList.toggle("on", b === wm); });
     renderWhyGrid();
+    return;
+  }
+  var em = e.target.closest("#emoModeSeg button");
+  if(em){
+    emoMode = em.getAttribute("data-emode");
+    document.querySelectorAll("#emoModeSeg button").forEach(function(b){ b.classList.toggle("on", b === em); });
+    renderEmoGrid();
     return;
   }
   var sm = e.target.closest("#starModeSeg button");
@@ -911,10 +1103,11 @@ document.getElementById("qClear").addEventListener("click", function(){
 });
 document.getElementById("btnPrint").addEventListener("click", function(){ window.print(); });
 
+renderPairResult();
 renderWhyGrid();
 renderEmoGrid();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=2").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=3").catch(function(){}); }
 })();
 </script>
 </body>
