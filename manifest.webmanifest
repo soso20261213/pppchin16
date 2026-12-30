@@ -1,0 +1,14 @@
+{
+  "name": "五行部位・身體與情志對治",
+  "short_name": "五行部位",
+  "description": "互動式人體五行部位視覺圖、五行相生相剋星圖、中醫情志對治（以悲勝怒等）與13欄核對總表。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f1e7",
+  "theme_color": "#1e4b40",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
