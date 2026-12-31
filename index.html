@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v23">
-<link rel="manifest" href="manifest.webmanifest?v=23">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=23">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=23">
+<meta name="app-version" content="v24">
+<link rel="manifest" href="manifest.webmanifest?v=24">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=24">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=24">
 <title>五行部位・喜用神資料庫・生肖太歲坐向穿搭</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -674,6 +674,13 @@ body{
   background:#fdf3ef;border:1px solid #e6bfb4;border-radius:12px;padding:10px 12px;
   text-align:left;font-size:.84em;color:#6c1b1e;line-height:1.58;
 }
+.dir-link{
+  display:inline;padding:1px 6px;margin:0 1px;border-radius:7px;
+  border:1px dashed #2a6858;background:#eef7f2;color:#15493b;
+  font:inherit;font-size:.96em;font-weight:900;cursor:pointer;
+  transition:all .13s;vertical-align:baseline;
+}
+.dir-link:hover{background:#1e4b40;color:#fff;border-style:solid}
 
 .foot{text-align:center;font-size:.84em;color:var(--mut);padding:4px 0 6px}
 
@@ -682,6 +689,7 @@ body{
   body{background:#fff;padding:0;font-size:10.5pt}
   .hero-actions,.search-bar,.next-btns,.side-nav,.mob-menu-btn,.nav-backdrop,.seg-mini,.xy-form-box,.slot-grid,.prof-banner-btns,.z-actions,.outfit-mode-bar,.color-quick,.img-modal,.pillars-row,.xy-why-list,.xy-priv{display:none!important}
   .app-shell{display:block!important}
+  .dir-link{border:0!important;background:transparent!important;color:inherit!important;padding:0!important}
   .tab-pane{display:none!important}
   .tab-pane.on{display:block!important;margin-top:8px}
   .card,.relief-card,.xy-res-card{box-shadow:none;break-inside:avoid}
@@ -700,9 +708,9 @@ body{
   <header class="hero">
     <div class="hero-left">
       <button type="button" class="mob-menu-btn" id="btnMobMenu" aria-label="開啟左側分類選單" aria-expanded="false" aria-controls="sideNav">☰</button>
-      <img class="hero-ic" src="icon-192.png?v=23" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=24" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v23</span></h1>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v24</span></h1>
         <p class="hero-sub" id="heroSub">左側切換分類：情緒消解・喜用神資料庫・生肖弱點與流年太歲提示・穿搭圖</p>
       </div>
     </div>
@@ -1126,7 +1134,7 @@ body{
     </main>
   </div>
 
-  <footer class="foot">五行部位 v23｜傳統五行相生相剋、五行根本喜用神、流年太歲、12 生肖易弱部位、坐向與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v24｜傳統五行相生相剋、五行根本喜用神、流年太歲、12 生肖易弱部位、坐向與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 坐向判斷白話圖解彈窗（房向／書桌／床位一次搞懂） -->
@@ -1142,12 +1150,15 @@ body{
         • <b>「坐」＝背後靠著的那一面</b>（靠山／椅背／睡覺時<b>頭頂靠牆</b>的方向）<br>
         • <b>「朝／向」＝正面看出去的那一面</b>（大門採光面／眼睛看螢幕／睡覺時<b>雙腳伸出去</b>的方向）
       </div>
-      <div class="dir-tabs" id="dirTabs" role="tablist" aria-label="選擇五行預覽坐向範例">
-        <button type="button" class="dir-tab on" data-dir-el="wood">木・坐西朝東</button>
-        <button type="button" class="dir-tab" data-dir-el="fire">火・坐北朝南</button>
-        <button type="button" class="dir-tab" data-dir-el="earth">土・坐西南向東北</button>
-        <button type="button" class="dir-tab" data-dir-el="metal">金・坐東朝西</button>
-        <button type="button" class="dir-tab" data-dir-el="water">水・坐南朝北</button>
+      <div class="dir-tabs" id="dirTabs" role="tablist" aria-label="選擇八方位坐向範例">
+        <button type="button" class="dir-tab on" data-dir-pair="坐西朝東">坐西朝東（木）</button>
+        <button type="button" class="dir-tab" data-dir-pair="坐東朝西">坐東朝西（金）</button>
+        <button type="button" class="dir-tab" data-dir-pair="坐北朝南">坐北朝南（火）</button>
+        <button type="button" class="dir-tab" data-dir-pair="坐南朝北">坐南朝北（水）</button>
+        <button type="button" class="dir-tab" data-dir-pair="坐西南向東北">坐西南向東北（土）</button>
+        <button type="button" class="dir-tab" data-dir-pair="坐東北向西南">坐東北向西南（土）</button>
+        <button type="button" class="dir-tab" data-dir-pair="坐西北向東南">坐西北向東南（木）</button>
+        <button type="button" class="dir-tab" data-dir-pair="坐東南向西北">坐東南向西北（金）</button>
       </div>
       <div id="dirModalBody"></div>
     </div>
@@ -2215,7 +2226,7 @@ function renderZodiac(){
         '<div class="z-sub wear">'+
           '<h4>👕 屬'+z.name+'日常屬色穿搭＆適合坐向</h4>'+
           '<p><b>怎麼配最好看：</b>'+esc(z.wearFormula)+'</p>'+
-          '<p><b>🧭 生肖坐向：</b>宜 <b>'+esc(z.seatGood)+'</b>（'+esc(z.seatAvoid)+'）。 <button type="button" class="next-btn" style="min-height:28px;padding:1px 9px;font-size:.82em" data-open-dir="'+z.el+'">❓ 坐向怎麼看（圖解）</button></p>'+
+          '<p><b>🧭 生肖坐向：</b>宜 '+linkDirs(esc(z.seatGood))+'（'+linkDirs(esc(z.seatAvoid))+'）。 <button type="button" class="next-btn" style="min-height:28px;padding:1px 9px;font-size:.82em" data-open-dir="'+z.el+'">❓ 坐向怎麼看</button></p>'+
           '<p><b>生活小提醒：</b>'+esc(z.tip)+'</p>'+
         '</div>'+
       '</div>'+
@@ -2339,8 +2350,8 @@ function renderXyResult(){
           '</div>'+
           '<div class="adv-card">'+
             '<h4>🧭 5. 適合坐向（喜用神優先）＆開運小物</h4>'+
-            '<p><b>依喜用神「'+c.xiFirst+'★」坐向（最優先）：</b>'+esc(xiLife.seat)+'</p>'+
-            '<p><b>依生肖「屬'+zObj.name+'」傳統坐向：</b>宜 '+esc(zObj.seatGood)+'；'+esc(zObj.seatAvoid)+'。（日常書桌／床頭以喜用神為準，看房大向可同時避開生肖正沖）</p>'+
+            '<p><b>依喜用神「'+c.xiFirst+'★」坐向（最優先）：</b>'+linkDirs(esc(xiLife.seat))+'</p>'+
+            '<p><b>依生肖「屬'+zObj.name+'」傳統坐向：</b>宜 '+linkDirs(esc(zObj.seatGood))+'；'+linkDirs(esc(zObj.seatAvoid))+'。（點任一坐向直接看圖解；日常書桌／床頭以喜用神為準，看房大向可同時避開生肖正沖）</p>'+
             '<p><b>隨身好物：</b>'+esc(xiLife.item)+'</p>'+
             '<div class="z-actions"><button type="button" class="next-btn" data-open-dir="'+xiKey+'">🧭 坐向怎麼看？床／書桌／房向白話圖解</button></div>'+
           '</div>'+
@@ -2553,10 +2564,12 @@ function runSearch(){
 }
 
 document.addEventListener("click", function(e){
+  var op = e.target.closest("[data-open-pair]");
+  if(op){ openDirModalByPair(op.getAttribute("data-open-pair")); return; }
   var od = e.target.closest("[data-open-dir]");
   if(od){ openDirModal(od.getAttribute("data-open-dir")); return; }
-  var dt = e.target.closest("[data-dir-el]");
-  if(dt){ renderDirModal(dt.getAttribute("data-dir-el")); return; }
+  var dp = e.target.closest("[data-dir-pair]");
+  if(dp){ renderDirModal(dp.getAttribute("data-dir-pair")); return; }
   if(e.target.closest("[data-export-img]")){ exportLongImage(); return; }
   if(e.target.closest("#btnPrintXy")){ window.print(); return; }
   if(e.target.closest("#pbWearXi") && activeCalc){
@@ -2727,7 +2740,7 @@ document.getElementById("btnSaveXy").addEventListener("click", function(){
   applyProfileCalc(res, profiles.length - 1);
 });
 document.getElementById("btnExportDb").addEventListener("click", function(){
-  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v23", profiles:profiles }, null, 2)], { type:"application/json" });
+  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v24", profiles:profiles }, null, 2)], { type:"application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "五行部位_12人喜用神資料庫.json";
@@ -3011,7 +3024,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v23｜傳統五行相生相剋、五行根本喜用神、流年太歲、坐向與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v24｜傳統五行相生相剋、五行根本喜用神、流年太歲、坐向與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
@@ -3038,34 +3051,53 @@ function exportLongImage(){
   });
 }
 
-/* ============ 坐向判斷白話圖解彈窗（床位／書桌／房向） ============ */
+/* ============ 坐向判斷白話圖解彈窗（完整八方位連動，床位／書桌／房向） ============ */
 var dirModal = document.getElementById("dirModal");
 var dirModalBody = document.getElementById("dirModalBody");
-var DIR_DEMO = {
-  wood:  { name:"木（喜東）", pair:"坐西朝東", back:"西", front:"東", color:"#4d8f3b",
-           house:"房子後方在<b>西邊</b>，大門或最大採光陽台面向<b>東邊</b>（迎晨光納木氣）。",
-           desk:"人坐著時，<b>椅背靠西牆</b>，眼睛與電腦螢幕正對<b>東邊</b>。",
-           bed:"<b>頭頂靠西牆、雙腳朝東邊</b>（迎面納東氣）；若民間習慣講「床頭靠東」，則是<b>頭靠東牆、腳朝西</b>（以東為靠山），兩者皆可，避開正西風口直沖即可。" },
-  fire:  { name:"火（喜南）", pair:"坐北朝南", back:"北", front:"南", color:"#c62828",
-           house:"房子後方在<b>北邊</b>，大門或客廳大窗面向<b>南邊</b>（最經典採光好、暖陽足）。",
-           desk:"人坐著時，<b>椅背靠北牆</b>，眼睛正對<b>南邊</b>看出去，精神最提振。",
-           bed:"<b>頭頂靠北牆、雙腳朝南邊</b>（迎面納暖氣）；若想以南方為靠山，則<b>頭靠南牆、腳朝北</b>，重點是床頭要有實牆依靠。" },
-  earth: { name:"土（喜東北／西南）", pair:"坐西南向東北", back:"西南", front:"東北", color:"#bd860a",
-           house:"房子後方靠<b>西南</b>，大門或客廳採光面向<b>東北</b>（或反向坐東北向西南皆屬土旺）。",
-           desk:"人坐著時，<b>椅背靠西南實牆</b>，正面朝<b>東北</b>（也適合擺在房間中央穩重區）。",
-           bed:"<b>頭頂靠西南牆、雙腳朝東北</b>（或頭靠東北、腳朝西南），床頭務必靠實牆最安穩。" },
-  metal: { name:"金（喜西）", pair:"坐東朝西", back:"東", front:"西", color:"#596573",
-           house:"房子後方在<b>東邊</b>，大門或客廳採光面向<b>西邊</b>（俐落明亮，西曬加窗簾即可）。",
-           desk:"人坐著時，<b>椅背靠東牆</b>，眼睛與桌面正對<b>西邊</b>，利專注與理性決策。",
-           bed:"<b>頭頂靠東牆、雙腳朝西邊</b>（面向西納金氣）；若要以西為靠山，則<b>頭靠西牆、腳朝東</b>，避開床頭正對廚房爐火。" },
-  water: { name:"水（喜北）", pair:"坐南朝北", back:"南", front:"北", color:"#232327",
-           house:"房子後方在<b>南邊</b>，大門或客廳大窗面向<b>北邊</b>（清涼安靜，不悶熱）。",
-           desk:"人坐著時，<b>椅背靠南牆</b>，眼睛正對<b>北邊</b>，最利冷靜思考與讀書。",
-           bed:"<b>頭頂靠南牆、雙腳朝北邊</b>（朝北清涼助深眠）；若要以北為靠山，則<b>頭靠北牆、腳朝南</b>，房間保持乾爽整潔即可。" }
+var EL_TO_PAIR = { wood:"坐西朝東", fire:"坐北朝南", earth:"坐西南向東北", metal:"坐東朝西", water:"坐南朝北" };
+var DIR_PAIRS = {
+  "坐西朝東":     { name:"面向正東（木氣生發）", pair:"坐西朝東", back:"西", front:"東", color:"#4d8f3b",
+                    house:"房子後方在<b>西邊</b>，大門或最大採光陽台面向<b>東邊</b>（迎晨光納木氣）。",
+                    desk:"人坐著時，<b>椅背靠西牆</b>，眼睛與電腦螢幕正對<b>東邊</b>。",
+                    bed:"<b>頭頂靠西牆、雙腳朝東邊</b>（迎面納東氣）；若習慣「床頭靠東」，則是頭靠東牆、腳朝西（以東為靠山）。" },
+  "坐東朝西":     { name:"面向正西（金氣俐落）", pair:"坐東朝西", back:"東", front:"西", color:"#596573",
+                    house:"房子後方在<b>東邊</b>，大門或客廳採光面向<b>西邊</b>（俐落明亮，西曬加窗簾即可）。",
+                    desk:"人坐著時，<b>椅背靠東牆</b>，眼睛與桌面正對<b>西邊</b>，利專注與理性決策。",
+                    bed:"<b>頭頂靠東牆、雙腳朝西邊</b>（面向西納金氣）；若以西為靠山，則頭靠西牆、腳朝東，避開床頭正對爐火。" },
+  "坐北朝南":     { name:"面向正南（火氣暖陽）", pair:"坐北朝南", back:"北", front:"南", color:"#c62828",
+                    house:"房子後方在<b>北邊</b>，大門或客廳大窗面向<b>南邊</b>（最經典採光好、暖陽足）。",
+                    desk:"人坐著時，<b>椅背靠北牆</b>，眼睛正對<b>南邊</b>看出去，精神最提振。",
+                    bed:"<b>頭頂靠北牆、雙腳朝南邊</b>（迎面納暖氣）；若以南方為靠山，則頭靠南牆、腳朝北，床頭務必靠實牆。" },
+  "坐南朝北":     { name:"面向正北（水氣清涼）", pair:"坐南朝北", back:"南", front:"北", color:"#232327",
+                    house:"房子後方在<b>南邊</b>，大門或客廳大窗面向<b>北邊</b>（清涼安靜，不悶熱）。",
+                    desk:"人坐著時，<b>椅背靠南牆</b>，眼睛正對<b>北邊</b>，最利冷靜思考與讀書。",
+                    bed:"<b>頭頂靠南牆、雙腳朝北邊</b>（朝北清涼助深眠）；若以北為靠山，則頭靠北牆、腳朝南，保持乾爽整潔。" },
+  "坐西南向東北": { name:"面向東北（土氣穩重）", pair:"坐西南向東北", back:"西南", front:"東北", color:"#bd860a",
+                    house:"房子後方靠<b>西南</b>，大門或客廳採光面向<b>東北</b>（穩重踏實、聚氣守成）。",
+                    desk:"人坐著時，<b>椅背靠西南實牆</b>，正面朝<b>東北</b>（也適合擺在房間中央穩重區）。",
+                    bed:"<b>頭頂靠西南牆、雙腳朝東北</b>，床頭靠實牆最有安全感，助思慮安定。" },
+  "坐東北向西南": { name:"面向西南（土氣厚實）", pair:"坐東北向西南", back:"東北", front:"西南", color:"#bd860a",
+                    house:"房子後方靠<b>東北</b>，大門或客廳採光面向<b>西南</b>（溫暖寬厚、家庭和諧）。",
+                    desk:"人坐著時，<b>椅背靠東北實牆</b>，眼睛正對<b>西南</b>，做事踏實不易浮躁。",
+                    bed:"<b>頭頂靠東北牆、雙腳朝西南</b>，床頭靠實牆、避開正對房門最安穩。" },
+  "坐西北向東南": { name:"面向東南（木氣溫潤）", pair:"坐西北向東南", back:"西北", front:"東南", color:"#4d8f3b",
+                    house:"房子後方靠<b>西北</b>，大門或客廳陽台面向<b>東南</b>（迎晨曦與東南微風，生機充沛）。",
+                    desk:"人坐著時，<b>椅背靠西北牆</b>，正面面向<b>東南</b>，思路舒展有創意。",
+                    bed:"<b>頭頂靠西北牆、雙腳朝東南</b>，兼顧西北穩靠與東南柔和採光。" },
+  "坐東南向西北": { name:"面向西北（金氣沉穩）", pair:"坐東南向西北", back:"東南", front:"西北", color:"#596573",
+                    house:"房子後方靠<b>東南</b>，大門或客廳採光面向<b>西北</b>（氣場沉穩、利決斷規劃）。",
+                    desk:"人坐著時，<b>椅背靠東南牆</b>，正面面向<b>西北</b>，有助條理清晰、抓重點。",
+                    bed:"<b>頭頂靠東南牆、雙腳朝西北</b>，床頭穩靠東南實牆、維持房間整潔最利睡眠。" }
 };
-function renderDirModal(elKey){
-  var info = DIR_DEMO[elKey] || DIR_DEMO.wood;
-  document.querySelectorAll("#dirTabs [data-dir-el]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-dir-el") === elKey); });
+var DIR_LINK_RE = /(坐西朝東|坐東朝西|坐北朝南|坐南朝北|坐西南向東北|坐東北向西南|坐西北向東南|坐東南向西北)/g;
+function linkDirs(htmlStr){
+  return String(htmlStr || "").replace(DIR_LINK_RE, function(m){
+    return '<button type="button" class="dir-link" data-open-pair="'+m+'" title="點擊看「'+m+'」床／書桌／房向圖解">'+m+'</button>';
+  });
+}
+function renderDirModal(pairKey){
+  var info = DIR_PAIRS[pairKey] || DIR_PAIRS["坐西朝東"];
+  document.querySelectorAll("#dirTabs [data-dir-pair]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-dir-pair") === info.pair); });
   var c = info.color;
   var svgHouse = '<svg viewBox="0 0 210 116" role="img" aria-label="房向示意圖">'+
     '<rect x="12" y="28" width="186" height="62" rx="8" fill="#fffdf8" stroke="#c8b99e" stroke-width="2"/>'+
@@ -3102,7 +3134,7 @@ function renderDirModal(elKey){
     '<text x="105" y="107" text-anchor="middle" font-size="11" font-weight="800" fill="#5b4d3e">頭頂靠牆＝坐　雙腳方向＝朝</text>'+
   '</svg>';
   dirModalBody.innerHTML =
-    '<div style="font-weight:900;color:#1e4b40;margin-bottom:8px;font-size:.98em">📌 以「'+esc(info.name)+'：'+esc(info.pair)+'」為例，這樣擺就對了：</div>'+
+    '<div style="font-weight:900;color:#1e4b40;margin-bottom:8px;font-size:.98em">📌 「'+esc(info.pair)+'（'+esc(info.name)+'）」這樣擺就對了：</div>'+
     '<div class="dir-grid">'+
       '<div class="dir-card"><h4>🏠 1. 房向（房屋／客廳）</h4>'+svgHouse+'<p>'+info.house+'</p></div>'+
       '<div class="dir-card"><h4>🖥️ 2. 書桌／辦公桌</h4>'+svgDesk+'<p>'+info.desk+'</p></div>'+
@@ -3114,10 +3146,13 @@ function renderDirModal(elKey){
       '👉 最穩的做法：不要只記兩個字，直接確認「<b>頭靠哪邊牆</b>」＋「<b>腳伸向哪邊</b>」就 100% 不會擺反！'+
     '</div>';
 }
-function openDirModal(elKey){
-  var k = DIR_DEMO[elKey] ? elKey : (activeCalc ? WX_TO_KEY[activeCalc.xiFirst] : activeKey);
-  renderDirModal(k);
+function openDirModalByPair(pairKey){
+  renderDirModal(DIR_PAIRS[pairKey] ? pairKey : "坐西朝東");
   dirModal.classList.add("on");
+}
+function openDirModal(elKey){
+  var k = EL_TO_PAIR[elKey] || EL_TO_PAIR[activeCalc ? WX_TO_KEY[activeCalc.xiFirst] : activeKey] || "坐西朝東";
+  openDirModalByPair(k);
 }
 document.getElementById("btnCloseDirModal").addEventListener("click", function(){ dirModal.classList.remove("on"); });
 document.getElementById("btnOkDirModal").addEventListener("click", function(){ dirModal.classList.remove("on"); });
@@ -3152,7 +3187,7 @@ renderSlotGrid();
 renderXyResult();
 renderProfBanner();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=23").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=24").catch(function(){}); }
 })();
 </script>
 </body>
