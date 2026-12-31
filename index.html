@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v28">
-<link rel="manifest" href="manifest.webmanifest?v=28">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=28">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=28">
+<meta name="app-version" content="v29">
+<link rel="manifest" href="manifest.webmanifest?v=29">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=29">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=29">
 <title>五行部位・喜用神資料庫・生肖太歲坐向穿搭</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -273,6 +273,9 @@ body{
   white-space:normal;text-align:left;line-height:1.4;max-width:100%;word-break:break-word;
 }
 .next-btn:hover{background:#edf5f0}
+.btn-dots{display:inline-flex;align-items:center;vertical-align:-1px;margin-right:6px}
+.btn-dot{width:11px;height:11px;border-radius:999px;border:1px solid rgba(43,35,29,.28);display:inline-block}
+.btn-dot+.btn-dot{margin-left:-3px}
 .empty-msg{padding:18px;border-radius:14px;background:#faf6ee;border:1.5px dashed var(--line-strong);text-align:center;color:var(--mut);font-weight:700}
 
 /* Tab Panes */
@@ -712,9 +715,9 @@ body{
   <header class="hero">
     <div class="hero-left">
       <button type="button" class="mob-menu-btn" id="btnMobMenu" aria-label="開啟左側分類選單" aria-expanded="false" aria-controls="sideNav">☰</button>
-      <img class="hero-ic" src="icon-192.png?v=28" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=29" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v28</span></h1>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v29</span></h1>
         <p class="hero-sub" id="heroSub">左側切換分類：情緒消解・喜用神資料庫・生肖弱點與流年太歲提示・穿搭圖</p>
       </div>
     </div>
@@ -1138,7 +1141,7 @@ body{
     </main>
   </div>
 
-  <footer class="foot">五行部位 v28｜傳統五行相生相剋、五行根本喜用神、十神流年提醒、流年太歲、12 生肖易弱部位與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v29｜傳統五行相生相剋、五行根本喜用神、十神流年提醒、流年太歲、12 生肖易弱部位與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 快捷檢視彈窗（人體該顧部位圖／喜用色全身穿搭，不跳離原閱讀畫面） -->
@@ -2289,6 +2292,12 @@ function renderZodiac(){
   var d = DATA[z.el];
   var o = OUTFIT[z.el];
   var feedO = OUTFIT[d.feedFrom];
+  var cureO = OUTFIT[d.cureFrom];
+  function tryDots(outObj){
+    var c1 = (outObj.swatches[0] && outObj.swatches[0].c) || "#888";
+    var c2 = (outObj.swatches[2] && outObj.swatches[2].c) || (outObj.swatches[1] && outObj.swatches[1].c) || c1;
+    return '<span class="btn-dots" aria-hidden="true"><span class="btn-dot" style="background:'+c1+'"></span><span class="btn-dot" style="background:'+c2+'"></span></span>';
+  }
   zodiacDetail.innerHTML =
     '<div class="z-card">'+
       '<div class="z-card-top">'+
@@ -2316,9 +2325,9 @@ function renderZodiac(){
         '</div>'+
       '</div>'+
       '<div class="z-actions">'+
-        '<button type="button" class="next-btn" data-z-try="self">✨ 試穿本命色（屬'+z.name+'・'+esc(o.mainName)+'）</button>'+
-        '<button type="button" class="next-btn" data-z-try="feed">💧 試穿補弱色（'+d.feedRule.split("：")[0]+'・'+esc(feedO.mainName)+'）</button>'+
-        '<button type="button" class="next-btn" data-z-try="cure">🛡️ 試穿降溫色（'+d.cureRule.split("：")[0]+'）</button>'+
+        '<button type="button" class="next-btn" data-z-try="self">'+tryDots(o)+'試穿本命色（屬'+z.name+'・'+esc(o.mainName)+'）</button>'+
+        '<button type="button" class="next-btn" data-z-try="feed">'+tryDots(feedO)+'試穿補弱色（'+d.feedRule.split("：")[0]+'・'+esc(feedO.mainName)+'）</button>'+
+        '<button type="button" class="next-btn" data-z-try="cure">'+tryDots(cureO)+'試穿降溫色（'+d.cureRule.split("：")[0]+'）</button>'+
       '</div>'+
     '</div>';
 }
@@ -2824,7 +2833,7 @@ document.getElementById("btnSaveXy").addEventListener("click", function(){
   applyProfileCalc(res, profiles.length - 1);
 });
 document.getElementById("btnExportDb").addEventListener("click", function(){
-  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v28", profiles:profiles }, null, 2)], { type:"application/json" });
+  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v29", profiles:profiles }, null, 2)], { type:"application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "五行部位_12人喜用神資料庫.json";
@@ -3108,7 +3117,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v28｜傳統五行相生相剋、五行根本喜用神、十神流年提醒、太歲與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v29｜傳統五行相生相剋、五行根本喜用神、十神流年提醒、太歲與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
@@ -3366,7 +3375,7 @@ renderSlotGrid();
 renderXyResult();
 renderProfBanner();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=28").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=29").catch(function(){}); }
 })();
 </script>
 </body>
