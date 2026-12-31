@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v26">
-<link rel="manifest" href="manifest.webmanifest?v=26">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=26">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=26">
+<meta name="app-version" content="v27">
+<link rel="manifest" href="manifest.webmanifest?v=27">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=27">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=27">
 <title>五行部位・喜用神資料庫・生肖太歲坐向穿搭</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -604,6 +604,7 @@ body{
 .pil-box .pk{font-size:.76em;color:var(--mut);font-weight:800}
 .pil-box .pv{font-size:1.22em;font-weight:900;color:var(--ink);letter-spacing:.08em}
 .pil-box .pw{font-size:.78em;color:var(--jade);font-weight:800}
+.pil-box .ps{font-size:.74em;color:#8f161b;font-weight:900;margin-top:2px;background:#f7efe4;border-radius:6px;padding:1px 5px;display:inline-block}
 .wx-bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
 @media(max-width:600px){.wx-bars{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wxb{background:#fff;border:1px solid #e3dac8;border-radius:10px;padding:7px 9px}
@@ -709,9 +710,9 @@ body{
   <header class="hero">
     <div class="hero-left">
       <button type="button" class="mob-menu-btn" id="btnMobMenu" aria-label="開啟左側分類選單" aria-expanded="false" aria-controls="sideNav">☰</button>
-      <img class="hero-ic" src="icon-192.png?v=26" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=27" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v26</span></h1>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v27</span></h1>
         <p class="hero-sub" id="heroSub">左側切換分類：情緒消解・喜用神資料庫・生肖弱點與流年太歲提示・穿搭圖</p>
       </div>
     </div>
@@ -1135,7 +1136,7 @@ body{
     </main>
   </div>
 
-  <footer class="foot">五行部位 v26｜傳統五行相生相剋、五行根本喜用神、流年太歲、12 生肖易弱部位、坐向與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v27｜傳統五行相生相剋、五行根本喜用神、十神流年提醒、流年太歲、12 生肖易弱部位與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 快捷檢視彈窗（人體該顧部位圖／喜用色全身穿搭，不跳離原閱讀畫面） -->
@@ -1632,7 +1633,7 @@ function calcYearTaiSui(yInfo, zid){
   if(isChong){ types.push("沖太歲"); shorts.push("沖"); tips.push("正沖易有工作／居所變動或奔波，注意交通安全、宜主動規劃換新"); }
   if(isPo){ types.push("破太歲"); shorts.push("破"); tips.push("留意財物細節、合約條款與計畫臨時變動，凡事留備案"); }
   if(isHai){ types.push("害太歲"); shorts.push("害"); tips.push("防人際誤會與口舌是非，重要溝通留白紙黑字、少操心他人事"); }
-  if(isXing){ types.push("刑太歲"); shorts.push("刑"); if(!isZhi && !isChong && !isPo) tips.push("留意情緒緊繃與人際摩擦，凡事穩紮穩打、少硬碰硬"); }
+  if(isXing){ types.push("刑太歲"); shorts.push("刑"); tips.push("留意情緒緊繃與人際摩擦，凡事穩紮穩打、少硬碰硬"); }
   var ZHI12 = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
   var pairTxt = pz <= yz ? (ZHI12[pz] + ZHI12[yz]) : (ZHI12[yz] + ZHI12[pz]);
   var relNote = isSelfXing ? ("本命年・" + ZHI12[yz] + ZHI12[yz] + "自刑")
@@ -1664,11 +1665,62 @@ function getTaiSui(zid, refDate){
 function taiSuiRangeLabel(years){
   return years.map(function(yi){ return yi.year + " " + yi.gz + yi.sx + "年"; }).join("・");
 }
+function getTenGod(dayGanIdx, targetGanIdx){
+  var dWx = Math.floor(dayGanIdx / 2), tWx = Math.floor(targetGanIdx / 2);
+  var rel = (tWx - dWx + 5) % 5;
+  var same = (dayGanIdx % 2) === (targetGanIdx % 2);
+  if(rel === 0) return same ? "比肩" : "劫財";
+  if(rel === 1) return same ? "食神" : "傷官";
+  if(rel === 2) return same ? "偏財" : "正財";
+  if(rel === 3) return same ? "七殺" : "正官";
+  return same ? "偏印" : "正印";
+}
+function tenGodEventTip(ss, wx, calc){
+  var isXi = calc.xiWx.indexOf(wx) >= 0;
+  var isJi = calc.jiWx.indexOf(wx) >= 0;
+  if(ss === "食神" || ss === "傷官"){
+    if(isJi || (ss === "傷官" && calc.hasZhengGuan)) return "留意口舌是非與情緒直衝，重要場合說話留緩衝";
+    if(isXi) return "利創意表達、才華發揮與好人緣";
+    return "適合創作表達與生活享受，說話保持圓融";
+  }
+  if(ss === "正財" || ss === "偏財"){
+    if(isJi) return "留意財物開銷、合約細節與借貸往來";
+    if(isXi) return "利進財累積、合作收益與實質收穫";
+    return "財務宜穩健規劃、量入為出";
+  }
+  if(ss === "正官" || ss === "七殺"){
+    if(isJi) return "留意職場壓力、規矩束縛與小人摩擦";
+    if(isXi) return "利升遷考績、名聲提升與貴人提攜";
+    return "責任與制度感增強，按部就班最穩";
+  }
+  if(ss === "正印" || ss === "偏印"){
+    if(isJi) return "少鑽牛角尖，避免過度依賴或思慮過重";
+    if(isXi) return "利學習進修、考照與長輩貴人相助";
+    return "適合靜心充實自我、吸收新知";
+  }
+  if(isJi) return "留意人際競爭、合夥分帳與破財風險";
+  if(isXi) return "利朋友合作助陣、同輩相挺與拓展人脈";
+  return "人際互動多，合作分責先講清楚最安心";
+}
+function annualTenGodLines(years, calc){
+  if(!calc) return [];
+  return years.map(function(yi){
+    var gSS = getTenGod(calc.dayP.g, yi.g);
+    var zMainGan = CANG_MAP[yi.z][0][0];
+    var zSS = getTenGod(calc.dayP.g, zMainGan);
+    var zMainWx = GAN_WX[zMainGan];
+    var t1 = tenGodEventTip(gSS, yi.gWx, calc);
+    var t2 = tenGodEventTip(zSS, zMainWx, calc);
+    var body = t1 === t2 ? t1 : (t1 + "；" + t2);
+    return { year:yi.year, gz:yi.gz, gSS:gSS, zSS:zSS, text:yi.year + " " + yi.gz + "（" + gSS + "／" + zSS + "）：" + body + "。" };
+  });
+}
 function taiSuiBoxHtml(zid, calc){
   var ts = getTaiSui(zid);
   var zObj = ZODIACS.filter(function(z){ return z.id === zid; })[0];
   var zLbl = zObj ? ("屬" + zObj.name) : "";
   var wxNote = "";
+  var tgHtml = "";
   if(calc){
     var parts = ts.years.map(function(yi){
       var xiHits = [], jiHits = [];
@@ -1682,11 +1734,15 @@ function taiSuiBoxHtml(zid, calc){
       return yi.year + " " + yi.gz + "（" + yi.wxLbl + "）流年五行中性平穩，依喜用色日常調養即可";
     });
     wxNote = '<div style="font-size:.92em;color:#463d34;padding-top:2px"><b>流年五行呼應：</b>' + esc(parts.join("；")) + "。</div>";
+    var tgLines = annualTenGodLines(ts.years, calc);
+    tgHtml = '<div style="font-size:.92em;color:#2c251f;padding-top:4px;border-top:1px dashed rgba(43,35,29,.16);margin-top:3px"><b>📌 流年十神生活提醒：</b>' +
+      tgLines.map(function(l){ return '<div style="margin-top:2px">• ' + esc(l.text) + '</div>'; }).join("") +
+    '</div>';
   }
   if(!ts.has){
     return '<div class="ts-box ok">'+
       '<div class="ts-row"><span class="ts-pill ok">✅ 流年平順</span><b>'+zLbl+'｜'+esc(taiSuiRangeLabel(ts.years))+'無犯太歲</b></div>'+
-      wxNote+
+      wxNote+tgHtml+
     '</div>';
   }
   return '<div class="ts-box warn">'+
@@ -1696,13 +1752,18 @@ function taiSuiBoxHtml(zid, calc){
       }).join("")+
     '</div>'+
     ts.hits.map(function(h){ return '<div>• '+esc(h.tip)+'</div>'; }).join("")+
-    wxNote+
+    wxNote+tgHtml+
   '</div>';
 }
-function taiSuiPlainText(zid){
+function taiSuiPlainText(zid, calc){
   var ts = getTaiSui(zid);
-  if(!ts.has) return taiSuiRangeLabel(ts.years) + "無犯太歲（流年平順）。";
-  return ts.hits.map(function(h){ return h.year + " " + h.gz + "年【" + h.type + "】：" + h.tip.split("：").slice(1).join("："); }).join("\n");
+  var out = [];
+  if(!ts.has) out.push(taiSuiRangeLabel(ts.years) + "無犯太歲（流年平順）。");
+  else ts.hits.forEach(function(h){ out.push(h.year + " " + h.gz + "年【" + h.type + "】：" + h.tip.split("：").slice(1).join("：")); });
+  if(calc){
+    annualTenGodLines(ts.years, calc).forEach(function(l){ out.push("流年事件提醒・" + l.text); });
+  }
+  return out.join("\n");
 }
 
 var COLOR_QUICK = [
@@ -1897,6 +1958,12 @@ function calcBaziProfile(inp){
   }
   var pillars = [{ k:"年柱", p:yearP }, { k:"月柱", p:monthP }, { k:"日柱", p:dayP }];
   if(hourP) pillars.push({ k:"時柱", p:hourP });
+  var hasZhengGuan = false;
+  pillars.forEach(function(it){
+    it.gSS = it.k === "日柱" ? "日主" : getTenGod(dayP.g, it.p.g);
+    it.zSS = getTenGod(dayP.g, CANG_MAP[it.p.z][0][0]);
+    if(it.gSS === "正官" || it.zSS === "正官") hasZhengGuan = true;
+  });
   var score = { "木":0, "火":0, "土":0, "金":0, "水":0 };
   pillars.forEach(function(it, idx){
     score[GAN_WX[it.p.g]] += 2;
@@ -1974,7 +2041,7 @@ function calcBaziProfile(inp){
     y:y, m:m, d:d, h:unknownTime ? -1 : hh, unknownTime:unknownTime,
     lunar:lunar, lunarNewYear:lunarNewYear,
     yearP:yearP, monthP:monthP, dayP:dayP, hourP:hourP, pillars:pillars,
-    dayGanName: GAN[dayP.g] + dayWx, dayWx:dayWx, strength:strength, ratio:ratio,
+    dayGanName: GAN[dayP.g] + dayWx, dayWx:dayWx, strength:strength, ratio:ratio, hasZhengGuan:hasZhengGuan,
     share:share, score:score, total:total,
     xiWx:xiWx, xiFirst:xiWx[0], jiWx:jiWx, lowWx:lowWx, highWx:highWx,
     reasons:reasons, zodiacId: ZHI_TO_ZID[yearP.z], curJie:curJie.name
@@ -2321,7 +2388,7 @@ function renderXyResult(){
       '<div class="xy-res-bd">'+
         '<div class="pillars-row">'+
           c.pillars.map(function(it){
-            return '<div class="pil-box"><div class="pk">'+it.k+'</div><div class="pv">'+GAN[it.p.g]+ZHI[it.p.z]+'</div><div class="pw">'+GAN_WX[it.p.g]+'／'+ZHI_WX[it.p.z]+'</div></div>';
+            return '<div class="pil-box"><div class="pk">'+it.k+'</div><div class="pv">'+GAN[it.p.g]+ZHI[it.p.z]+'</div><div class="pw">'+GAN_WX[it.p.g]+'／'+ZHI_WX[it.p.z]+'</div><div class="ps">'+esc(it.gSS)+'／'+esc(it.zSS)+'</div></div>';
           }).join("")+
           (c.unknownTime ? '<div class="pil-box"><div class="pk">時柱</div><div class="pv" style="color:var(--mut)">未填</div><div class="pw">以三柱推算</div></div>' : '')+
         '</div>'+
@@ -2755,7 +2822,7 @@ document.getElementById("btnSaveXy").addEventListener("click", function(){
   applyProfileCalc(res, profiles.length - 1);
 });
 document.getElementById("btnExportDb").addEventListener("click", function(){
-  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v26", profiles:profiles }, null, 2)], { type:"application/json" });
+  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v27", profiles:profiles }, null, 2)], { type:"application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "五行部位_12人喜用神資料庫.json";
@@ -3002,7 +3069,7 @@ function exportLongImage(){
           { t:"🧠 情緒調理與舒壓法（以情勝情）", b:"命盤中「"+c.highWx+"」較旺，壓力大時易偏向「"+highD.zhi+"」；專屬解法："+highD.cureHead+"（"+highD.cureRule.split("：")[0]+"）——"+highD.cureShort },
           { t:"🥗 飲食作息＆喜用「"+c.xiFirst+"★」該注意的事", b:"飲食作息："+xiLife.diet+"\n⚠️ 避雷提醒："+xiLife.caution },
           { t:"🧭 適合坐向（喜用神優先）＆開運小物", b:"喜用神「"+c.xiFirst+"★」坐向："+xiLife.seat+"\n生肖「屬"+zObj.name+"」坐向：宜"+zObj.seatGood+"（"+zObj.seatAvoid+"）。\n隨身好物："+xiLife.item },
-          { t:"🐾 五行喜用為主・生肖＆"+getActiveTaiSuiYears().map(function(y){return y.year+y.gz;}).join("／")+"太歲", b:"日常穿搭、飲食與坐向一律以五行喜用神「"+c.xiFirst+"（"+focusOut.mainName+"）」優先。\n生肖輔助（"+zObj.ico+"屬"+zObj.name+"）：易弱部位為"+zObj.weakMain+"。\n流年太歲："+taiSuiPlainText(zObj.id) }
+          { t:"🐾 五行喜用為主・生肖＆"+getActiveTaiSuiYears().map(function(y){return y.year+y.gz;}).join("／")+"太歲與流年提醒", b:"日常穿搭、飲食與坐向一律以五行喜用神「"+c.xiFirst+"（"+focusOut.mainName+"）」優先。\n生肖輔助（"+zObj.ico+"屬"+zObj.name+"）：易弱部位為"+zObj.weakMain+"。\n"+taiSuiPlainText(zObj.id, c) }
         ];
       }else{
         blocks = [
@@ -3039,7 +3106,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v26｜傳統五行相生相剋、五行根本喜用神、流年太歲、坐向與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v27｜傳統五行相生相剋、五行根本喜用神、十神流年提醒、太歲與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
@@ -3297,7 +3364,7 @@ renderSlotGrid();
 renderXyResult();
 renderProfBanner();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=26").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=27").catch(function(){}); }
 })();
 </script>
 </body>
