@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v13">
-<link rel="manifest" href="manifest.webmanifest?v=13">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=13">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=13">
+<meta name="app-version" content="v14">
+<link rel="manifest" href="manifest.webmanifest?v=14">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=14">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=14">
 <title>五行部位・喜用神資料庫・生肖太歲穿搭與情緒消解</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -637,7 +637,7 @@ body{
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff;padding:0;font-size:10.5pt}
-  .hero-actions,.search-bar,.next-btns,.sub-tabs,.side-nav,.seg-mini,.xy-form-box,.slot-grid,.prof-banner-btns,.z-actions,.outfit-mode-bar,.color-quick,.img-modal{display:none!important}
+  .hero-actions,.search-bar,.next-btns,.sub-tabs,.side-nav,.seg-mini,.xy-form-box,.slot-grid,.prof-banner-btns,.z-actions,.outfit-mode-bar,.color-quick,.img-modal,.pillars-row,.xy-why-list,.xy-priv{display:none!important}
   .app-shell{display:block!important}
   .tab-pane{display:none!important}
   .tab-pane.on{display:block!important;margin-top:8px}
@@ -656,9 +656,9 @@ body{
 <div class="wrap">
   <header class="hero">
     <div class="hero-left">
-      <img class="hero-ic" src="icon-192.png?v=13" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=14" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v13</span></h1>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v14</span></h1>
         <p class="hero-sub">左側切換分類：情緒消解・喜用神資料庫・生肖弱點與 2026／2027 太歲提示・穿搭圖</p>
       </div>
     </div>
@@ -1081,7 +1081,7 @@ body{
     </main>
   </div>
 
-  <footer class="foot">五行部位 v13｜傳統五行相生相剋、八字喜用神、2026丙午／2027丁未太歲提示、12 生肖易弱部位與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v14｜傳統五行相生相剋、八字喜用神、2026丙午／2027丁未太歲提示、12 生肖易弱部位與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 長圖檔預覽與下載／列印 PDF 視窗 -->
@@ -1095,8 +1095,8 @@ body{
       <img id="longImgPreview" alt="五行部位長圖檔預覽">
     </div>
     <div class="img-modal-ft">
-      <span class="img-modal-tip">💡 手機也可直接長按圖片存到相簿，或點右側下載／列印 PDF</span>
-      <div style="display:flex;gap:7px;flex-wrap:wrap">
+      <span class="img-modal-tip">🔒 預設已自動隱藏出生日期、時辰與四柱八字，安心列印或傳給親友</span>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
         <button type="button" class="btn" id="btnPrintLongImg">🖨️ 列印此長圖／存 PDF</button>
         <a class="btn btn-primary" id="btnDownloadLongImg" download="五行部位_長圖.png" href="#" style="text-decoration:none">⬇️ 下載長圖 PNG</a>
       </div>
@@ -1810,6 +1810,7 @@ function calcBaziProfile(inp){
   var highWx = WX.slice().sort(function(a, b){ return share[b] - share[a]; })[0];
   return {
     name: (inp.name || "").trim() || ("命主（"+y+"/"+m+"/"+d+"）"),
+    safeName: (inp.name || "").trim() || "個人專屬",
     y:y, m:m, d:d, h:unknownTime ? -1 : hh, unknownTime:unknownTime,
     lunar:lunar, lunarNewYear:lunarNewYear,
     yearP:yearP, monthP:monthP, dayP:dayP, hourP:hourP, pillars:pillars,
@@ -2080,7 +2081,7 @@ function renderProfBanner(){
   var ts = getTaiSui(c.zodiacId);
   profBanner.classList.add("on");
   profBanner.innerHTML =
-    '<div class="prof-banner-main">👤 目前已帶入：<b>'+esc(c.name)+'</b>（'+(zObj?zObj.ico+'屬'+zObj.name+'・':'')+'日主 '+esc(c.dayGanName)+'・'+esc(c.strength)+'）｜喜用神：<b>'+esc(c.xiWx.map(function(w,i){return i===0?w+"★":w;}).join("、"))+'</b>'+(c.jiWx.length?'｜忌：'+esc(c.jiWx.join("、")):'')+(ts.has?'｜<span style="display:inline-block;white-space:nowrap;background:#b82428;color:#fff;padding:1px 8px;border-radius:999px;font-size:.88em">🏮 太歲：'+esc(ts.shortText)+'</span>':'')+'</div>'+
+    '<div class="prof-banner-main">👤 目前已帶入：<b>'+esc(c.safeName)+'</b><span class="xy-priv">（'+(zObj?zObj.ico+'屬'+zObj.name+'・':'')+'日主 '+esc(c.dayGanName)+'・'+esc(c.strength)+'）</span>｜喜用神：<b>'+esc(c.xiWx.map(function(w,i){return i===0?w+"★":w;}).join("、"))+'</b>'+(c.jiWx.length?'｜忌：'+esc(c.jiWx.join("、")):'')+(ts.has?'｜<span style="display:inline-block;white-space:nowrap;background:#b82428;color:#fff;padding:1px 8px;border-radius:999px;font-size:.88em">🏮 太歲：'+esc(ts.shortText)+'</span>':'')+'</div>'+
     '<div class="prof-banner-btns">'+
       '<button type="button" class="pb-btn" data-go-pane="pane-xiyong">📋 看全方位建議</button>'+
       '<button type="button" class="pb-btn" id="pbWearXi">👕 試穿喜用色</button>'+
@@ -2130,8 +2131,8 @@ function renderXyResult(){
   xyResultArea.innerHTML =
     '<article class="xy-res-card">'+
       '<div class="xy-res-hd">'+
-        '<h3>🔮 '+esc(c.name)+' 的喜用神與全方位建議（'+zObj.ico+'屬'+zObj.name+'・'+(c.lunarNewYear?'農曆換年':'立春換年')+'・日主 '+esc(c.dayGanName)+'・'+esc(c.strength)+'）</h3>'+
-        '<span class="relief-hd-sub">'+(c.lunar?'農曆 '+c.lunar.y+'/'+(c.lunar.leap?'閏':'')+c.lunar.m+'/'+c.lunar.d+'｜':'')+'首選喜用神：'+esc(c.xiFirst)+'★'+(c.xiWx.length>1?'・次選：'+esc(c.xiWx.slice(1).join("、")):'')+'</span>'+
+        '<h3>🔮 '+esc(c.safeName)+' 的喜用神與全方位建議（'+zObj.ico+'屬'+zObj.name+'<span class="xy-priv">・'+(c.lunarNewYear?'農曆換年':'立春換年')+'・日主 '+esc(c.dayGanName)+'・'+esc(c.strength)+'</span>）</h3>'+
+        '<span class="relief-hd-sub"><span class="xy-priv">'+(c.lunar?'農曆 '+c.lunar.y+'/'+(c.lunar.leap?'閏':'')+c.lunar.m+'/'+c.lunar.d+'｜':'')+'</span>首選喜用神：'+esc(c.xiFirst)+'★'+(c.xiWx.length>1?'・次選：'+esc(c.xiWx.slice(1).join("、")):'')+'</span>'+
       '</div>'+
       '<div class="xy-res-bd">'+
         '<div class="pillars-row">'+
@@ -2643,29 +2644,28 @@ function exportLongImage(){
       var headerColor = c ? "#1e4b40" : (EL_COLOR[activeKey] || "#1e4b40");
       var d = DATA[activeKey];
 
-      /* 1. 頂部標題橫幅 */
-      var hdH = c ? 164 : 148;
+      /* 1. 頂部標題橫幅（隱私保護：長圖絕不揭露出生日期、時辰、農曆生日與四柱干支） */
+      var hdH = c ? 148 : 148;
       if(!dry){
         fillRR(ctx, PAD, y, CW, hdH, 24, headerColor);
         ctx.fillStyle = "#ffffff";
         ctx.font = "900 36px " + FONT;
         var titleTxt = c
-          ? ("🔮 " + c.name + "・五行喜用神與穿搭全方位長圖")
+          ? ("🔮 " + c.safeName + "・五行喜用神與穿搭全方位長圖")
           : ("🌿 五行部位・" + d.moodTitle);
         ctx.fillText(titleTxt, PAD + 30, y + 58);
 
         ctx.fillStyle = "#f2f7f4";
         ctx.font = "700 23px " + FONT;
         var subTxt = c
-          ? (zObj.ico + "屬" + zObj.name + " ｜ 日主 " + c.dayGanName + "（" + c.strength + "） ｜ 首選喜用神：" + c.xiFirst + "★" + (c.xiWx.length > 1 ? "・次選：" + c.xiWx.slice(1).join("、") : "") + (c.jiWx.length ? " ｜ 忌：" + c.jiWx.join("、") : ""))
+          ? (zObj.ico + "屬" + zObj.name + " ｜ 首選喜用神：" + c.xiFirst + "★" + (c.xiWx.length > 1 ? "・次選：" + c.xiWx.slice(1).join("、") : "") + (c.jiWx.length ? " ｜ 忌：" + c.jiWx.join("、") : ""))
           : ("化解原則：" + d.cureHead + "（" + d.cureRule.split("：")[0] + "） ｜ " + d.badge);
-        ctx.fillText(subTxt, PAD + 30, y + 102);
+        ctx.fillText(subTxt, PAD + 30, y + 100);
 
         if(c){
           ctx.fillStyle = "#ffe699";
-          ctx.font = "800 22px " + FONT;
-          var pilTxt = "四柱：" + c.pillars.map(function(it){ return it.k + " " + GAN[it.p.g] + ZHI[it.p.z] + "(" + GAN_WX[it.p.g] + ZHI_WX[it.p.z] + ")"; }).join("  ・  ");
-          ctx.fillText(pilTxt, PAD + 30, y + 140);
+          ctx.font = "800 20px " + FONT;
+          ctx.fillText("🔒 隱私保護版：已隱藏出生日期、時辰與四柱八字，僅保留穿搭・養生・太歲建議", PAD + 30, y + 132);
         }else{
           ctx.fillStyle = "#ffe699";
           ctx.font = "800 21px " + FONT;
@@ -2681,7 +2681,7 @@ function exportLongImage(){
           fillRR(ctx, PAD, y, CW, barH, 20, "#fffdf8", "#dfd5c3", 2);
           ctx.fillStyle = "#1e4b40";
           ctx.font = "900 25px " + FONT;
-          ctx.fillText("📊 命盤五行比例分布（依節氣四柱＋藏干加權）", PAD + 26, y + 40);
+          ctx.fillText("📊 個人五行能量比例（強弱趨勢參考）", PAD + 26, y + 40);
           var bw = (CW - 52 - 48) / 5;
           WX.forEach(function(w, idx){
             var bx = PAD + 26 + idx * (bw + 12), by = y + 58;
@@ -2839,7 +2839,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v13｜傳統五行相生相剋、喜用神、2026丙午／2027丁未太歲與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v14｜傳統五行相生相剋、喜用神、2026丙午／2027丁未太歲與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
@@ -2857,7 +2857,7 @@ function exportLongImage(){
     buildAndDraw(ctx, false);
 
     var dataUrl = canvas.toDataURL("image/png");
-    var fileLabel = c ? (c.name.replace(/[\\/:*?"<>|]/g, "") + "_喜用神長圖.png") : ("五行部位_" + DATA[activeKey].name + "行穿搭長圖.png");
+    var fileLabel = c ? (c.safeName.replace(/[\\/:*?"<>|]/g, "") + "_喜用神長圖.png") : ("五行部位_" + DATA[activeKey].name + "行穿搭長圖.png");
     imgModalTitle.textContent = "🖼️ " + fileLabel.replace(".png", "") + "（高畫質長圖 PNG）";
     longImgPreview.src = dataUrl;
     btnDownloadLongImg.href = dataUrl;
@@ -2886,7 +2886,7 @@ renderSlotGrid();
 renderXyResult();
 renderProfBanner();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=13").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=14").catch(function(){}); }
 })();
 </script>
 </body>

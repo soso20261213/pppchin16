@@ -1,7 +1,7 @@
 // 同網域 App 共用快取空間：只清自身前綴舊快取
 const PREFIX = 'pppchin16-wuxing-';
-const CACHE = 'pppchin16-wuxing-v13';
-const ASSETS = ['./', './index.html', './manifest.webmanifest?v=13', './icon-192.png?v=13', './icon-512.png?v=13', './apple-touch-icon.png?v=13'];
+const CACHE = 'pppchin16-wuxing-v14';
+const ASSETS = ['./', './index.html', './manifest.webmanifest?v=14', './icon-192.png?v=14', './icon-512.png?v=14', './apple-touch-icon.png?v=14'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(ASSETS.map((a) => c.add(a)))).then(() => self.skipWaiting()));
 });
