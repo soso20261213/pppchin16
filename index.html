@@ -6,11 +6,11 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v16">
-<link rel="manifest" href="manifest.webmanifest?v=16">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=16">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=16">
-<title>五行部位・喜用神資料庫・生肖太歲穿搭與情緒消解</title>
+<meta name="app-version" content="v17">
+<link rel="manifest" href="manifest.webmanifest?v=17">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=17">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=17">
+<title>五行部位・喜用神資料庫・生肖太歲坐向穿搭</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -686,9 +686,9 @@ body{
   <header class="hero">
     <div class="hero-left">
       <button type="button" class="mob-menu-btn" id="btnMobMenu" aria-label="開啟左側分類選單" aria-expanded="false" aria-controls="sideNav">☰</button>
-      <img class="hero-ic" src="icon-192.png?v=16" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=17" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v16</span></h1>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v17</span></h1>
         <p class="hero-sub" id="heroSub">左側切換分類：情緒消解・喜用神資料庫・生肖弱點與流年太歲提示・穿搭圖</p>
       </div>
     </div>
@@ -1112,7 +1112,7 @@ body{
     </main>
   </div>
 
-  <footer class="foot">五行部位 v16｜傳統五行相生相剋、八字喜用神、流年太歲自動提示、12 生肖易弱部位與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v17｜傳統五行相生相剋、八字喜用神、流年太歲、12 生肖易弱部位、坐向與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 長圖檔預覽與下載／列印 PDF 視窗 -->
@@ -1507,18 +1507,18 @@ var OUTFIT = {
 };
 
 var ZODIACS = [
-  { id:"rat",   ico:"🐭", name:"鼠", zhi:"子水", el:"water", weakMain:"腎氣、泌尿膀胱、腰膝、耳鳴與手腳畏冷", weakLink:"水過寒易剋火 → 冬天循環慢、容易怕冷睡不暖", wearFormula:"本命屬水（深藍／黑）＋金生水（純白／銀灰）：白襯衫配牛仔深藍褲最顯精神又補元氣。", tip:"平日護好後腰與腳踝保暖，怕冷心慌時改搭奶茶／卡其（土）定心。" },
-  { id:"ox",    ico:"🐮", name:"牛", zhi:"丑土", el:"earth", weakMain:"脾胃消化、脹氣、肌肉僵硬與濕氣水腫", weakLink:"土重易剋水 → 久坐操勞時腰痠疲倦、下半身易浮腫", wearFormula:"本命屬土（奶茶杏／卡其／焦糖棕）＋火生土（暖橘／酒紅）：暖橘針織配卡其寬褲最暖胃。", tip:"少喝冰飲；若操心過度卡住，換穿薄荷綠／青綠（木）出門散步最鬆土。" },
-  { id:"tiger", ico:"🐯", name:"虎", zhi:"寅木", el:"wood",  weakMain:"肝膽疏泄、眼睛乾澀、肩頸筋膜緊繃與偏頭痛", weakLink:"木旺易剋土 → 壓力大或趕時間時容易胃脹、消化慢", wearFormula:"本命屬木（墨綠／鼠尾草綠）＋水生木（藏青／黑）：鼠尾草綠上衣配藏青長褲最養肝氣。", tip:"熬夜最傷肝血；火氣上來時換穿純白／銀灰（金）幫自己降溫收斂。" },
-  { id:"rabbit",ico:"🐰", name:"兔", zhi:"卯木", el:"wood",  weakMain:"眼睛疲勞、肝血偏虛、肩頸筋緊與淺眠多夢", weakLink:"木鬱易剋土 → 情緒悶住時容易沒胃口、腸胃敏感", wearFormula:"本命屬木（薄荷綠／青綠）＋水生木（牛仔藍／深藍）：薄荷綠針織配深藍裙褲溫柔滋養。", tip:"多拉筋伸展、睡前遠離螢幕；煩躁時穿米白／珍珠白（金）柔和收心。" },
-  { id:"dragon",ico:"🐲", name:"龍", zhi:"辰土", el:"earth", weakMain:"腸胃脹氣、濕熱困脾、口乾疲倦與四肢沉重", weakLink:"土鬱易剋水 → 熬夜操煩時易水腫、精神透支", wearFormula:"本命屬土（大地黃／駝色／咖啡）＋火生土（珊瑚粉／酒紅）：酒紅配件搭駝色大衣氣場穩又暖脾。", tip:"飲食清淡溫熱；想太多鑽牛角尖時穿青綠色（木）破結舒壓。" },
-  { id:"snake", ico:"🐍", name:"蛇", zhi:"巳火", el:"fire",  weakMain:"心神睡眠、心悸胸悶、口舌易上火與末梢循環", weakLink:"火旺易剋金 → 熬夜燥熱時容易喉乾、鼻過敏或皮膚乾", wearFormula:"本命屬火（酒紅／珊瑚粉／薰衣草紫）＋木生火（墨綠／橄欖綠）：珊瑚粉上衣配橄欖綠褲溫和提氣。", tip:"睡前避開刺激畫面；太亢奮睡不著時改穿藏青／霧霾藍（水）降火安神。" },
-  { id:"horse", ico:"🐴", name:"馬", zhi:"午火", el:"fire",  weakMain:"心血耗損、心神亢奮失眠、血脈循環與口乾舌破", weakLink:"火過旺易剋金 → 忙到停不下來時易乾咳、氣短疲累", wearFormula:"本命屬火（暖橘／正紅點綴／紫紅）＋木生火（鼠尾草綠）：暖色小包搭低飽和綠衣活力不燥。", tip:"午間小憩最養心；心浮氣躁時換穿牛仔藍／純黑（水）立刻沉澱降溫。" },
-  { id:"goat",  ico:"🐑", name:"羊", zhi:"未土", el:"earth", weakMain:"脾胃虛弱、消化不良、容易想太多與肌肉無力感", weakLink:"土燥易剋水 → 操心久了容易腰痠、怕累睡眠淺", wearFormula:"本命屬土（鵝黃／奶茶杏／卡其）＋火生土（暖粉／磚紅）：溫柔奶茶色配珊瑚粉圍巾最能暖胃定神。", tip:"三餐定時吃溫熱熟食；陷入糾結時穿草綠／橄欖綠（木）起身活動。" },
-  { id:"monkey",ico:"🐵", name:"猴", zhi:"申金", el:"metal", weakMain:"呼吸道支氣管、鼻子過敏、皮膚乾燥與大腸排便", weakLink:"金旺易剋木 → 緊繃求快時容易肩頸僵硬、眼酸易煩", wearFormula:"本命屬金（純白／銀灰／香檳金）＋土生金（卡其／奶茶）：米白上衣配卡其褲「培土生金」最護肺。", tip:"換季多喝溫水潤燥；心情低落鬱悶時加點珊瑚粉／暖橘（火）提亮氣色。" },
-  { id:"rooster",ico:"🐔",name:"雞", zhi:"酉金", el:"metal", weakMain:"肺氣偏弱、鼻敏感乾咳、皮膚乾癢與情緒易感傷", weakLink:"金燥易剋木 → 吹風受燥時容易筋緊、眼睛乾澀", wearFormula:"本命屬金（米白／珍珠白／淺灰）＋土生金（焦糖棕／駝色）：奶油白針織配駝色長褲溫潤又高級。", tip:"晨起深呼吸、少吃生冷；難過嘆氣時穿暖橘／酒紅（火）曬太陽最解鬱。" },
-  { id:"dog",   ico:"🐶", name:"狗", zhi:"戌土", el:"earth", weakMain:"胃酸胃脹、思慮操勞、肩背肌肉緊繃與消化不順", weakLink:"土厚易剋水 → 長期扛責任易腰痠、睡眠不夠深沉", wearFormula:"本命屬土（卡其／焦糖咖／米黃）＋火生土（酒紅／暖橘）：焦糖棕包配暖色上衣踏實又順氣。", tip:"吃飯時放下手機專心吃；思緒打結時穿墨綠／青綠（木）去戶外走走。" },
-  { id:"pig",   ico:"🐷", name:"豬", zhi:"亥水", el:"water", weakMain:"腎氣元氣、下肢水腫、腰痠畏冷、耳鳴與容易嗜睡", weakLink:"水旺易剋火 → 天冷時手腳冰涼、循環偏慢易倦怠", wearFormula:"本命屬水（藏青／霧霾藍／炭黑）＋金生水（純白／銀飾）：白T配藏青寬褲＋銀飾清爽最補水氣。", tip:"泡腳暖腰最加分；緊張沒底氣時換穿奶茶／卡其大地色（土）立刻穩住。" }
+  { id:"rat",   ico:"🐭", name:"鼠", zhi:"子水", el:"water", weakMain:"腎氣、泌尿膀胱、腰膝、耳鳴與手腳畏冷", weakLink:"水過寒易剋火 → 冬天循環慢、容易怕冷睡不暖", wearFormula:"本命屬水（深藍／黑）＋金生水（純白／銀灰）：白襯衫配牛仔深藍褲最顯精神又補元氣。", tip:"平日護好後腰與腳踝保暖，怕冷心慌時改搭奶茶／卡其（土）定心。", seatGood:"坐北朝南、坐西朝東（金生水）、坐西南向東北", seatAvoid:"忌坐南向北（子午正沖）" },
+  { id:"ox",    ico:"🐮", name:"牛", zhi:"丑土", el:"earth", weakMain:"脾胃消化、脹氣、肌肉僵硬與濕氣水腫", weakLink:"土重易剋水 → 久坐操勞時腰痠疲倦、下半身易浮腫", wearFormula:"本命屬土（奶茶杏／卡其／焦糖棕）＋火生土（暖橘／酒紅）：暖橘針織配卡其寬褲最暖胃。", tip:"少喝冰飲；若操心過度卡住，換穿薄荷綠／青綠（木）出門散步最鬆土。", seatGood:"坐北朝南、坐東北向西南、坐東南向西北", seatAvoid:"忌坐西南向東北（丑未正沖）" },
+  { id:"tiger", ico:"🐯", name:"虎", zhi:"寅木", el:"wood",  weakMain:"肝膽疏泄、眼睛乾澀、肩頸筋膜緊繃與偏頭痛", weakLink:"木旺易剋土 → 壓力大或趕時間時容易胃脹、消化慢", wearFormula:"本命屬木（墨綠／鼠尾草綠）＋水生木（藏青／黑）：鼠尾草綠上衣配藏青長褲最養肝氣。", tip:"熬夜最傷肝血；火氣上來時換穿純白／銀灰（金）幫自己降溫收斂。", seatGood:"坐東北向西南、坐北朝南、坐南朝北", seatAvoid:"忌坐西南向東北（寅申正沖）" },
+  { id:"rabbit",ico:"🐰", name:"兔", zhi:"卯木", el:"wood",  weakMain:"眼睛疲勞、肝血偏虛、肩頸筋緊與淺眠多夢", weakLink:"木鬱易剋土 → 情緒悶住時容易沒胃口、腸胃敏感", wearFormula:"本命屬木（薄荷綠／青綠）＋水生木（牛仔藍／深藍）：薄荷綠針織配深藍裙褲溫柔滋養。", tip:"多拉筋伸展、睡前遠離螢幕；煩躁時穿米白／珍珠白（金）柔和收心。", seatGood:"坐東朝西、坐西北向東南、坐北朝南", seatAvoid:"忌坐西朝東（卯酉正沖）" },
+  { id:"dragon",ico:"🐲", name:"龍", zhi:"辰土", el:"earth", weakMain:"腸胃脹氣、濕熱困脾、口乾疲倦與四肢沉重", weakLink:"土鬱易剋水 → 熬夜操煩時易水腫、精神透支", wearFormula:"本命屬土（大地黃／駝色／咖啡）＋火生土（珊瑚粉／酒紅）：酒紅配件搭駝色大衣氣場穩又暖脾。", tip:"飲食清淡溫熱；想太多鑽牛角尖時穿青綠色（木）破結舒壓。", seatGood:"坐北朝南、坐西朝東、坐東南向西北", seatAvoid:"忌坐西北向東南（辰戌正沖）" },
+  { id:"snake", ico:"🐍", name:"蛇", zhi:"巳火", el:"fire",  weakMain:"心神睡眠、心悸胸悶、口舌易上火與末梢循環", weakLink:"火旺易剋金 → 熬夜燥熱時容易喉乾、鼻過敏或皮膚乾", wearFormula:"本命屬火（酒紅／珊瑚粉／薰衣草紫）＋木生火（墨綠／橄欖綠）：珊瑚粉上衣配橄欖綠褲溫和提氣。", tip:"睡前避開刺激畫面；太亢奮睡不著時改穿藏青／霧霾藍（水）降火安神。", seatGood:"坐東南向西北、坐西朝東、坐西南向東北", seatAvoid:"忌坐西北向東南（巳亥正沖）" },
+  { id:"horse", ico:"🐴", name:"馬", zhi:"午火", el:"fire",  weakMain:"心血耗損、心神亢奮失眠、血脈循環與口乾舌破", weakLink:"火過旺易剋金 → 忙到停不下來時易乾咳、氣短疲累", wearFormula:"本命屬火（暖橘／正紅點綴／紫紅）＋木生火（鼠尾草綠）：暖色小包搭低飽和綠衣活力不燥。", tip:"午間小憩最養心；心浮氣躁時換穿牛仔藍／純黑（水）立刻沉澱降溫。", seatGood:"坐南朝北、坐東朝西（木生火）、坐東北向西南", seatAvoid:"忌坐北朝南（子午正沖）" },
+  { id:"goat",  ico:"🐑", name:"羊", zhi:"未土", el:"earth", weakMain:"脾胃虛弱、消化不良、容易想太多與肌肉無力感", weakLink:"土燥易剋水 → 操心久了容易腰痠、怕累睡眠淺", wearFormula:"本命屬土（鵝黃／奶茶杏／卡其）＋火生土（暖粉／磚紅）：溫柔奶茶色配珊瑚粉圍巾最能暖胃定神。", tip:"三餐定時吃溫熱熟食；陷入糾結時穿草綠／橄欖綠（木）起身活動。", seatGood:"坐西南向東北、坐南朝北、坐東朝西", seatAvoid:"忌坐東北向西南（丑未正沖）" },
+  { id:"monkey",ico:"🐵", name:"猴", zhi:"申金", el:"metal", weakMain:"呼吸道支氣管、鼻子過敏、皮膚乾燥與大腸排便", weakLink:"金旺易剋木 → 緊繃求快時容易肩頸僵硬、眼酸易煩", wearFormula:"本命屬金（純白／銀灰／香檳金）＋土生金（卡其／奶茶）：米白上衣配卡其褲「培土生金」最護肺。", tip:"換季多喝溫水潤燥；心情低落鬱悶時加點珊瑚粉／暖橘（火）提亮氣色。", seatGood:"坐西南向東北、坐北朝南、坐東南向西北", seatAvoid:"忌坐東北向西南（寅申正沖）" },
+  { id:"rooster",ico:"🐔",name:"雞", zhi:"酉金", el:"metal", weakMain:"肺氣偏弱、鼻敏感乾咳、皮膚乾癢與情緒易感傷", weakLink:"金燥易剋木 → 吹風受燥時容易筋緊、眼睛乾澀", wearFormula:"本命屬金（米白／珍珠白／淺灰）＋土生金（焦糖棕／駝色）：奶油白針織配駝色長褲溫潤又高級。", tip:"晨起深呼吸、少吃生冷；難過嘆氣時穿暖橘／酒紅（火）曬太陽最解鬱。", seatGood:"坐西朝東、坐東南向西北、坐東北向西南", seatAvoid:"忌坐東朝西（卯酉正沖）" },
+  { id:"dog",   ico:"🐶", name:"狗", zhi:"戌土", el:"earth", weakMain:"胃酸胃脹、思慮操勞、肩背肌肉緊繃與消化不順", weakLink:"土厚易剋水 → 長期扛責任易腰痠、睡眠不夠深沉", wearFormula:"本命屬土（卡其／焦糖咖／米黃）＋火生土（酒紅／暖橘）：焦糖棕包配暖色上衣踏實又順氣。", tip:"吃飯時放下手機專心吃；思緒打結時穿墨綠／青綠（木）去戶外走走。", seatGood:"坐西北向東南、坐東朝西、坐南朝北", seatAvoid:"忌坐東南向西北（辰戌正沖）" },
+  { id:"pig",   ico:"🐷", name:"豬", zhi:"亥水", el:"water", weakMain:"腎氣元氣、下肢水腫、腰痠畏冷、耳鳴與容易嗜睡", weakLink:"水旺易剋火 → 天冷時手腳冰涼、循環偏慢易倦怠", wearFormula:"本命屬水（藏青／霧霾藍／炭黑）＋金生水（純白／銀飾）：白T配藏青寬褲＋銀飾清爽最補水氣。", tip:"泡腳暖腰最加分；緊張沒底氣時換穿奶茶／卡其大地色（土）立刻穩住。", seatGood:"坐西北向東南、坐東朝西、坐東北向西南", seatAvoid:"忌坐東南向西北（巳亥正沖）" }
 ];
 
 /* ============ 流年太歲自動引擎（過期年份 1/1 自動隱藏；每年 7/1 自動露出下一年太歲） ============ */
@@ -1737,27 +1737,32 @@ var MONTH_CLIMATE = ["寒冬水冷","寒冬臘月","初春微寒","春木漸暖"
 var LIFE_GUIDE = {
   wood:{
     diet:"五味屬「酸」：可適量吃檸檬水、奇異果、綠色蔬菜、毛豆、青花菜、綠茶；作息重「早睡養肝血」與每天拉筋伸展。",
-    space:"幸運方位「東方」；桌面或居家適合放小盆栽、原木筆筒、木質餐具，多去公園步道或森林散步最補能量。",
+    space:"幸運方位「東方／東南」；桌面或居家適合放小盆栽、原木筆筒、木質餐具，多去公園步道或森林散步最補能量。",
+    seat:"宜「坐西朝東」或「坐西北向東南」（面向正東／東南納木生氣）；書桌、床頭靠東或面東最佳，避開正西強風口（金剋木）。",
     item:"青綠／鼠尾草綠衣著、木質手鍊、綠色水壺或植栽筆記本。"
   },
   fire:{
     diet:"五味屬「苦」：可適量喝溫熱花草茶、紅棗枸杞茶、番茄、南瓜、胡蘿蔔、苦瓜（微苦清心），少喝冰飲。",
     space:"幸運方位「南方」；居家適合暖黃燈光、多拉開窗簾曬太陽，早上出門曬 10 分鐘日光最能提振心陽。",
+    seat:"宜「坐北朝南」（面向正南採光納暖氣），或面向東南（木生火）；書桌辦公位面南背後有靠最提神，忌陰冷面北（水剋火）。",
     item:"珊瑚粉／酒紅／暖橘或紫色衣飾、暖色系包包、香氛蠟燭。"
   },
   earth:{
     diet:"五味屬「甘（天然微甜）」：適合小米粥、地瓜、南瓜、山藥、玉米、紅豆，三餐定時吃溫熱熟食最養脾胃。",
     space:"幸運方位「中央／東北與西南」；適合陶瓷馬克杯、大地色抱枕、整潔收納的書桌，赤腳踩草地或慢走最接地氣。",
+    seat:"宜「坐西南向東北」或「坐東北向西南」，也適合居室中央穩重處（靠實牆最旺土氣）；書桌忌對正東風口直吹（木剋土）。",
     item:"奶茶杏／卡其／焦糖棕衣著、皮質包袋、黃玉或陶瓷小物。"
   },
   metal:{
     diet:"五味屬「辛（溫和辛香潤肺）」：適合白蘿蔔、水梨、銀耳、蓮藕、杏仁茶、百合、蔥薑蒜適量，保持呼吸道濕潤。",
-    space:"幸運方位「西方」；適合簡約留白的空間、不鏽鋼保溫杯、俐落收納，晨起做 5 分鐘深呼吸最養肺氣。",
+    space:"幸運方位「西方／西北」；適合簡約留白的空間、不鏽鋼保溫杯、俐落收納，晨起做 5 分鐘深呼吸最養肺氣。",
+    seat:"宜「坐東朝西」或「坐東南向西北」（面向正西／西北納金氣），利專注與決策；避開面對爐火或強南向燥熱處（火剋金）。",
     item:"純白／米白／銀灰／香檳金衣飾、金屬手錶、珍珠飾品。"
   },
   water:{
     diet:"五味屬「鹹（天然海味滋腎）」：適合黑豆、黑芝麻、黑木耳、海帶紫菜、核桃，多喝溫開水、避免過鹹重口味。",
     space:"幸運方位「北方」；適合水邊散步、泡腳／泡澡暖身、安靜閱讀環境，晚上減少過度刺激幫助深眠養腎。",
+    seat:"宜「坐南朝北」（面向正北清涼靜心），或「坐東朝西」（金生水助思考）；書桌與床頭朝北最安神，避開雜亂厚土壓迫（土剋水）。",
     item:"藏青／牛仔深藍／霧霾藍／炭黑衣著、藍色水杯、黑曜石或水波紋配件。"
   }
 };
@@ -2158,8 +2163,9 @@ function renderZodiac(){
           '<p><b>連動小心：</b>'+esc(z.weakLink)+'</p>'+
         '</div>'+
         '<div class="z-sub wear">'+
-          '<h4>👕 屬'+z.name+'日常屬色穿搭公式</h4>'+
+          '<h4>👕 屬'+z.name+'日常屬色穿搭＆適合坐向</h4>'+
           '<p><b>怎麼配最好看：</b>'+esc(z.wearFormula)+'</p>'+
+          '<p><b>🧭 生肖坐向：</b>宜 <b>'+esc(z.seatGood)+'</b>（'+esc(z.seatAvoid)+'）。</p>'+
           '<p><b>生活小提醒：</b>'+esc(z.tip)+'</p>'+
         '</div>'+
       '</div>'+
@@ -2279,8 +2285,9 @@ function renderXyResult(){
             '<p>'+esc(xiLife.diet)+'</p>'+
           '</div>'+
           '<div class="adv-card">'+
-            '<h4>🧭 5. 幸運方位＆生活小物</h4>'+
-            '<p>'+esc(xiLife.space)+'</p>'+
+            '<h4>🧭 5. 適合坐向（喜用神優先）＆開運小物</h4>'+
+            '<p><b>依喜用神「'+c.xiFirst+'★」坐向（最優先）：</b>'+esc(xiLife.seat)+'</p>'+
+            '<p><b>依生肖「屬'+zObj.name+'」傳統坐向：</b>宜 '+esc(zObj.seatGood)+'；'+esc(zObj.seatAvoid)+'。（日常書桌／床頭以喜用神為準，看房大向可同時避開生肖正沖）</p>'+
             '<p><b>隨身好物：</b>'+esc(xiLife.item)+'</p>'+
           '</div>'+
           '<div class="adv-card">'+
@@ -2903,13 +2910,13 @@ function exportLongImage(){
           { t:"🩺 身體易弱部位＆養生重點", b:"命盤最缺／偏弱（"+c.lowWx+" "+Math.round(c.share[c.lowWx]*100)+"%）：多顧「"+lowD.zang+lowD.fu+"、"+lowD.guan+"、"+lowD.ti+"」。\n命盤最旺易緊繃（"+c.highWx+" "+Math.round(c.share[c.highWx]*100)+"%）：留意"+highD.hurtHead.split("（")[0]+"（"+highD.hurtSyms.slice(0,3).join("、")+"）。" },
           { t:"🧠 情緒調理與舒壓法（以情勝情）", b:"命盤中「"+c.highWx+"」較旺，壓力大時易偏向「"+highD.zhi+"」；專屬解法："+highD.cureHead+"（"+highD.cureRule.split("：")[0]+"）——"+highD.cureShort },
           { t:"🥗 飲食五味＆作息調養", b:xiLife.diet },
-          { t:"🧭 幸運方位＆生活開運小物", b:xiLife.space + "\n隨身好物：" + xiLife.item },
+          { t:"🧭 適合坐向（喜用神優先）＆開運小物", b:"喜用神「"+c.xiFirst+"★」坐向："+xiLife.seat+"\n生肖「屬"+zObj.name+"」坐向：宜"+zObj.seatGood+"（"+zObj.seatAvoid+"）。\n隨身好物："+xiLife.item },
           { t:"🐾 生肖本命（"+zObj.ico+"屬"+zObj.name+"）＆ "+getActiveTaiSuiYears().map(function(y){return y.year+y.gz;}).join("／")+"太歲", b:"生肖易弱部位："+zObj.weakMain+"。\n流年太歲："+taiSuiPlainText(zObj.id)+"\n穿搭順序：日常招好運以八字喜用神「"+c.xiFirst+"（"+focusOut.mainName+"）」優先，情緒急救則看當下情緒相剋平衡色。" }
         ];
       }else{
         blocks = [
           { t:"🩺 為什麼會不舒服？" + d.hurtHead, b:d.hurtDesc + "\n常見症狀：" + d.hurtSyms.join("、") + "。\n日常滋養：" + d.feedHead + "（" + d.feedRule.split("：")[0] + "）——" + d.feedDetail },
-          { t:"🐾 對應生肖易弱部位（" + zObj.ico + "屬" + zObj.name + "・" + zObj.zhi + "）＆ 太歲提示", b:"主顧部位：" + zObj.weakMain + "。\n流年太歲：" + taiSuiPlainText(zObj.id) + "\n專屬穿搭公式：" + zObj.wearFormula }
+          { t:"🐾 對應生肖易弱部位（" + zObj.ico + "屬" + zObj.name + "・" + zObj.zhi + "）＆ 坐向・太歲", b:"主顧部位：" + zObj.weakMain + "。\n適合坐向：宜" + zObj.seatGood + "（" + zObj.seatAvoid + "）。\n流年太歲：" + taiSuiPlainText(zObj.id) + "\n專屬穿搭公式：" + zObj.wearFormula }
         ];
       }
 
@@ -2941,7 +2948,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v16｜傳統五行相生相剋、喜用神、流年太歲自動提示與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v17｜傳統五行相生相剋、喜用神、流年太歲、坐向與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
@@ -2996,7 +3003,7 @@ renderSlotGrid();
 renderXyResult();
 renderProfBanner();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=16").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=17").catch(function(){}); }
 })();
 </script>
 </body>
