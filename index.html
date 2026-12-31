@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v24">
-<link rel="manifest" href="manifest.webmanifest?v=24">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=24">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=24">
+<meta name="app-version" content="v25">
+<link rel="manifest" href="manifest.webmanifest?v=25">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=25">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=25">
 <title>五行部位・喜用神資料庫・生肖太歲坐向穿搭</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -681,6 +681,7 @@ body{
   transition:all .13s;vertical-align:baseline;
 }
 .dir-link:hover{background:#1e4b40;color:#fff;border-style:solid}
+@media(max-width:700px){.q-body-grid{grid-template-columns:1fr!important}}
 
 .foot{text-align:center;font-size:.84em;color:var(--mut);padding:4px 0 6px}
 
@@ -708,9 +709,9 @@ body{
   <header class="hero">
     <div class="hero-left">
       <button type="button" class="mob-menu-btn" id="btnMobMenu" aria-label="開啟左側分類選單" aria-expanded="false" aria-controls="sideNav">☰</button>
-      <img class="hero-ic" src="icon-192.png?v=24" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=25" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v24</span></h1>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v25</span></h1>
         <p class="hero-sub" id="heroSub">左側切換分類：情緒消解・喜用神資料庫・生肖弱點與流年太歲提示・穿搭圖</p>
       </div>
     </div>
@@ -1134,7 +1135,22 @@ body{
     </main>
   </div>
 
-  <footer class="foot">五行部位 v24｜傳統五行相生相剋、五行根本喜用神、流年太歲、12 生肖易弱部位、坐向與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v25｜傳統五行相生相剋、五行根本喜用神、流年太歲、12 生肖易弱部位、坐向與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+</div>
+
+<!-- 快捷檢視彈窗（人體該顧部位圖／喜用色全身穿搭，不跳離原閱讀畫面） -->
+<div class="img-modal" id="quickModal" role="dialog" aria-modal="true" aria-label="快速圖解預覽">
+  <div class="img-modal-box" style="max-width:860px">
+    <div class="img-modal-hd">
+      <h3 id="quickModalTitle">🎨 圖解預覽</h3>
+      <button type="button" class="pb-btn" id="btnCloseQuickModal">✕ 關閉</button>
+    </div>
+    <div class="img-modal-bd" id="quickModalBody" style="text-align:left"></div>
+    <div class="img-modal-ft">
+      <span class="img-modal-tip" id="quickModalTip">💡 關閉後直接回到原本閱讀位置，不用重找頁面</span>
+      <button type="button" class="btn btn-primary" id="btnOkQuickModal">關閉返回原畫面</button>
+    </div>
+  </div>
 </div>
 
 <!-- 坐向判斷白話圖解彈窗（房向／書桌／床位一次搞懂） -->
@@ -2252,7 +2268,7 @@ function renderProfBanner(){
     '<div class="prof-banner-main">👤 目前已帶入：<b>'+esc(c.safeName)+'</b><span class="xy-priv">（'+(zObj?zObj.ico+'屬'+zObj.name+'・':'')+'日主 '+esc(c.dayGanName)+'・'+esc(c.strength)+'）</span>｜喜用神：<b>'+esc(c.xiWx.map(function(w,i){return i===0?w+"★":w;}).join("、"))+'</b>'+(c.jiWx.length?'｜忌：'+esc(c.jiWx.join("、")):'')+(ts.has?'｜<span style="display:inline-block;white-space:nowrap;background:#b82428;color:#fff;padding:1px 8px;border-radius:999px;font-size:.88em">🏮 太歲：'+esc(ts.shortText)+'</span>':'')+'</div>'+
     '<div class="prof-banner-btns">'+
       '<button type="button" class="pb-btn" data-go-pane="pane-xiyong">📋 看全方位建議</button>'+
-      '<button type="button" class="pb-btn" id="pbWearXi">👕 試穿喜用色</button>'+
+      '<button type="button" class="pb-btn" id="pbWearXi">👕 彈窗看喜用穿搭</button>'+
       '<button type="button" class="pb-btn" data-export-img="1">🖼️ 匯出長圖</button>'+
       '<button type="button" class="pb-btn" id="pbClearProf">✕ 取消帶入</button>'+
     '</div>';
@@ -2330,13 +2346,13 @@ function renderXyResult(){
             '</div>'+
             '<p><b>🌟 日常主色（長期）：</b>優先穿喜用神<b>「'+c.xiFirst+'行：'+esc(xiOut.mainName)+'」</b>。'+(jiNames?'忌神色（'+esc(jiNames)+'）僅作小面積點綴，避免整身同色。':'')+'</p>'+
             '<p><b>🛡️ 情緒降溫色（短期）：</b>僅在當下生氣、亢奮、焦慮等情緒過旺時，臨時用「相剋五行色」中和降躁，平復後仍回到喜用色。</p>'+
-            '<div class="z-actions"><button type="button" class="next-btn" data-apply-xi="outfit">👕 帶入下方全身穿搭視覺圖試穿</button></div>'+
+            '<div class="z-actions"><button type="button" class="next-btn" data-apply-xi="outfit">👕 彈窗看喜用色全身穿搭圖</button></div>'+
           '</div>'+
           '<div class="adv-card">'+
             '<h4>🩺 2. 身體易弱部位＆養生重點</h4>'+
             '<p><b>命盤最缺／偏弱（'+c.lowWx+'，'+Math.round(c.share[c.lowWx]*100)+'%）：</b>多顧<b>'+lowData.zang+lowData.fu+'、'+lowData.guan+'、'+lowData.ti+'</b>。</p>'+
             '<p><b>命盤最旺易緊繃（'+c.highWx+'，'+Math.round(c.share[c.highWx]*100)+'%）：</b>注意「'+highData.hurtHead.split("（")[0]+'」，常見不適：'+highData.hurtSyms.slice(0,3).join("、")+'。</p>'+
-            '<div class="z-actions"><button type="button" class="next-btn" data-apply-xi="body">🧍 去人體圖看我該顧的部位</button></div>'+
+            '<div class="z-actions"><button type="button" class="next-btn" data-apply-xi="body">🧍 彈窗看人體該顧部位圖</button></div>'+
           '</div>'+
           '<div class="adv-card">'+
             '<h4>🧠 3. 情緒調理與舒壓法</h4>'+
@@ -2572,10 +2588,12 @@ document.addEventListener("click", function(e){
   if(dp){ renderDirModal(dp.getAttribute("data-dir-pair")); return; }
   if(e.target.closest("[data-export-img]")){ exportLongImage(); return; }
   if(e.target.closest("#btnPrintXy")){ window.print(); return; }
+  var qom = e.target.closest("[data-q-omode]");
+  if(qom){ openQuickOutfitModal(qom.getAttribute("data-q-key"), qom.getAttribute("data-q-omode")); return; }
+  var qbk = e.target.closest("[data-q-bkey]");
+  if(qbk){ openQuickBodyModal(qbk.getAttribute("data-q-bkey")); return; }
   if(e.target.closest("#pbWearXi") && activeCalc){
-    outfitMode = "self";
-    selectKey(WX_TO_KEY[activeCalc.xiFirst], { keepInput:true, keepZodiac:true });
-    switchPane("pane-outfit", true);
+    openQuickOutfitModal(WX_TO_KEY[activeCalc.xiFirst], "self");
     return;
   }
   if(e.target.closest("#pbClearProf")){
@@ -2620,12 +2638,9 @@ document.addEventListener("click", function(e){
   if(ap && activeCalc){
     var act = ap.getAttribute("data-apply-xi");
     if(act === "outfit"){
-      outfitMode = "self";
-      selectKey(WX_TO_KEY[activeCalc.xiFirst], { keepInput:true, keepZodiac:true });
-      switchPane("pane-outfit", true);
+      openQuickOutfitModal(WX_TO_KEY[activeCalc.xiFirst], "self");
     }else if(act === "body"){
-      selectKey(WX_TO_KEY[activeCalc.lowWx], { keepInput:true, keepZodiac:true });
-      switchPane("pane-visual", true);
+      openQuickBodyModal(WX_TO_KEY[activeCalc.lowWx]);
     }
     return;
   }
@@ -2740,7 +2755,7 @@ document.getElementById("btnSaveXy").addEventListener("click", function(){
   applyProfileCalc(res, profiles.length - 1);
 });
 document.getElementById("btnExportDb").addEventListener("click", function(){
-  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v24", profiles:profiles }, null, 2)], { type:"application/json" });
+  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v25", profiles:profiles }, null, 2)], { type:"application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "五行部位_12人喜用神資料庫.json";
@@ -3024,7 +3039,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v24｜傳統五行相生相剋、五行根本喜用神、流年太歲、坐向與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v25｜傳統五行相生相剋、五行根本喜用神、流年太歲、坐向與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
@@ -3154,10 +3169,105 @@ function openDirModal(elKey){
   var k = EL_TO_PAIR[elKey] || EL_TO_PAIR[activeCalc ? WX_TO_KEY[activeCalc.xiFirst] : activeKey] || "坐西朝東";
   openDirModalByPair(k);
 }
+/* ============ 快捷彈窗（人體部位圖／喜用穿搭預覽，不跳離原閱讀畫面） ============ */
+var quickModal = document.getElementById("quickModal");
+var quickModalTitle = document.getElementById("quickModalTitle");
+var quickModalBody = document.getElementById("quickModalBody");
+var quickModalTip = document.getElementById("quickModalTip");
+
+function openQuickOutfitModal(elKey, modeKey){
+  var k = DATA[elKey] ? elKey : (activeCalc ? WX_TO_KEY[activeCalc.xiFirst] : activeKey);
+  var mode = modeKey || "self";
+  var d = DATA[k], o = OUTFIT[k], m = o.modes[mode] || o.modes.self;
+  var cureO = OUTFIT[d.cureFrom], feedO = OUTFIT[d.feedFrom];
+  quickModalTitle.textContent = "👕 " + (activeCalc ? activeCalc.safeName + "・" : "") + "喜用色全身穿搭預覽（" + d.name + "行：" + o.mainName + "）";
+  quickModalTip.textContent = "💡 關閉後直接回到原本閱讀畫面，不需來回切換頁籤";
+  quickModalBody.innerHTML =
+    '<div class="outfit-stage" style="margin-bottom:0">'+
+      '<div class="outfit-canvas">'+
+        outfitLookSvg(m)+
+        '<div class="outfit-badge-bar">'+
+          '<span class="ob-pill">目前配色：'+d.name+'（'+esc(o.mainName)+'）</span>'+
+          (activeCalc ? '<span class="ob-pill" style="background:#e8f4ee;border-color:#1e4b40;color:#174a3a">🔮 喜用神：'+esc(activeCalc.xiWx.join("、"))+'</span>' : '')+
+        '</div>'+
+      '</div>'+
+      '<div class="outfit-panel">'+
+        '<div class="outfit-mode-bar">'+
+          '<button type="button" class="outfit-mode-btn'+(mode==="self"?" on":"")+'" data-q-key="'+k+'" data-q-omode="self">🌟 日常主色（長期）</button>'+
+          '<button type="button" class="outfit-mode-btn'+(mode==="cure"?" on":"")+'" data-q-key="'+k+'" data-q-omode="cure">🛡️ 情緒降溫（短期・'+cureO.el+'色）</button>'+
+          '<button type="button" class="outfit-mode-btn'+(mode==="feed"?" on":"")+'" data-q-key="'+k+'" data-q-omode="feed">💧 母行滋養（'+feedO.el+'色）</button>'+
+        '</div>'+
+        '<h3 class="outfit-title">'+esc(m.label)+'</h3>'+
+        '<p class="outfit-desc">'+esc(m.desc)+'</p>'+
+        '<div class="swatch-row">'+o.swatches.map(function(sw){
+          return '<span class="swatch-pill"><span class="swatch-dot" style="background:'+sw.c+'"></span>'+esc(sw.n)+'</span>';
+        }).join("")+'</div>'+
+        '<div class="outfit-parts">'+
+          '<div class="op-card"><span class="op-sw" style="background:'+m.top.color+'"></span><div><div class="op-k">上衣主視覺</div><div class="op-v">'+esc(m.top.name)+'</div><div class="op-s">'+esc(m.top.note)+'</div></div></div>'+
+          '<div class="op-card"><span class="op-sw" style="background:'+m.bottom.color+'"></span><div><div class="op-k">下身褲／裙</div><div class="op-v">'+esc(m.bottom.name)+'</div><div class="op-s">'+esc(m.bottom.note)+'</div></div></div>'+
+          '<div class="op-card"><span class="op-sw" style="background:'+m.bag.color+'"></span><div><div class="op-k">包包點綴</div><div class="op-v">'+esc(m.bag.name)+'</div><div class="op-s">'+esc(m.bag.note)+'</div></div></div>'+
+          '<div class="op-card"><span class="op-sw" style="background:'+m.acc.color+'"></span><div><div class="op-k">鞋襪／配件</div><div class="op-v">'+esc(m.acc.name)+'</div><div class="op-s">'+esc(m.acc.note)+'</div></div></div>'+
+        '</div>'+
+        '<div class="outfit-avoid">💡 '+esc(m.avoid)+'</div>'+
+      '</div>'+
+    '</div>';
+  quickModal.classList.add("on");
+}
+
+function openQuickBodyModal(elKey){
+  var k = DATA[elKey] ? elKey : (activeCalc ? WX_TO_KEY[activeCalc.lowWx] : activeKey);
+  var d = DATA[k];
+  var lowK = activeCalc ? WX_TO_KEY[activeCalc.lowWx] : k;
+  var highK = activeCalc ? WX_TO_KEY[activeCalc.highWx] : d.cureFrom;
+  quickModalTitle.textContent = "🧍 " + (activeCalc ? activeCalc.safeName + "・" : "") + "人體該顧部位對照圖（亮起：" + d.name + "・" + d.zang + d.fu + "）";
+  quickModalTip.textContent = "💡 亮起處就是該留意的臟腑與部位，關閉即回原閱讀位置";
+  var svgClone = document.getElementById("humanSvg").cloneNode(true);
+  svgClone.removeAttribute("id");
+  svgClone.querySelectorAll(".svg-el").forEach(function(g){
+    var hit = g.getAttribute("data-pick") === k;
+    g.classList.toggle("active", hit);
+    g.classList.toggle("dim", !hit);
+    g.removeAttribute("data-pick");
+  });
+  quickModalBody.innerHTML =
+    (activeCalc ? '<div class="dir-tabs" style="margin-bottom:10px">'+
+      '<button type="button" class="dir-tab'+(k===lowK?' on':'')+'" data-q-bkey="'+lowK+'">🩺 命盤最缺／偏弱：'+activeCalc.lowWx+'（'+Math.round(activeCalc.share[activeCalc.lowWx]*100)+'%）</button>'+
+      '<button type="button" class="dir-tab'+(k===highK?' on':'')+'" data-q-bkey="'+highK+'">🔥 命盤最旺易緊繃：'+activeCalc.highWx+'（'+Math.round(activeCalc.share[activeCalc.highWx]*100)+'%）</button>'+
+    '</div>' : '')+
+    '<div style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:12px;align-items:center" class="q-body-grid">'+
+      '<div id="qSvgSlot" style="background:#fffdf8;border:1px solid #dfd4c0;border-radius:14px;padding:8px"></div>'+
+      '<div style="display:flex;flex-direction:column;gap:10px">'+
+        '<div class="mini-box hurt" style="margin:0">'+
+          '<h3>🩺 '+esc(d.name)+'行對應部位（'+esc(d.hurtHead)+'）</h3>'+
+          '<div class="parts-inline">'+
+            '<div class="p-chip"><span class="k">五臟</span><span class="v">'+esc(d.zang)+'</span></div>'+
+            '<div class="p-chip"><span class="k">五腑</span><span class="v">'+esc(d.fu)+'</span></div>'+
+            '<div class="p-chip"><span class="k">五官</span><span class="v">'+esc(d.guan)+'</span></div>'+
+            '<div class="p-chip"><span class="k">五體</span><span class="v">'+esc(d.ti)+'</span></div>'+
+          '</div>'+
+          '<p>'+esc(d.hurtDesc)+'</p>'+
+          '<div class="sym-tags">'+d.hurtSyms.map(function(s){return '<span class="sym-tag">'+esc(s)+'</span>';}).join("")+'</div>'+
+        '</div>'+
+        '<div class="mini-box feed" style="margin:0">'+
+          '<h3>🌱 日常補養＆情緒平衡</h3>'+
+          '<p><b>日常滋養（'+esc(d.feedRule.split("：")[0])+'）：</b>'+esc(d.feedDetail)+'</p>'+
+          '<p><b>情緒中和（'+esc(d.cureRule.split("：")[0])+'）：</b>'+esc(d.cureShort)+'</p>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  var slot = document.getElementById("qSvgSlot");
+  if(slot){ svgClone.style.width = "100%"; svgClone.style.height = "auto"; svgClone.style.display = "block"; slot.appendChild(svgClone); }
+  quickModal.classList.add("on");
+}
+
+document.getElementById("btnCloseQuickModal").addEventListener("click", function(){ quickModal.classList.remove("on"); });
+document.getElementById("btnOkQuickModal").addEventListener("click", function(){ quickModal.classList.remove("on"); });
+quickModal.addEventListener("click", function(e){ if(e.target === quickModal) quickModal.classList.remove("on"); });
+
 document.getElementById("btnCloseDirModal").addEventListener("click", function(){ dirModal.classList.remove("on"); });
 document.getElementById("btnOkDirModal").addEventListener("click", function(){ dirModal.classList.remove("on"); });
 dirModal.addEventListener("click", function(e){ if(e.target === dirModal) dirModal.classList.remove("on"); });
-document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ dirModal.classList.remove("on"); imgModal.classList.remove("on"); } });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ dirModal.classList.remove("on"); imgModal.classList.remove("on"); quickModal.classList.remove("on"); } });
 
 document.getElementById("btnLongImg").addEventListener("click", exportLongImage);
 document.getElementById("btnCloseImgModal").addEventListener("click", function(){ imgModal.classList.remove("on"); });
@@ -3187,7 +3297,7 @@ renderSlotGrid();
 renderXyResult();
 renderProfBanner();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=24").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=25").catch(function(){}); }
 })();
 </script>
 </body>
