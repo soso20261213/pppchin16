@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v25">
-<link rel="manifest" href="manifest.webmanifest?v=25">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=25">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=25">
+<meta name="app-version" content="v26">
+<link rel="manifest" href="manifest.webmanifest?v=26">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=26">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=26">
 <title>五行部位・喜用神資料庫・生肖太歲坐向穿搭</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -709,9 +709,9 @@ body{
   <header class="hero">
     <div class="hero-left">
       <button type="button" class="mob-menu-btn" id="btnMobMenu" aria-label="開啟左側分類選單" aria-expanded="false" aria-controls="sideNav">☰</button>
-      <img class="hero-ic" src="icon-192.png?v=25" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=26" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v25</span></h1>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v26</span></h1>
         <p class="hero-sub" id="heroSub">左側切換分類：情緒消解・喜用神資料庫・生肖弱點與流年太歲提示・穿搭圖</p>
       </div>
     </div>
@@ -1135,7 +1135,7 @@ body{
     </main>
   </div>
 
-  <footer class="foot">五行部位 v25｜傳統五行相生相剋、五行根本喜用神、流年太歲、12 生肖易弱部位、坐向與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v26｜傳統五行相生相剋、五行根本喜用神、流年太歲、12 生肖易弱部位、坐向與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 快捷檢視彈窗（人體該顧部位圖／喜用色全身穿搭，不跳離原閱讀畫面） -->
@@ -2268,7 +2268,7 @@ function renderProfBanner(){
     '<div class="prof-banner-main">👤 目前已帶入：<b>'+esc(c.safeName)+'</b><span class="xy-priv">（'+(zObj?zObj.ico+'屬'+zObj.name+'・':'')+'日主 '+esc(c.dayGanName)+'・'+esc(c.strength)+'）</span>｜喜用神：<b>'+esc(c.xiWx.map(function(w,i){return i===0?w+"★":w;}).join("、"))+'</b>'+(c.jiWx.length?'｜忌：'+esc(c.jiWx.join("、")):'')+(ts.has?'｜<span style="display:inline-block;white-space:nowrap;background:#b82428;color:#fff;padding:1px 8px;border-radius:999px;font-size:.88em">🏮 太歲：'+esc(ts.shortText)+'</span>':'')+'</div>'+
     '<div class="prof-banner-btns">'+
       '<button type="button" class="pb-btn" data-go-pane="pane-xiyong">📋 看全方位建議</button>'+
-      '<button type="button" class="pb-btn" id="pbWearXi">👕 彈窗看喜用穿搭</button>'+
+      '<button type="button" class="pb-btn" id="pbWearXi">👕 看喜用穿搭</button>'+
       '<button type="button" class="pb-btn" data-export-img="1">🖼️ 匯出長圖</button>'+
       '<button type="button" class="pb-btn" id="pbClearProf">✕ 取消帶入</button>'+
     '</div>';
@@ -2346,13 +2346,13 @@ function renderXyResult(){
             '</div>'+
             '<p><b>🌟 日常主色（長期）：</b>優先穿喜用神<b>「'+c.xiFirst+'行：'+esc(xiOut.mainName)+'」</b>。'+(jiNames?'忌神色（'+esc(jiNames)+'）僅作小面積點綴，避免整身同色。':'')+'</p>'+
             '<p><b>🛡️ 情緒降溫色（短期）：</b>僅在當下生氣、亢奮、焦慮等情緒過旺時，臨時用「相剋五行色」中和降躁，平復後仍回到喜用色。</p>'+
-            '<div class="z-actions"><button type="button" class="next-btn" data-apply-xi="outfit">👕 彈窗看喜用色全身穿搭圖</button></div>'+
+            '<div class="z-actions"><button type="button" class="next-btn" data-apply-xi="outfit">👕 看喜用色全身穿搭圖</button></div>'+
           '</div>'+
           '<div class="adv-card">'+
             '<h4>🩺 2. 身體易弱部位＆養生重點</h4>'+
             '<p><b>命盤最缺／偏弱（'+c.lowWx+'，'+Math.round(c.share[c.lowWx]*100)+'%）：</b>多顧<b>'+lowData.zang+lowData.fu+'、'+lowData.guan+'、'+lowData.ti+'</b>。</p>'+
             '<p><b>命盤最旺易緊繃（'+c.highWx+'，'+Math.round(c.share[c.highWx]*100)+'%）：</b>注意「'+highData.hurtHead.split("（")[0]+'」，常見不適：'+highData.hurtSyms.slice(0,3).join("、")+'。</p>'+
-            '<div class="z-actions"><button type="button" class="next-btn" data-apply-xi="body">🧍 彈窗看人體該顧部位圖</button></div>'+
+            '<div class="z-actions"><button type="button" class="next-btn" data-apply-xi="body">🧍 看人體該顧部位圖</button></div>'+
           '</div>'+
           '<div class="adv-card">'+
             '<h4>🧠 3. 情緒調理與舒壓法</h4>'+
@@ -2755,7 +2755,7 @@ document.getElementById("btnSaveXy").addEventListener("click", function(){
   applyProfileCalc(res, profiles.length - 1);
 });
 document.getElementById("btnExportDb").addEventListener("click", function(){
-  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v25", profiles:profiles }, null, 2)], { type:"application/json" });
+  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v26", profiles:profiles }, null, 2)], { type:"application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "五行部位_12人喜用神資料庫.json";
@@ -3039,7 +3039,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v25｜傳統五行相生相剋、五行根本喜用神、流年太歲、坐向與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v26｜傳統五行相生相剋、五行根本喜用神、流年太歲、坐向與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
@@ -3297,7 +3297,7 @@ renderSlotGrid();
 renderXyResult();
 renderProfBanner();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=25").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=26").catch(function(){}); }
 })();
 </script>
 </body>
