@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v20">
-<link rel="manifest" href="manifest.webmanifest?v=20">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=20">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=20">
+<meta name="app-version" content="v21">
+<link rel="manifest" href="manifest.webmanifest?v=21">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=21">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=21">
 <title>五行部位・喜用神資料庫・生肖太歲坐向穿搭</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -711,9 +711,9 @@ body{
   <header class="hero">
     <div class="hero-left">
       <button type="button" class="mob-menu-btn" id="btnMobMenu" aria-label="開啟左側分類選單" aria-expanded="false" aria-controls="sideNav">☰</button>
-      <img class="hero-ic" src="icon-192.png?v=20" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=21" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v20</span></h1>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v21</span></h1>
         <p class="hero-sub" id="heroSub">左側切換分類：情緒消解・喜用神資料庫・生肖弱點與流年太歲提示・穿搭圖</p>
       </div>
     </div>
@@ -971,7 +971,7 @@ body{
   <!-- 頁籤 2：喜用神判定＆12人資料庫（帶入即跑全方面建議） -->
   <section class="card tab-pane" id="pane-xiyong" aria-label="喜用神與12人資料庫">
     <div class="card-hd">
-      <h2>🔮 八字喜用神判定＆12 人資料庫（帶入資料→全方位建議）</h2>
+      <h2>🔮 五行喜用神判定＆12 人資料庫（以五行為主→全方位建議）</h2>
       <div class="xy-actions">
         <button type="button" class="btn" id="btnExportDb">📤 匯出備份</button>
         <button type="button" class="btn" id="btnImportDb">📥 匯入還原</button>
@@ -1137,7 +1137,7 @@ body{
     </main>
   </div>
 
-  <footer class="foot">五行部位 v20｜傳統五行相生相剋、五行根本喜用神、流年太歲、12 生肖易弱部位、坐向與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v21｜傳統五行相生相剋、五行根本喜用神、流年太歲、12 生肖易弱部位、坐向與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 坐向判斷白話圖解彈窗（房向／書桌／床位一次搞懂） -->
@@ -1771,7 +1771,7 @@ function solarToLunar(y, m, d){
   return null;
 }
 
-/* ============ 八字四柱與喜用神計算（與「嫻嫻算算」同套節氣＋三法） ============ */
+/* ============ 五行根本喜用神計算（節氣四柱＋日主扶抑＋五行補偏救弊＋相生通關） ============ */
 var GAN = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
 var ZHI = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
 var WX = ["木","火","土","金","水"];
@@ -1781,48 +1781,40 @@ var ZHI_WX = ["水","土","木","木","土","火","火","土","金","金","土",
 var ZHI_TO_ZID = ["rat","ox","tiger","rabbit","dragon","snake","horse","goat","monkey","rooster","dog","pig"];
 var CANG_MAP = {0:[[9,"本"]],1:[[5,"本"],[9,"中"],[7,"餘"]],2:[[0,"本"],[2,"中"],[4,"餘"]],3:[[1,"本"]],4:[[4,"本"],[1,"中"],[9,"餘"]],5:[[2,"本"],[6,"中"],[4,"餘"]],6:[[3,"本"],[5,"中"]],7:[[5,"本"],[3,"中"],[1,"餘"]],8:[[6,"本"],[8,"中"],[4,"餘"]],9:[[7,"本"]],10:[[4,"本"],[7,"中"],[3,"餘"]],11:[[8,"本"],[0,"中"]]};
 var JIE = [["小寒",285,1,1],["立春",315,2,2],["驚蟄",345,3,3],["清明",15,4,4],["立夏",45,5,5],["芒種",75,6,6],["小暑",105,7,7],["立秋",135,8,8],["白露",165,9,9],["寒露",195,10,10],["立冬",225,11,11],["大雪",255,0,12]];
-var TIAOHOU_TABLE = {
-  0:[[3,6],[3,6],[2,9],[6,2],[6,2],[9,3],[9,3],[9,3],[6,3],[3,6],[3,6],[6,2]],
-  1:[[2,4],[2,9],[2,9],[2,9],[9,2],[9,2],[9,2],[9,2],[2,9],[9,2],[9,2],[2,4]],
-  2:[[0,4],[8,0],[8,6],[8,6],[8,0],[8,6],[8,6],[8,6],[8,4],[8,9],[0,8],[0,4]],
-  3:[[0,6],[0,6],[0,6],[0,6],[0,6],[8,6],[0,8],[0,6],[0,6],[0,6],[0,6],[0,6]],
-  4:[[2,0],[2,0],[2,0],[2,0],[0,2],[0,2],[8,0],[9,2],[2,9],[2,9],[0,9],[0,2]],
-  5:[[2,0],[2,0],[2,9],[2,9],[2,9],[9,2],[9,2],[9,2],[2,9],[2,9],[0,2],[2,0]],
-  6:[[3,2],[2,3],[2,0],[3,0],[0,3],[8,4],[8,9],[3,0],[3,0],[3,0],[0,8],[3,2]],
-  7:[[2,8],[2,8],[5,8],[8,0],[8,0],[8,9],[8,9],[8,6],[8,0],[8,0],[8,0],[8,2]],
-  8:[[4,2],[2,4],[6,2],[4,7],[0,6],[7,9],[9,6],[7,0],[4,3],[0,4],[0,2],[4,2]],
-  9:[[2,7],[2,3],[7,2],[6,7],[2,7],[7,6],[6,7],[6,7],[3,0],[7,2],[7,0],[6,7]]
-};
-var MONTH_CLIMATE = ["寒冬水冷","寒冬臘月","初春微寒","春木漸暖","春末濕土","初夏漸熱","炎夏燥熱","夏末濕熱","初秋金旺","秋涼乾燥","秋末轉寒","初冬水寒"];
 var LIFE_GUIDE = {
   wood:{
     diet:"五味屬「酸」：可適量吃檸檬水、奇異果、綠色蔬菜、毛豆、青花菜、綠茶；作息重「早睡養肝血」與每天拉筋伸展。",
     space:"幸運方位「東方／東南」；桌面或居家適合放小盆栽、原木筆筒、木質餐具，多去公園步道或森林散步最補能量。",
     seat:"宜「坐西朝東」或「坐西北向東南」（面向正東／東南納木生氣）；書桌、床頭靠東或面東最佳，避開正西強風口（金剋木）。",
+    caution:"忌長期熬夜耗肝血、忌久坐不動把氣悶住；居家與穿搭少用整片冰冷死白／銀灰（金剋木），多接觸綠植與舒展運動最保運。",
     item:"青綠／鼠尾草綠衣著、木質手鍊、綠色水壺或植栽筆記本。"
   },
   fire:{
     diet:"五味屬「苦」：可適量喝溫熱花草茶、紅棗枸杞茶、番茄、南瓜、胡蘿蔔、苦瓜（微苦清心），少喝冰飲。",
     space:"幸運方位「南方」；居家適合暖黃燈光、多拉開窗簾曬太陽，早上出門曬 10 分鐘日光最能提振心陽。",
     seat:"宜「坐北朝南」（面向正南採光納暖氣），或面向東南（木生火）；書桌辦公位面南背後有靠最提神，忌陰冷面北（水剋火）。",
+    caution:"忌常喝冰飲吹冷氣受寒、忌長期待在陰暗潮濕無光處；穿搭少整身全黑或陰沉深藍（水剋火），維持溫暖作息與適度日曬最旺。",
     item:"珊瑚粉／酒紅／暖橘或紫色衣飾、暖色系包包、香氛蠟燭。"
   },
   earth:{
     diet:"五味屬「甘（天然微甜）」：適合小米粥、地瓜、南瓜、山藥、玉米、紅豆，三餐定時吃溫熱熟食最養脾胃。",
     space:"幸運方位「中央／東北與西南」；適合陶瓷馬克杯、大地色抱枕、整潔收納的書桌，赤腳踩草地或慢走最接地氣。",
     seat:"宜「坐西南向東北」或「坐東北向西南」，也適合居室中央穩重處（靠實牆最旺土氣）；書桌忌對正東風口直吹（木剋土）。",
+    caution:"忌三餐不定、邊吃飯邊操心煩惱或過食生冷瓜果傷脾胃；忌過度鑽牛角尖；穿搭少整身刺眼亮綠（木剋土），凡事穩步累積最吉。",
     item:"奶茶杏／卡其／焦糖棕衣著、皮質包袋、黃玉或陶瓷小物。"
   },
   metal:{
     diet:"五味屬「辛（溫和辛香潤肺）」：適合白蘿蔔、水梨、銀耳、蓮藕、杏仁茶、百合、蔥薑蒜適量，保持呼吸道濕潤。",
     space:"幸運方位「西方／西北」；適合簡約留白的空間、不鏽鋼保溫杯、俐落收納，晨起做 5 分鐘深呼吸最養肺氣。",
     seat:"宜「坐東朝西」或「坐東南向西北」（面向正西／西北納金氣），利專注與決策；避開面對爐火或強南向燥熱處（火剋金）。",
+    caution:"忌乾燥熬夜上火、少吃過度辛辣油炸耗損肺氣；空間雜亂最傷金氣，保持書桌衣櫃整潔斷捨離；穿搭少整身大紅燥熱（火剋金）。",
     item:"純白／米白／銀灰／香檳金衣飾、金屬手錶、珍珠飾品。"
   },
   water:{
     diet:"五味屬「鹹（天然海味滋腎）」：適合黑豆、黑芝麻、黑木耳、海帶紫菜、核桃，多喝溫開水、避免過鹹重口味。",
     space:"幸運方位「北方」；適合水邊散步、泡腳／泡澡暖身、安靜閱讀環境，晚上減少過度刺激幫助深眠養腎。",
     seat:"宜「坐南朝北」（面向正北清涼靜心），或「坐東朝西」（金生水助思考）；書桌與床頭朝北最安神，避開雜亂厚土壓迫（土剋水）。",
+    caution:"忌喝水太少、過度操勞熬夜透支腎氣；避免久待悶熱乾燥環境；穿搭少整身厚重暗咖啡土色（土剋水），多補溫水與深眠最養元氣。",
     item:"藏青／牛仔深藍／霧霾藍／炭黑衣著、藍色水杯、黑曜石或水波紋配件。"
   }
 };
@@ -2352,8 +2344,9 @@ function renderXyResult(){
             '<p><b>專屬解法：</b>用<b>「'+esc(highData.cureHead)+'」</b>（'+esc(highData.cureRule.split("：")[0])+'）來中和——'+esc(highData.cureShort)+'</p>'+
           '</div>'+
           '<div class="adv-card">'+
-            '<h4>🥗 4. 飲食五味＆作息調養</h4>'+
-            '<p>'+esc(xiLife.diet)+'</p>'+
+            '<h4>🥗 4. 飲食五味＆喜用「'+c.xiFirst+'★」該注意的事</h4>'+
+            '<p><b>飲食作息：</b>'+esc(xiLife.diet)+'</p>'+
+            '<p style="color:#7a1c1f"><b>⚠️ 喜用「'+c.xiFirst+'」避雷提醒：</b>'+esc(xiLife.caution)+'</p>'+
           '</div>'+
           '<div class="adv-card">'+
             '<h4>🧭 5. 適合坐向（喜用神優先）＆開運小物</h4>'+
@@ -2363,9 +2356,9 @@ function renderXyResult(){
             '<div class="z-actions"><button type="button" class="next-btn" data-open-dir="'+xiKey+'">🧭 坐向怎麼看？床／書桌／房向白話圖解</button></div>'+
           '</div>'+
           '<div class="adv-card">'+
-            '<h4>🐾 6. 生肖本命 vs 八字喜用對照</h4>'+
-            '<p>你的生肖是<b>'+zObj.ico+'屬'+zObj.name+'（年支屬'+zElName+'）</b>，天生要多顧：'+esc(zObj.weakMain)+'。</p>'+
-            '<p><b>穿搭優先順序：</b>'+(zElName===c.xiFirst?'你的生肖本命剛好和喜用神同屬「'+c.xiFirst+'」，穿'+esc(xiOut.mainName)+'最合拍！':'日常招好運以八字喜用神<b>「'+c.xiFirst+'（'+esc(xiOut.mainName)+'）」</b>為主；情緒急救則看當下情緒的相剋平衡色。')+'</p>'+
+            '<h4>🐾 6. 五行喜用為主 vs 生肖本命參考</h4>'+
+            '<p><b>以五行喜用神為主：</b>你的五行首選喜用是<b>「'+c.xiFirst+'（'+esc(xiOut.mainName)+'）」</b>'+(c.jiWx.length?'，平時少碰忌神「'+esc(c.jiWx.join("、"))+'」':'')+'，日常穿搭、飲食與坐向都優先照這一行調養。</p>'+
+            '<p><b>生肖輔助參考（'+zObj.ico+'屬'+zObj.name+'・年支屬'+zElName+'）：</b>天生要多顧'+esc(zObj.weakMain)+'；'+(zElName===c.xiFirst?'生肖與五行喜用同屬「'+c.xiFirst+'」，穿'+esc(xiOut.mainName)+'最合拍！':'若生肖色與喜用色不同，一律以五行喜用神色優先。')+'</p>'+
           '</div>'+
         '</div>'+
         '<ul class="xy-why-list">'+c.reasons.map(function(r){return '<li>'+esc(r)+'</li>';}).join("")+'</ul>'+
@@ -2985,9 +2978,9 @@ function exportLongImage(){
         blocks = [
           { t:"🩺 身體易弱部位＆養生重點", b:"命盤最缺／偏弱（"+c.lowWx+" "+Math.round(c.share[c.lowWx]*100)+"%）：多顧「"+lowD.zang+lowD.fu+"、"+lowD.guan+"、"+lowD.ti+"」。\n命盤最旺易緊繃（"+c.highWx+" "+Math.round(c.share[c.highWx]*100)+"%）：留意"+highD.hurtHead.split("（")[0]+"（"+highD.hurtSyms.slice(0,3).join("、")+"）。" },
           { t:"🧠 情緒調理與舒壓法（以情勝情）", b:"命盤中「"+c.highWx+"」較旺，壓力大時易偏向「"+highD.zhi+"」；專屬解法："+highD.cureHead+"（"+highD.cureRule.split("：")[0]+"）——"+highD.cureShort },
-          { t:"🥗 飲食五味＆作息調養", b:xiLife.diet },
+          { t:"🥗 飲食作息＆喜用「"+c.xiFirst+"★」該注意的事", b:"飲食作息："+xiLife.diet+"\n⚠️ 避雷提醒："+xiLife.caution },
           { t:"🧭 適合坐向（喜用神優先）＆開運小物", b:"喜用神「"+c.xiFirst+"★」坐向："+xiLife.seat+"\n生肖「屬"+zObj.name+"」坐向：宜"+zObj.seatGood+"（"+zObj.seatAvoid+"）。\n隨身好物："+xiLife.item },
-          { t:"🐾 生肖本命（"+zObj.ico+"屬"+zObj.name+"）＆ "+getActiveTaiSuiYears().map(function(y){return y.year+y.gz;}).join("／")+"太歲", b:"生肖易弱部位："+zObj.weakMain+"。\n流年太歲："+taiSuiPlainText(zObj.id)+"\n穿搭順序：日常招好運以八字喜用神「"+c.xiFirst+"（"+focusOut.mainName+"）」優先，情緒急救則看當下情緒相剋平衡色。" }
+          { t:"🐾 五行喜用為主・生肖＆"+getActiveTaiSuiYears().map(function(y){return y.year+y.gz;}).join("／")+"太歲", b:"日常穿搭、飲食與坐向一律以五行喜用神「"+c.xiFirst+"（"+focusOut.mainName+"）」優先。\n生肖輔助（"+zObj.ico+"屬"+zObj.name+"）：易弱部位為"+zObj.weakMain+"。\n流年太歲："+taiSuiPlainText(zObj.id) }
         ];
       }else{
         blocks = [
@@ -3024,7 +3017,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v20｜傳統五行相生相剋、五行根本喜用神、流年太歲、坐向與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v21｜傳統五行相生相剋、五行根本喜用神、流年太歲、坐向與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
@@ -3165,7 +3158,7 @@ renderSlotGrid();
 renderXyResult();
 renderProfBanner();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=20").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=21").catch(function(){}); }
 })();
 </script>
 </body>
