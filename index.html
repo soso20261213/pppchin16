@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v18">
-<link rel="manifest" href="manifest.webmanifest?v=18">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=18">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=18">
+<meta name="app-version" content="v19">
+<link rel="manifest" href="manifest.webmanifest?v=19">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=19">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=19">
 <title>五行部位・喜用神資料庫・生肖太歲坐向穿搭</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -711,9 +711,9 @@ body{
   <header class="hero">
     <div class="hero-left">
       <button type="button" class="mob-menu-btn" id="btnMobMenu" aria-label="開啟左側分類選單" aria-expanded="false" aria-controls="sideNav">☰</button>
-      <img class="hero-ic" src="icon-192.png?v=18" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=19" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v18</span></h1>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v19</span></h1>
         <p class="hero-sub" id="heroSub">左側切換分類：情緒消解・喜用神資料庫・生肖弱點與流年太歲提示・穿搭圖</p>
       </div>
     </div>
@@ -1137,7 +1137,7 @@ body{
     </main>
   </div>
 
-  <footer class="foot">五行部位 v18｜傳統五行相生相剋、八字喜用神、流年太歲、12 生肖易弱部位、坐向與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v19｜傳統五行相生相剋、八字喜用神、流年太歲、12 生肖易弱部位、坐向與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 坐向判斷白話圖解彈窗（房向／書桌／床位一次搞懂） -->
@@ -1617,11 +1617,13 @@ function calcYearTaiSui(yInfo, zid){
   if(isPo){ types.push("破太歲"); shorts.push("破"); tips.push("留意財物細節、合約條款與計畫臨時變動，凡事留備案"); }
   if(isHai){ types.push("害太歲"); shorts.push("害"); tips.push("防人際誤會與口舌是非，重要溝通留白紙黑字、少操心他人事"); }
   if(isXing){ types.push("刑太歲"); shorts.push("刑"); if(!isZhi && !isChong && !isPo) tips.push("留意情緒緊繃與人際摩擦，凡事穩紮穩打、少硬碰硬"); }
-  var relNote = isSelfXing ? "本命年・" + ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"][yz] + ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"][yz] + "自刑"
+  var ZHI12 = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+  var pairTxt = pz <= yz ? (ZHI12[pz] + ZHI12[yz]) : (ZHI12[yz] + ZHI12[pz]);
+  var relNote = isSelfXing ? ("本命年・" + ZHI12[yz] + ZHI12[yz] + "自刑")
     : (isZhi ? "本命年・犯太歲"
-    : (isChong ? (isXing ? "正沖兼三刑" : "正沖")
-    : (isPo ? (isXing ? "相破兼三刑" : "相破")
-    : (isHai ? "相害" : "相刑"))));
+    : (isChong ? (pairTxt + (isXing ? "正沖兼三刑" : "正沖"))
+    : (isPo ? (pairTxt + (isXing ? "相破兼三刑" : "相破"))
+    : (isHai ? (pairTxt + "相害") : (pairTxt + "相刑")))));
   return {
     year: yInfo.year, gz: yInfo.gz, wxLbl: yInfo.wxLbl,
     type: types.join("＋") + "（" + relNote + "）",
@@ -1653,11 +1655,15 @@ function taiSuiBoxHtml(zid, calc){
   var wxNote = "";
   if(calc){
     var parts = ts.years.map(function(yi){
-      var hasXi = calc.xiWx.indexOf(yi.gWx) >= 0 || calc.xiWx.indexOf(yi.zWx) >= 0;
-      var hasJi = calc.jiWx.indexOf(yi.gWx) >= 0 || calc.jiWx.indexOf(yi.zWx) >= 0;
-      if(hasXi && !hasJi) return yi.year + " " + yi.gz + "（" + yi.wxLbl + "）帶喜用助力，順勢把握收穫佳";
-      if(hasJi && !hasXi) return yi.year + " " + yi.gz + "（" + yi.wxLbl + "）逢忌神偏旺，作息與穿搭多補喜用色平衡";
-      return yi.year + " " + yi.gz + "（" + yi.wxLbl + "）流年平穩，依喜用色日常調養即可";
+      var xiHits = [], jiHits = [];
+      [yi.gWx, yi.zWx].forEach(function(w){
+        if(calc.xiWx.indexOf(w) >= 0 && xiHits.indexOf(w) < 0) xiHits.push(w);
+        if(calc.jiWx.indexOf(w) >= 0 && jiHits.indexOf(w) < 0) jiHits.push(w);
+      });
+      if(xiHits.length && !jiHits.length) return yi.year + " " + yi.gz + "（" + yi.wxLbl + "）帶喜用「" + xiHits.join("、") + "」助力，順勢把握收穫佳";
+      if(jiHits.length && !xiHits.length) return yi.year + " " + yi.gz + "（" + yi.wxLbl + "）逢忌神「" + jiHits.join("、") + "」偏旺，作息與穿搭多補喜用色平衡";
+      if(xiHits.length && jiHits.length) return yi.year + " " + yi.gz + "（" + yi.wxLbl + "）喜「" + xiHits.join("、") + "」忌「" + jiHits.join("、") + "」（喜忌參半），機會與考驗並存、穩紮穩打見好就收";
+      return yi.year + " " + yi.gz + "（" + yi.wxLbl + "）流年五行中性平穩，依喜用色日常調養即可";
     });
     wxNote = '<div style="font-size:.92em;color:#463d34;padding-top:2px"><b>流年五行呼應：</b>' + esc(parts.join("；")) + "。</div>";
   }
@@ -3007,7 +3013,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v18｜傳統五行相生相剋、喜用神、流年太歲、坐向與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v19｜傳統五行相生相剋、喜用神、流年太歲、坐向與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
@@ -3148,7 +3154,7 @@ renderSlotGrid();
 renderXyResult();
 renderProfBanner();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=18").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=19").catch(function(){}); }
 })();
 </script>
 </body>
