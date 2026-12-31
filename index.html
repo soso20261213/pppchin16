@@ -6,11 +6,11 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v6">
-<link rel="manifest" href="manifest.webmanifest?v=6">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=6">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=6">
-<title>五行部位・情緒消解與身體對照</title>
+<meta name="app-version" content="v7">
+<link rel="manifest" href="manifest.webmanifest?v=7">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=7">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=7">
+<title>五行部位・情緒消解・顏色穿搭與身體對照</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -325,6 +325,82 @@ body{
 .ref-tbl tr.r-metal td{background:#ffffff;color:#111;font-weight:700}
 .ref-tbl tr.r-water td{background:#181818;color:#fff;font-weight:700}
 
+/* Outfit & Color Visual Guide */
+.color-strip{
+  background:#fff;border:1.5px solid #dfd5c3;border-radius:14px;padding:12px 14px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.color-strip-hd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.color-strip-hd h3{margin:0;font-size:.98em;font-weight:900;color:var(--jade)}
+.swatch-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.swatch-pill{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 6px;
+  border-radius:999px;background:#faf6ee;border:1px solid #dfd5c3;font-size:.82em;font-weight:800;color:var(--ink);
+}
+.swatch-dot{width:14px;height:14px;border-radius:999px;border:1px solid rgba(43,35,29,.25);flex:0 0 14px;display:inline-block}
+.outfit-tips-inline{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.86em}
+@media(max-width:680px){.outfit-tips-inline{grid-template-columns:1fr}}
+.oti-item{padding:8px 11px;border-radius:11px;background:#faf6ee;border:1px solid #e5dccb;line-height:1.5}
+.oti-item b{color:var(--jade)}
+.oti-item.cure b{color:#8f161b}
+
+.outfit-stage{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:stretch;margin-bottom:16px}
+@media(max-width:820px){.outfit-stage{grid-template-columns:1fr}}
+.outfit-canvas{
+  background:linear-gradient(180deg,#fdfbf7 0%,#f3ecdf 100%);
+  border:1.5px solid #dfd5c3;border-radius:16px;padding:12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;
+}
+.outfit-canvas svg{width:100%;max-width:270px;height:auto;display:block}
+.outfit-badge-bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.ob-pill{padding:3px 10px;border-radius:999px;font-size:.78em;font-weight:900;background:#fff;border:1px solid #d8ccb8;color:var(--ink)}
+.outfit-panel{
+  background:#faf6ee;border:1.5px solid #e3dac8;border-radius:16px;padding:14px 16px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.outfit-mode-bar{display:flex;flex-wrap:wrap;gap:6px}
+.outfit-mode-btn{
+  min-height:36px;padding:5px 12px;border-radius:999px;border:1.5px solid #d5c7b0;
+  background:#fff;color:var(--ink);font:inherit;font-size:.84em;font-weight:800;cursor:pointer;transition:all .14s;
+}
+.outfit-mode-btn:hover{border-color:var(--jade2)}
+.outfit-mode-btn.on{background:var(--jade);border-color:#15382f;color:#fff}
+.outfit-title{margin:0;font-size:1.12em;font-weight:900;color:var(--ink)}
+.outfit-desc{margin:0;font-size:.92em;color:#3d352d;line-height:1.6}
+.outfit-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:520px){.outfit-parts{grid-template-columns:1fr}}
+.op-card{background:#fff;border:1px solid #e2d7c4;border-radius:12px;padding:9px 11px;display:flex;align-items:flex-start;gap:9px}
+.op-sw{width:26px;height:26px;border-radius:8px;border:1.5px solid rgba(43,35,29,.22);flex:0 0 26px;margin-top:2px}
+.op-k{font-size:.76em;color:var(--mut);font-weight:800}
+.op-v{font-size:.9em;font-weight:900;color:var(--ink);line-height:1.35}
+.op-s{font-size:.8em;color:#574d42;line-height:1.4}
+.outfit-avoid{padding:9px 12px;border-radius:11px;background:#fdf2ef;border:1px solid #e6c0b6;font-size:.86em;color:#7a1c1f;font-weight:700;line-height:1.5}
+
+.outfit-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media(max-width:960px){.outfit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.outfit-grid{grid-template-columns:1fr}}
+.oc-card{
+  text-align:left;border:1.5px solid var(--line);border-radius:15px;padding:10px 11px;
+  background:#fffdf9;cursor:pointer;font:inherit;color:var(--ink);
+  display:flex;flex-direction:column;gap:6px;transition:all .14s;
+}
+.oc-card:hover{border-color:var(--jade2);transform:translateY(-1px)}
+.oc-card.on{border-color:var(--jade);background:#edf5f0;box-shadow:0 4px 14px rgba(30,75,64,.16)}
+.oc-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:900;font-size:.98em}
+.oc-svg{background:#faf6ee;border-radius:10px;padding:4px;border:1px solid #eae2d4}
+.oc-svg svg{width:100%;height:auto;display:block}
+.oc-dots{display:flex;gap:4px;flex-wrap:wrap}
+.oc-dots span{width:15px;height:15px;border-radius:999px;border:1px solid rgba(43,35,29,.22)}
+.oc-names{font-size:.82em;font-weight:800;color:var(--ink);line-height:1.4}
+.oc-when{font-size:.78em;color:var(--mut);line-height:1.45}
+
+.color-quick{display:flex;flex-wrap:wrap;gap:7px;padding:11px 13px;border-radius:13px;background:#faf6ee;border:1px dashed var(--line-strong)}
+.cq-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 7px;border-radius:999px;
+  border:1px solid #d8ccb8;background:#fff;color:var(--ink);font:inherit;font-size:.82em;font-weight:800;cursor:pointer;
+}
+.cq-btn:hover{border-color:var(--jade2);background:#edf5f0}
+
 .foot{text-align:center;font-size:.84em;color:var(--mut);padding:4px 0 6px}
 
 @media print{
@@ -341,10 +417,10 @@ body{
 <div class="wrap">
   <header class="hero">
     <div class="hero-left">
-      <img class="hero-ic" src="icon-192.png?v=6" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=7" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v6</span></h1>
-        <p class="hero-sub">先點你的情緒或困擾 → 馬上告訴你怎麼消解、傷哪裡、看圖就懂</p>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v7</span></h1>
+        <p class="hero-sub">先點你的情緒或困擾 → 馬上告訴你怎麼消解、傷哪裡、今天怎麼穿最對味</p>
       </div>
     </div>
     <div class="hero-actions">
@@ -385,7 +461,7 @@ body{
       </button>
     </div>
     <div class="search-bar">
-      <input type="text" id="qInput" placeholder="🔍 或直接打字查：生氣、心悸、木剋土、培土生金、眼睛、胃、咳嗽、兔、甲…" autocomplete="off" aria-label="關鍵字查詢">
+      <input type="text" id="qInput" placeholder="🔍 或直接打字查：生氣、心悸、綠色、奶茶色、深藍、穿搭、木剋土、眼睛、胃…" autocomplete="off" aria-label="關鍵字查詢">
       <button type="button" class="btn" id="qClear">清除</button>
     </div>
   </section>
@@ -393,9 +469,10 @@ body{
   <!-- 第二步：正下方立刻給出「現在怎麼消解？」3 招行動指引！ -->
   <section id="reliefArea" aria-live="polite"></section>
 
-  <!-- 第三步：下方用 4 個大頁籤分流，畫面清爽不雜亂 -->
+  <!-- 第三步：下方用 5 個大頁籤分流，畫面清爽不雜亂 -->
   <nav class="sub-tabs" id="subTabs" role="tablist" aria-label="深入圖解與核對切換">
     <button type="button" class="on" data-pane="pane-visual">🎨 人體圖＋生剋星圖</button>
+    <button type="button" data-pane="pane-outfit">👕 五行顏色＆穿搭視覺圖</button>
     <button type="button" data-pane="pane-why">🌱 為什麼木剋土＆兩行查表</button>
     <button type="button" data-pane="pane-remedy">🧠 五組情緒對治＆相生滋養</button>
     <button type="button" data-pane="pane-table">📊 13 欄五行核對總表</button>
@@ -574,7 +651,24 @@ body{
     </div>
   </section>
 
-  <!-- 頁籤 2：為什麼木剋土＆任選兩行查相生相剋 -->
+  <!-- 頁籤 2：五行顏色＆生活穿搭視覺圖 -->
+  <section class="card tab-pane" id="pane-outfit" aria-label="五行顏色與生活穿搭視覺圖">
+    <div class="card-hd">
+      <h2>👕 五行顏色・生活穿搭視覺圖導引（把五行穿在身上，看圖就能配）</h2>
+    </div>
+    <p class="hint">不只記「青紅黃白黑」五正色！下方直接用日常衣服視覺圖帶你配出「補本行」、「情緒降溫（相剋平衡）」、「日常養氣（相生滋養）」三種穿法，點任一卡片立刻切換全身配色。</p>
+    <div id="outfitStage" aria-live="polite"></div>
+    <div class="card-hd" style="margin-top:4px">
+      <h2>🎨 五行代表色系總覽（點一下立刻試穿這一行）</h2>
+    </div>
+    <div class="outfit-grid" id="outfitGrid"></div>
+    <div class="card-hd" style="margin-top:2px">
+      <h2>🔎 常見衣服顏色屬於哪一行？點色塊秒查</h2>
+    </div>
+    <div class="color-quick" id="colorQuick"></div>
+  </section>
+
+  <!-- 頁籤 3：為什麼木剋土＆任選兩行查相生相剋 -->
   <section class="card tab-pane" id="pane-why" aria-label="相剋相生原理與兩行查詢">
     <div class="card-hd">
       <h2>🔄 任選兩行，馬上查「相生」還是「相剋」</h2>
@@ -635,18 +729,18 @@ body{
           <tr><th>五行</th><th>五向</th><th>五味</th><th>五色</th><th>五氣</th><th>五季</th><th>五臟</th><th>五腑</th><th>五官</th><th>五體</th><th>五志</th><th>生肖</th><th>干支</th></tr>
         </thead>
         <tbody>
-          <tr class="r-wood sel" data-pick="wood"><td>木</td><td>東</td><td>酸</td><td>青</td><td>風</td><td>春</td><td>肝</td><td>膽</td><td>目</td><td>筋</td><td>怒</td><td>虎兔</td><td>甲乙</td></tr>
-          <tr class="r-fire" data-pick="fire"><td>火</td><td>南</td><td>苦</td><td>紅</td><td>熱</td><td>夏</td><td>心</td><td>小腸</td><td>舌</td><td>脈</td><td>喜</td><td>蛇馬</td><td>丙丁</td></tr>
-          <tr class="r-earth" data-pick="earth"><td>土</td><td>中央</td><td>甘</td><td>黃</td><td>濕</td><td>長夏</td><td>脾</td><td>胃</td><td>口</td><td>肉</td><td>思</td><td>牛龍羊狗</td><td>戊己</td></tr>
-          <tr class="r-metal" data-pick="metal"><td>金</td><td>西</td><td>辛</td><td>白</td><td>燥</td><td>秋</td><td>肺</td><td>大腸</td><td>鼻</td><td>皮毛</td><td>悲</td><td>猴雞</td><td>庚辛</td></tr>
-          <tr class="r-water" data-pick="water"><td>水</td><td>北</td><td>鹹</td><td>黑</td><td>寒</td><td>冬</td><td>腎</td><td>膀胱</td><td>耳</td><td>骨</td><td>恐</td><td>豬鼠</td><td>壬癸</td></tr>
+          <tr class="r-wood sel" data-pick="wood"><td>木</td><td>東</td><td>酸</td><td>青（綠）</td><td>風</td><td>春</td><td>肝</td><td>膽</td><td>目</td><td>筋</td><td>怒</td><td>虎兔</td><td>甲乙</td></tr>
+          <tr class="r-fire" data-pick="fire"><td>火</td><td>南</td><td>苦</td><td>紅（紫粉橘）</td><td>熱</td><td>夏</td><td>心</td><td>小腸</td><td>舌</td><td>脈</td><td>喜</td><td>蛇馬</td><td>丙丁</td></tr>
+          <tr class="r-earth" data-pick="earth"><td>土</td><td>中央</td><td>甘</td><td>黃（棕卡其）</td><td>濕</td><td>長夏</td><td>脾</td><td>胃</td><td>口</td><td>肉</td><td>思</td><td>牛龍羊狗</td><td>戊己</td></tr>
+          <tr class="r-metal" data-pick="metal"><td>金</td><td>西</td><td>辛</td><td>白（金銀灰）</td><td>燥</td><td>秋</td><td>肺</td><td>大腸</td><td>鼻</td><td>皮毛</td><td>悲</td><td>猴雞</td><td>庚辛</td></tr>
+          <tr class="r-water" data-pick="water"><td>水</td><td>北</td><td>鹹</td><td>黑（深藍）</td><td>寒</td><td>冬</td><td>腎</td><td>膀胱</td><td>耳</td><td>骨</td><td>恐</td><td>豬鼠</td><td>壬癸</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="hint" style="margin:8px 0 0">※ 五體依傳統《黃帝內經》正確對應校正：肝主筋（木）、心主脈（火）、脾主肉（土）、肺主皮毛（金）、腎主骨（水）。</p>
+    <p class="hint" style="margin:8px 0 0">※ 五體依傳統《黃帝內經》正確對應校正：肝主筋（木）、心主脈（火）、脾主肉（土）、肺主皮毛（金）、腎主骨（水）。五色延伸穿搭色系可切換至上方「👕 五行顏色＆穿搭視覺圖」檢視。</p>
   </section>
 
-  <footer class="foot">五行部位 v6｜傳統五行相生相剋與中醫情志基礎對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v7｜傳統五行相生相剋、五色穿搭與中醫情志基礎對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <script>
@@ -684,7 +778,7 @@ var DATA = {
     whyShengTitle:"水為什麼生木？",
     whyShengShort:"雨水澆灌土壤，樹木喝飽水分才能抽芽茁壯。",
     whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="水生木：雨水澆灌樹木"><rect width="220" height="118" fill="#eef6f2"/><rect x="0" y="92" width="220" height="26" fill="#dfd2bc"/><path d="M58 22 Q58 38 48 38 Q38 38 38 22 Q48 8 58 22 Z" fill="#2c3e50"/><path d="M84 36 Q84 48 76 48 Q68 48 68 36 Q76 24 84 36 Z" fill="#3b5978"/><path d="M86 58 Q106 58 118 66" fill="none" stroke="#2e7d52" stroke-width="2.4" stroke-dasharray="4 2"/><rect x="140" y="50" width="14" height="44" rx="3" fill="#7c5333"/><circle cx="147" cy="38" r="22" fill="#52943e"/><circle cx="133" cy="46" r="14" fill="#63a84d"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">雨水潤木：腎精充足養肝氣</text></svg>',
-    keys:"木 東 酸 青 綠 風 春 肝 膽 目 眼 眼睛 視力 筋 筋膜 指甲 肩頸 抽筋 怒 生氣 火大 發怒 暴怒 煩躁 脾氣 胸悶 鬱結 血壓 虎 兔 甲 乙 哭 大哭 悲勝怒 金剋木 水生木 滋水涵木 養肝"
+    keys:"木 東 酸 青 綠 綠色 青綠 墨綠 鼠尾草綠 薄荷綠 橄欖綠 森林綠 翡翠綠 抹茶綠 穿搭 衣服 顏色 配色 風 春 肝 膽 目 眼 眼睛 視力 筋 筋膜 指甲 肩頸 抽筋 怒 生氣 火大 發怒 暴怒 煩躁 脾氣 胸悶 鬱結 血壓 虎 兔 甲 乙 哭 大哭 悲勝怒 金剋木 水生木 滋水涵木 養肝"
   },
   fire:{
     key:"fire", name:"火", moodTitle:"太亢奮睡不著 → 傷的是「心（火）」", badge:"用「冷靜敬畏（水）」來穩心神",
@@ -715,7 +809,7 @@ var DATA = {
     whyShengTitle:"木為什麼生火？",
     whyShengShort:"乾燥木柴燃燒生火，木頭是火焰持續發亮的燃料。",
     whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="木生火：木柴燃燒生火"><rect width="220" height="118" fill="#fdf5ee"/><rect x="0" y="92" width="220" height="26" fill="#e5d6c0"/><rect x="66" y="76" width="88" height="12" rx="5" fill="#7c5333" transform="rotate(-10 110 82)"/><rect x="66" y="76" width="88" height="12" rx="5" fill="#5e3d23" transform="rotate(10 110 82)"/><path d="M110 22 C130 42 136 62 122 76 C114 82 104 82 98 76 C84 62 92 40 102 34 C100 44 106 44 110 22 Z" fill="#c62828"/><path d="M110 46 C119 56 121 68 113 74 C108 77 102 74 101 66 C100 58 106 52 110 46 Z" fill="#fbbf24"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">木柴生火：肝氣順暢助心血</text></svg>',
-    keys:"火 南 苦 紅 熱 夏 心 心臟 小腸 舌 舌頭 口破 脈 血脈 血管 循環 喜 開心 亢奮 興奮 大喜 激動 心悸 失眠 睡不著 心神不寧 蛇 馬 丙 丁 恐勝喜 水剋火 木生火 養心 疏肝養心"
+    keys:"火 南 苦 紅 紅色 正紅 酒紅 磚紅 珊瑚粉 粉紅 粉色 橘紅 橘色 紫色 紫紅 薰衣草紫 桃紅 穿搭 衣服 顏色 配色 熱 夏 心 心臟 小腸 舌 舌頭 口破 脈 血脈 血管 循環 喜 開心 亢奮 興奮 大喜 激動 心悸 失眠 睡不著 心神不寧 蛇 馬 丙 丁 恐勝喜 水剋火 木生火 養心 疏肝養心"
   },
   earth:{
     key:"earth", name:"土", moodTitle:"想太多焦慮 → 傷的是「脾胃（土）」", badge:"用「行動果斷（木）」破開鑽牛角尖",
@@ -746,7 +840,7 @@ var DATA = {
     whyShengTitle:"火為什麼生土？",
     whyShengShort:"烈火燒盡草木化成溫暖灰燼，滋養肥沃泥土。",
     whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="火生土：火焰化灰成土"><rect width="220" height="118" fill="#fdf6eb"/><path d="M58 24 C74 42 78 58 66 72 C58 78 46 76 42 68 C34 54 44 38 50 32 C48 42 54 42 58 24 Z" fill="#c62828"/><path d="M84 58 L114 58" stroke="#2e7d52" stroke-width="2.5" stroke-dasharray="4 2"/><path d="M112 90 Q152 44 196 90 Z" fill="#c48e0c"/><path d="M126 90 Q154 62 184 90 Z" fill="#d9a520"/><rect x="0" y="90" width="220" height="28" fill="#eadcc4"/><text x="110" y="109" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">火化灰成土：心陽溫暖助脾胃</text></svg>',
-    keys:"土 中央 甘 甜 黃 濕 長夏 脾 胃 腸胃 消化 脹氣 胃痛 胃口 口 嘴 嘴唇 肉 肌肉 四肢 水腫 疲倦 思 思慮 焦慮 操心 多慮 鑽牛角尖 想太多 牛 龍 羊 狗 戊 己 怒勝思 木剋土 為什麼木剋土 樹根 火生土 健脾 暖胃"
+    keys:"土 中央 甘 甜 黃 黃色 鵝黃 芥末黃 卡其 卡其色 駝色 奶茶 奶茶色 杏色 焦糖 棕色 咖啡 咖啡色 大地色 米黃 穿搭 衣服 顏色 配色 濕 長夏 脾 胃 腸胃 消化 脹氣 胃痛 胃口 口 嘴 嘴唇 肉 肌肉 四肢 水腫 疲倦 思 思慮 焦慮 操心 多慮 鑽牛角尖 想太多 牛 龍 羊 狗 戊 己 怒勝思 木剋土 為什麼木剋土 樹根 火生土 健脾 暖胃"
   },
   metal:{
     key:"metal", name:"金", moodTitle:"難過悲傷低落 → 傷的是「肺（金）」", badge:"用「喜悅溫暖（火）」化開憂傷",
@@ -777,7 +871,7 @@ var DATA = {
     whyShengTitle:"土為什麼生金？",
     whyShengShort:"金屬礦石埋藏在山川大地之中，從厚實泥土孕育而出。",
     whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="土生金：大地孕育礦石"><rect width="220" height="118" fill="#f8f4ea"/><path d="M22 92 L92 26 L150 92 Z" fill="#c48e0c"/><path d="M94 92 L152 38 L206 92 Z" fill="#a87708"/><polygon points="94,76 110,58 128,74 112,88" fill="#ffffff" stroke="#596573" stroke-width="2.2"/><polygon points="134,82 146,70 158,82 146,90" fill="#f1f5f9" stroke="#596573" stroke-width="1.8"/><rect x="0" y="92" width="220" height="26" fill="#e5d7be"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">土藏金礦：脾胃強健養肺氣</text></svg>',
-    keys:"金 西 辛 辣 白 燥 秋 肺 氣管 呼吸 咳嗽 乾咳 氣短 大腸 便秘 排便 鼻 鼻子 過敏 鼻塞 皮毛 皮膚 乾燥 毛髮 悲 悲傷 難過 憂鬱 低落 委屈 嘆氣 哭 猴 雞 庚 辛 喜勝悲 火剋金 土生金 培土生金 養肺"
+    keys:"金 西 辛 辣 白 白色 純白 米白 乳白 珍珠白 銀色 銀灰 淺灰 灰色 香檳金 金色 金屬 穿搭 衣服 顏色 配色 燥 秋 肺 氣管 呼吸 咳嗽 乾咳 氣短 大腸 便秘 排便 鼻 鼻子 過敏 鼻塞 皮毛 皮膚 乾燥 毛髮 悲 悲傷 難過 憂鬱 低落 委屈 嘆氣 哭 猴 雞 庚 辛 喜勝悲 火剋金 土生金 培土生金 養肺"
   },
   water:{
     key:"water", name:"水", moodTitle:"害怕緊張慌張 → 傷的是「腎（水）」", badge:"用「理性思考（土）」築堤止慌",
@@ -808,16 +902,241 @@ var DATA = {
     whyShengTitle:"金為什麼生水？",
     whyShengShort:"冰涼金屬表面能凝結清晨露水，受熱也能化作液態流泉。",
     whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="金生水：金屬凝露成水"><rect width="220" height="118" fill="#f3f5f8"/><rect x="44" y="28" width="52" height="36" rx="8" fill="#ffffff" stroke="#596573" stroke-width="2.4"/><path d="M100 46 L128 46" stroke="#2e7d52" stroke-width="2.4" stroke-dasharray="4 2"/><path d="M156 26 Q174 52 156 66 Q138 52 156 26 Z" fill="#232327"/><path d="M132 62 Q142 76 132 84 Q122 76 132 62 Z" fill="#3a4556"/><rect x="0" y="92" width="220" height="26" fill="#e4dccb"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">金凝水露：肺氣充足生腎水</text></svg>',
-    keys:"水 北 鹹 黑 寒 冬 腎 腎臟 膀胱 泌尿 頻尿 水腫 耳 耳朵 聽力 耳鳴 骨 骨骼 牙齒 腰痠 掉髮 畏冷 恐 恐懼 害怕 驚嚇 緊張 慌張 豬 鼠 壬 癸 思勝恐 土剋水 金生水 金水相生 養腎"
+    keys:"水 北 鹹 黑 黑色 純黑 炭黑 深藍 藏青 藏青色 靛藍 牛仔藍 霧霾藍 藍色 灰藍 穿搭 衣服 顏色 配色 寒 冬 腎 腎臟 膀胱 泌尿 頻尿 水腫 耳 耳朵 聽力 耳鳴 骨 骨骼 牙齒 腰痠 掉髮 畏冷 恐 恐懼 害怕 驚嚇 緊張 慌張 豬 鼠 壬 癸 思勝恐 土剋水 金生水 金水相生 養腎"
   }
 };
+
+var OUTFIT = {
+  wood:{
+    el:"木", mainName:"青綠色系",
+    swatches:[
+      { n:"鼠尾草綠", c:"#6f9e6b" },
+      { n:"墨綠", c:"#2f5d3a" },
+      { n:"青翠綠", c:"#4d8f3b" },
+      { n:"薄荷綠", c:"#8bc6a3" },
+      { n:"橄欖綠", c:"#7b8a42" }
+    ],
+    when:"需要伸展舒壓、破除鑽牛角尖、想要清新成長感時",
+    flat:{ top:"#6f9e6b", bottom:"#2f5d3a", bag:"#8bc6a3", acc:"#4d8f3b" },
+    modes:{
+      self:{
+        label:"補木氣・清新伸展穿搭",
+        desc:"以「青綠色系」當主角，搭一點屬水（深藍／黑）相生打底，看起來自然有朝氣，特別適合想換個心情、提振活力或打破糾結時。",
+        top:{ name:"鼠尾草綠襯衫／針織", color:"#6f9e6b", note:"木系主色，親和又不刺眼" },
+        bottom:{ name:"深藍牛仔寬褲（水生木）", color:"#283e5a", note:"水色打底滋養木氣，百搭耐看" },
+        bag:{ name:"橄欖綠帆布包", color:"#7b8a42", note:"生活感加分，出門隨手好配" },
+        acc:{ name:"木質手鍊／小白鞋", color:"#8bc6a3", note:"清爽收尾，整體輕盈不沉重" },
+        avoid:"小提醒：如果當下正在火大暴怒（木已經太旺），先改穿「🛡️ 降溫平衡穿搭（白色／銀灰金系）」把肝火收斂下來。"
+      },
+      cure:{
+        label:"怒火降溫・金剋木收斂穿搭",
+        desc:"正在生氣、煩躁或眼乾肝火旺（木過旺）時，換上屬「金」的純白、米白與銀灰色，視覺立刻降溫清爽，幫助情緒收斂冷靜。",
+        top:{ name:"純白／米白棉質上衣", color:"#f8fafc", note:"金系主色，一眼降躁不壓迫" },
+        bottom:{ name:"淺銀灰西裝褲／長裙", color:"#94a3b8", note:"俐落冷靜，中和暴躁氣場" },
+        bag:{ name:"珍珠白小包", color:"#e2e8f0", note:"輕盈減壓，維持清爽感" },
+        acc:{ name:"銀色手錶／金屬耳環", color:"#cbd5e1", note:"金屬光澤強化「金」的收斂力" },
+        avoid:"降火避雷：生氣時少穿大面積正紅（木生火更爆衝）或螢光綠，先用白、灰讓自己冷靜下來。"
+      },
+      feed:{
+        label:"日常養肝・水生木滋潤穿搭",
+        desc:"熬夜眼乾、肩頸緊繃想日常補養肝木時，用「水（深藍／藏青／黑）」為主打底，加上「木（薄荷綠／墨綠）」點綴，溫和滋水涵木。",
+        top:{ name:"薄荷綠／柔綠上衣", color:"#8bc6a3", note:"柔和木色，讓眼睛看了就放鬆" },
+        bottom:{ name:"藏青色長褲（主補水）", color:"#1e324a", note:"深藍水系打底，穩住熬夜疲勞" },
+        bag:{ name:"炭黑色托特包", color:"#262930", note:"實用耐髒，補水氣最省心" },
+        acc:{ name:"深藍圍巾／黑框眼鏡", color:"#355070", note:"小配件一樣能做到水生木" },
+        avoid:"養肝提醒：衣服配好之外，晚上少滑手機早點睡，補水養肝最有感。"
+      }
+    }
+  },
+  fire:{
+    el:"火", mainName:"紅紫粉橘色系",
+    swatches:[
+      { n:"酒紅", c:"#8f1d2c" },
+      { n:"正紅", c:"#c62828" },
+      { n:"珊瑚粉", c:"#e67e73" },
+      { n:"暖橘", c:"#de6b2f" },
+      { n:"薰衣草紫", c:"#8d5ea2" }
+    ],
+    when:"心情低落想提氣色、需要熱情自信、怕冷想加點暖意時",
+    flat:{ top:"#e67e73", bottom:"#8f1d2c", bag:"#de6b2f", acc:"#8d5ea2" },
+    modes:{
+      self:{
+        label:"補火氣・溫暖好氣色穿搭",
+        desc:"不敢穿整身大紅？生活穿搭用「珊瑚粉、酒紅、暖橘或薰衣草紫」最顯氣色！再配一點墨綠或駝色，溫暖有精神又不張揚。",
+        top:{ name:"珊瑚粉／暖橘針織衫", color:"#e67e73", note:"柔美火色，提亮臉色最有感" },
+        bottom:{ name:"焦糖駝／深酒紅裙褲", color:"#8f1d2c", note:"穩重收斂，日常上班也能穿" },
+        bag:{ name:"酒紅色斜背包", color:"#a62429", note:"怕衣服太亮，換包包最簡單" },
+        acc:{ name:"紫水晶飾品／紅棕鞋", color:"#8d5ea2", note:"紫色同屬火，氣質加分" },
+        avoid:"小提醒：如果已經太亢奮、心悸睡不著（火過旺），請切到「🛡️ 降溫平衡穿搭（深藍／黑水系）」。"
+      },
+      cure:{
+        label:"亢奮穩神・水剋火降溫穿搭",
+        desc:"心悸、太嗨睡不著或口乾煩熱（火過旺）時，換上屬「水」的藏青、牛仔深藍與黑色，像澆下一盆涼水，幫助心神沉澱下來。",
+        top:{ name:"霧霾藍／藏青襯衫", color:"#3c5a78", note:"水系降溫，視覺馬上變安靜" },
+        bottom:{ name:"純黑直筒褲／寬褲", color:"#22242a", note:"穩重沉澱，收住浮躁心火" },
+        bag:{ name:"深藍牛仔／黑包", color:"#1e324a", note:"低調沉穩，減少視覺刺激" },
+        acc:{ name:"黑面手錶／深藍帽", color:"#2c3440", note:"睡前也可換深藍睡衣助安神" },
+        avoid:"降溫避雷：心煩睡不著時少穿大紅、亮橘或霓虹色，房間燈光也調柔和一點。"
+      },
+      feed:{
+        label:"日常養心・木生火活力穿搭",
+        desc:"平常精神提不起勁、想把心氣養暖時，用「木（橄欖綠／墨綠）」生「火（酒紅／珊瑚粉）」，像自然紅配綠的質感大地調，溫柔又有生機。",
+        top:{ name:"柔粉／酒紅開襟衫", color:"#c85a53", note:"溫暖心氣，不刺眼又顯白" },
+        bottom:{ name:"墨綠／橄欖綠長褲", color:"#3b6340", note:"木生火打底，帶出自然活力" },
+        bag:{ name:"暖橘棕小包", color:"#c46835", note:"低飽和暖色，很好融進日常" },
+        acc:{ name:"綠松石／木質配件", color:"#5d8a55", note:"小巧點綴，讓心情更舒展" },
+        avoid:"養心提醒：綠配紅只要挑「低飽和（墨綠＋酒紅／柔粉）」，質感瞬間像日系雜誌！"
+      }
+    }
+  },
+  earth:{
+    el:"土", mainName:"黃棕卡其奶茶色系",
+    swatches:[
+      { n:"奶茶杏", c:"#d9be97" },
+      { n:"卡其色", c:"#bfa071" },
+      { n:"芥末黃", c:"#c8910b" },
+      { n:"焦糖棕", c:"#966134" },
+      { n:"鵝黃", c:"#ebd075" }
+    ],
+    when:"心慌想求安穩、需要踏實可靠形象、日常最百搭大地色時",
+    flat:{ top:"#ebd075", bottom:"#966134", bag:"#bfa071", acc:"#c8910b" },
+    modes:{
+      self:{
+        label:"補土氣・溫柔大地色穿搭",
+        desc:"土色系是衣櫃最實穿的「奶茶杏、卡其、駝色、咖啡棕與鵝黃」！給人穩定、安心、好親近的感覺，心慌時穿土色最能定心。",
+        top:{ name:"奶茶杏／鵝黃上衣", color:"#e2c789", note:"溫柔提亮，不挑膚色最好穿" },
+        bottom:{ name:"卡其色寬褲／長裙", color:"#bfa071", note:"大地色核心，穩重有安全感" },
+        bag:{ name:"焦糖棕皮包", color:"#966134", note:"秋冬春夏都百搭的土系單品" },
+        acc:{ name:"棕色樂福鞋／皮帶", color:"#7c502b", note:"腳踏實地，氣場最沉穩" },
+        avoid:"小提醒：如果正在想太多、焦慮鑽牛角尖（土鬱板結），改穿「🛡️ 疏通穿搭（青綠色木系）」最能鬆開思緒。"
+      },
+      cure:{
+        label:"破除焦慮・木剋土疏通穿搭",
+        desc:"胡思亂想、胃脹氣又卡住（土過鬱）時，換上屬「木」的青綠、薄荷綠或墨綠，像樹根鬆土一樣，視覺清新舒展，順便出門走走！",
+        top:{ name:"薄荷綠／青綠休閒衣", color:"#79b892", note:"木系疏通，打破悶住的思慮" },
+        bottom:{ name:"墨綠運動褲／棉褲", color:"#2f5d3a", note:"穿得輕便，直接出門快走流汗" },
+        bag:{ name:"草綠／青色輕量包", color:"#52943e", note:"輕裝出門，減輕心頭負擔" },
+        acc:{ name:"綠色球鞋／帽子", color:"#6f9e6b", note:"提醒自己起身活動、換個環境" },
+        avoid:"疏通避雷：焦慮卡住時別穿太厚重沉悶的暗咖啡色，換點清爽綠色透透氣。"
+      },
+      feed:{
+        label:"日常暖胃・火生土溫潤穿搭",
+        desc:"腸胃偏弱、容易沒胃口想日常暖脾胃時，用「火（酒紅／珊瑚粉／暖橘）」配「土（奶茶／卡其）」，整個人暖洋洋的，心情暖脾胃就順。",
+        top:{ name:"暖橘粉／酒紅毛衣", color:"#d66d54", note:"火生土主色，帶來溫暖氣場" },
+        bottom:{ name:"奶茶杏／卡其長褲", color:"#cfb284", note:"溫和承接，日常上班超耐看" },
+        bag:{ name:"焦糖咖托特包", color:"#966134", note:"同色系延伸，質感滿分" },
+        acc:{ name:"暖黃／橘紅圍巾", color:"#e09145", note:"護住脖子與肚子保暖最加分" },
+        avoid:"暖胃提醒：穿搭走溫暖色系，飲食也同步少冰飲、多喝溫水，效果加倍。"
+      }
+    }
+  },
+  metal:{
+    el:"金", mainName:"白銀灰香檳金色系",
+    swatches:[
+      { n:"純白", c:"#ffffff" },
+      { n:"米白", c:"#f2ece1" },
+      { n:"銀灰", c:"#adb5bd" },
+      { n:"香檳金", c:"#d6bc7c" },
+      { n:"冷灰", c:"#64748b" }
+    ],
+    when:"需要俐落專業、思緒混亂想收斂降火、打造極簡高級感時",
+    flat:{ top:"#ffffff", bottom:"#94a3b8", bag:"#d6bc7c", acc:"#64748b" },
+    modes:{
+      self:{
+        label:"補金氣・極簡俐落穿搭",
+        desc:"「純白、米白、銀灰與金屬光澤」就是最日常的五行金！穿起來乾淨、俐落、有條理，特別適合需要冷靜決策或降躁氣的場合。",
+        top:{ name:"純白／米白襯衫", color:"#fbfaf7", note:"金系主色，乾淨俐落最有精神" },
+        bottom:{ name:"銀灰／冷灰西裝褲", color:"#8c97a6", note:"質感中性灰，上班約會都穩" },
+        bag:{ name:"香檳金／銀白小包", color:"#d6bc7c", note:"低調金屬感，氣質瞬間升級" },
+        acc:{ name:"金屬手錶／珍珠耳環", color:"#cbd5e1", note:"金屬與白珍珠都是金系好幫手" },
+        avoid:"小提醒：如果最近覺得孤單難過、提不起勁（金鬱悲傷），先改穿「🛡️ 暖心穿搭（珊瑚粉／暖橘火系）」把心照暖。"
+      },
+      cure:{
+        label:"化開低落・火剋金暖心穿搭",
+        desc:"心情悲傷、委屈常嘆氣（金氣過鬱）時，換上屬「火」的珊瑚粉、暖橘、酒紅或溫柔紫，像陽光融化冰霜，幫自己提氣色、趕走低潮。",
+        top:{ name:"暖橘／珊瑚粉上衣", color:"#e67e73", note:"火系暖色，照亮低落心情" },
+        bottom:{ name:"米白／淺灰寬褲", color:"#ece7df", note:"留白襯托暖色，溫柔不刺眼" },
+        bag:{ name:"酒紅／暖紫小包", color:"#9c3244", note:"出門曬太陽時的一抹亮色" },
+        acc:{ name:"暖橘圍巾／紅棕鞋", color:"#de6b2f", note:"搭出門散步，情緒明顯回溫" },
+        avoid:"暖心避雷：低落難過時少穿全身死白或冰冷深灰，多加一點暖紅、粉橘讓自己亮起來。"
+      },
+      feed:{
+        label:"日常養肺・土生金溫潤穿搭",
+        desc:"換季容易鼻過敏、皮膚乾想日常「培土生金」時，用「土（奶茶／卡其／駝色）」搭「金（米白／純白）」，就是最溫柔高級的奶油大地風！",
+        top:{ name:"米白針織／白T", color:"#f5efe4", note:"溫潤白不冰冷，親膚好搭" },
+        bottom:{ name:"卡其／奶茶色長褲", color:"#c7a878", note:"土生金打底，最經典高級配色" },
+        bag:{ name:"駝色／香檳金包", color:"#b8915c", note:"柔和過渡，整身超有質感" },
+        acc:{ name:"珍珠飾品／小白鞋", color:"#e6dfd3", note:"簡單乾淨，四季都能穿" },
+        avoid:"養肺提醒：奶油白＋卡其最不挑人，換季記得加條薄圍巾護住呼吸道。"
+      }
+    }
+  },
+  water:{
+    el:"水", mainName:"黑深藍藏青色系",
+    swatches:[
+      { n:"純黑", c:"#1f2024" },
+      { n:"藏青", c:"#1e324a" },
+      { n:"牛仔藍", c:"#3b638c" },
+      { n:"霧霾藍", c:"#6886a3" },
+      { n:"炭黑", c:"#3a3d45" }
+    ],
+    when:"需要沉穩冷靜、睡前放鬆降躁、展現專業氣場時",
+    flat:{ top:"#3b638c", bottom:"#1f2024", bag:"#1e324a", acc:"#6886a3" },
+    modes:{
+      self:{
+        label:"補水氣・沉穩知性穿搭",
+        desc:"不只黑色屬水！「藏青、牛仔藍、霧霾藍」全都是超實穿的水系！能帶來冷靜、智慧與沉著感，讓過熱緊繃的思緒慢下來。",
+        top:{ name:"霧霾藍／牛仔藍襯衫", color:"#4b7399", note:"比全黑更柔和，日常最好穿" },
+        bottom:{ name:"純黑／藏青長褲", color:"#1f2024", note:"經典水系打底，顯瘦又沉穩" },
+        bag:{ name:"藏青色後背包／提袋", color:"#1e324a", note:"知性耐看，上班出遊都適合" },
+        acc:{ name:"深藍球鞋／黑錶帶", color:"#34495e", note:"低調沉靜，自然穩住氣場" },
+        avoid:"小提醒：如果當下覺得害怕、緊張沒安全感（水氣過旺），請切到「🛡️ 築堤安定穿搭（卡其／奶茶土系）」。"
+      },
+      cure:{
+        label:"害怕定心・土剋水築堤穿搭",
+        desc:"緊張、害怕、心慌沒底氣（水亂流）時，換上屬「土」的卡其、奶茶杏、焦糖棕或暖黃，像厚實堤防把慌張擋住，立刻找回踏實安全感。",
+        top:{ name:"奶茶杏／鵝黃毛衣", color:"#dfc184", note:"柔和土色，安撫緊張情緒" },
+        bottom:{ name:"卡其／駝色長褲", color:"#b39260", note:"厚實大地感，讓雙腳踏實下來" },
+        bag:{ name:"焦糖棕肩背包", color:"#8f5c32", note:"穩重可靠，出門更有底氣" },
+        acc:{ name:"暖棕短靴／厚襪", color:"#734826", note:"同時保暖腰腳，不再心慌腳軟" },
+        avoid:"定心避雷：已經害怕緊張時少穿全身暗黑，換上溫暖大地色心情會踏實很多。"
+      },
+      feed:{
+        label:"日常養腎・金生水清爽穿搭",
+        desc:"想日常補元氣、讓精神更清澈時，用「金（純白／銀灰）」配「水（深藍／黑）」，就是永不退流行的「藍白／黑白」清爽知性穿搭！",
+        top:{ name:"純白上衣／淺灰針織", color:"#f8fafc", note:"金生水打亮上半身，氣色清爽" },
+        bottom:{ name:"牛仔深藍／黑褲", color:"#243b55", note:"水系收斂下半身，俐落有型" },
+        bag:{ name:"銀灰／黑拼色包", color:"#94a3b8", note:"金水呼應，乾淨不顯老氣" },
+        acc:{ name:"銀飾手錶／藍白鞋", color:"#cbd5e1", note:"金屬配件＋藍白衣，最好上手" },
+        avoid:"養腎提醒：藍白／黑白穿搭既清爽又補水，冬天記得顧好後腰與腳踝保暖。"
+      }
+    }
+  }
+};
+
+var COLOR_QUICK = [
+  { n:"青綠／墨綠", c:"#4d8f3b", k:"wood" },
+  { n:"薄荷綠／橄欖綠", c:"#8bc6a3", k:"wood" },
+  { n:"正紅／酒紅", c:"#c62828", k:"fire" },
+  { n:"粉紅／珊瑚粉", c:"#e67e73", k:"fire" },
+  { n:"暖橘／紫色", c:"#9b59b6", k:"fire" },
+  { n:"鵝黃／芥末黃", c:"#d4a017", k:"earth" },
+  { n:"奶茶／卡其", c:"#bfa071", k:"earth" },
+  { n:"咖啡／焦糖棕", c:"#8b5a2b", k:"earth" },
+  { n:"純白／米白", c:"#ffffff", k:"metal" },
+  { n:"銀灰／香檳金", c:"#b8c0c8", k:"metal" },
+  { n:"純黑／炭黑", c:"#222226", k:"water" },
+  { n:"藏青／牛仔藍", c:"#2c5282", k:"water" }
+];
 
 var activeKey = "wood";
 var activePane = "pane-visual";
 var starMode = "focus";
 var whyMode = "ke";
 var emoMode = "ke";
+var outfitMode = "self";
 var pairA = "wood", pairB = "earth";
+var isComposing = false;
 
 var qInput = document.getElementById("qInput");
 var reliefArea = document.getElementById("reliefArea");
@@ -827,6 +1146,9 @@ var emoHint = document.getElementById("emoHint");
 var whyGrid = document.getElementById("whyGrid");
 var whyHint = document.getElementById("whyHint");
 var pairResult = document.getElementById("pairResult");
+var outfitStage = document.getElementById("outfitStage");
+var outfitGrid = document.getElementById("outfitGrid");
+var colorQuick = document.getElementById("colorQuick");
 
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];});}
 
@@ -842,6 +1164,9 @@ function switchPane(paneId, shouldScroll){
 
 function reliefCardHtml(k, matchNote){
   var d = DATA[k];
+  var o = OUTFIT[k];
+  var cureO = OUTFIT[d.cureFrom];
+  var feedO = OUTFIT[d.feedFrom];
   return '<article class="relief-card '+k+'">'+
     '<div class="relief-hd">'+
       '<div class="relief-hd-main">💡 '+esc(d.moodTitle)+(matchNote?' <small style="font-weight:700;opacity:.92">（'+esc(matchNote)+'）</small>':'')+'</div>'+
@@ -853,6 +1178,19 @@ function reliefCardHtml(k, matchNote){
         '<div class="do-steps">'+d.doSteps.map(function(s,idx){
           return '<div class="do-step"><div class="do-step-hd"><span class="do-num">'+(idx+1)+'</span><span>'+esc(s.t)+'</span></div><p>'+esc(s.d)+'</p></div>';
         }).join("")+'</div>'+
+      '</div>'+
+      '<div class="color-strip">'+
+        '<div class="color-strip-hd">'+
+          '<h3>👕 五行顏色＆生活穿搭速配（'+d.name+'行＝'+esc(o.mainName)+'）</h3>'+
+          '<button type="button" class="next-btn" data-go-pane="pane-outfit">🎨 看全身穿搭視覺圖</button>'+
+        '</div>'+
+        '<div class="swatch-row">'+o.swatches.map(function(sw){
+          return '<span class="swatch-pill"><span class="swatch-dot" style="background:'+sw.c+'"></span>'+esc(sw.n)+'</span>';
+        }).join("")+'</div>'+
+        '<div class="outfit-tips-inline">'+
+          '<div class="oti-item cure"><b>🛡️ 情緒太旺想降溫穿（'+cureO.el+'系）：</b>'+esc(cureO.mainName)+'（'+cureO.swatches.slice(0,3).map(function(s){return s.n;}).join("、")+'）</div>'+
+          '<div class="oti-item"><b>💧 日常補氣滋養穿（'+feedO.el+'系）：</b>'+esc(feedO.mainName)+'（'+feedO.swatches.slice(0,3).map(function(s){return s.n;}).join("、")+'）</div>'+
+        '</div>'+
       '</div>'+
       '<div class="info-2col">'+
         '<div class="mini-box hurt">'+
@@ -876,6 +1214,7 @@ function reliefCardHtml(k, matchNote){
         '<div class="next-meta">'+esc(d.meta)+'</div>'+
         '<div class="next-btns">'+
           '<button type="button" class="next-btn" data-go-pane="pane-visual">🧍 看人體圖＆星圖</button>'+
+          '<button type="button" class="next-btn" data-go-pane="pane-outfit">👕 看生活穿搭圖</button>'+
           '<button type="button" class="next-btn" data-go-pane="pane-why">🌱 看木剋土＆兩行查表</button>'+
           '<button type="button" class="next-btn" data-pick="'+d.cureFrom+'">🛡️ 換看化解方：'+esc(d.cureFromLbl)+'</button>'+
           '<button type="button" class="next-btn" data-pick="'+d.feedFrom+'">💧 換看滋養方：'+esc(d.feedFromLbl)+'</button>'+
@@ -883,6 +1222,123 @@ function reliefCardHtml(k, matchNote){
       '</div>'+
     '</div>'+
   '</article>';
+}
+
+function outfitLookSvg(m){
+  return '<svg viewBox="0 0 260 320" role="img" aria-label="'+esc(m.label)+'">'+
+    '<defs><linearGradient id="bgFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffdf8"/><stop offset="100%" stop-color="#efe6d6"/></linearGradient></defs>'+
+    '<rect width="260" height="320" rx="14" fill="url(#bgFloor)"/>'+
+    '<ellipse cx="130" cy="296" rx="68" ry="11" fill="#dfd2bc"/>'+
+    '<!-- 頭部與飾品 -->'+
+    '<circle cx="130" cy="54" r="22" fill="#f3d7bd" stroke="#b99678" stroke-width="1.6"/>'+
+    '<path d="M108 50 Q114 26 130 26 Q146 26 152 50 Q144 38 130 38 Q116 38 108 50 Z" fill="#46372c"/>'+
+    '<path d="M112 38 Q130 22 148 38 Z" fill="'+m.acc.color+'" stroke="#3a322a" stroke-width="1.4"/>'+
+    '<circle cx="123" cy="55" r="2" fill="#3a322a"/><circle cx="137" cy="55" r="2" fill="#3a322a"/>'+
+    '<path d="M125 63 Q130 67 135 63" fill="none" stroke="#9e6d57" stroke-width="1.6" stroke-linecap="round"/>'+
+    '<rect x="123" y="74" width="14" height="12" rx="4" fill="#f3d7bd"/>'+
+    '<!-- 領巾／項鍊點綴 -->'+
+    '<path d="M116 84 Q130 96 144 84 L138 98 Q130 103 122 98 Z" fill="'+m.acc.color+'" stroke="rgba(43,35,29,.28)" stroke-width="1.3"/>'+
+    '<!-- 上衣 -->'+
+    '<path d="M102 88 Q114 82 130 86 Q146 82 158 88 L178 136 L160 144 L152 118 L154 176 L106 176 L108 118 L100 144 L82 136 Z" fill="'+m.top.color+'" stroke="rgba(43,35,29,.35)" stroke-width="1.8" stroke-linejoin="round"/>'+
+    '<line x1="130" y1="96" x2="130" y2="174" stroke="rgba(43,35,29,.18)" stroke-width="1.4" stroke-dasharray="3 4"/>'+
+    '<!-- 手臂 -->'+
+    '<path d="M84 138 L78 164 Q77 170 83 171 Q89 171 91 164 L98 143 Z" fill="#f3d7bd" stroke="#b99678" stroke-width="1.2"/>'+
+    '<path d="M176 138 L182 164 Q183 170 177 171 Q171 171 169 164 L162 143 Z" fill="#f3d7bd" stroke="#b99678" stroke-width="1.2"/>'+
+    '<!-- 下身褲裙 -->'+
+    '<path d="M106 176 L154 176 L162 274 L135 274 L130 212 L125 274 L98 274 Z" fill="'+m.bottom.color+'" stroke="rgba(43,35,29,.38)" stroke-width="1.8" stroke-linejoin="round"/>'+
+    '<rect x="106" y="172" width="48" height="7" rx="2" fill="'+m.acc.color+'" stroke="rgba(43,35,29,.28)" stroke-width="1"/>'+
+    '<!-- 側背包 -->'+
+    '<line x1="146" y1="88" x2="176" y2="170" stroke="rgba(43,35,29,.45)" stroke-width="2.4"/>'+
+    '<rect x="166" y="168" width="38" height="34" rx="8" fill="'+m.bag.color+'" stroke="rgba(43,35,29,.42)" stroke-width="1.8"/>'+
+    '<path d="M166 178 L204 178" stroke="rgba(255,255,255,.45)" stroke-width="1.6"/>'+
+    '<circle cx="185" cy="185" r="2.8" fill="#fffdf8" stroke="rgba(43,35,29,.35)" stroke-width="1"/>'+
+    '<!-- 鞋襪 -->'+
+    '<rect x="104" y="274" width="18" height="9" fill="#f3d7bd"/>'+
+    '<rect x="138" y="274" width="18" height="9" fill="#f3d7bd"/>'+
+    '<path d="M96 283 Q106 279 124 283 L126 294 Q110 297 94 294 Z" fill="'+m.acc.color+'" stroke="rgba(43,35,29,.4)" stroke-width="1.6"/>'+
+    '<path d="M136 283 Q154 279 164 283 L166 294 Q150 297 134 294 Z" fill="'+m.acc.color+'" stroke="rgba(43,35,29,.4)" stroke-width="1.6"/>'+
+    '<!-- 標註引線 -->'+
+    '<line x1="58" y1="114" x2="104" y2="114" stroke="#685e52" stroke-width="1.3" stroke-dasharray="3 2"/>'+
+    '<rect x="8" y="102" width="52" height="22" rx="11" fill="#fff" stroke="#cbbca3" stroke-width="1.2"/>'+
+    '<text x="34" y="117" text-anchor="middle" font-size="11" font-weight="900" fill="#2b231d">上衣</text>'+
+    '<line x1="58" y1="226" x2="102" y2="226" stroke="#685e52" stroke-width="1.3" stroke-dasharray="3 2"/>'+
+    '<rect x="8" y="214" width="52" height="22" rx="11" fill="#fff" stroke="#cbbca3" stroke-width="1.2"/>'+
+    '<text x="34" y="229" text-anchor="middle" font-size="11" font-weight="900" fill="#2b231d">下身</text>'+
+    '<line x1="205" y1="185" x2="214" y2="185" stroke="#685e52" stroke-width="1.3" stroke-dasharray="3 2"/>'+
+    '<rect x="208" y="173" width="44" height="22" rx="11" fill="#fff" stroke="#cbbca3" stroke-width="1.2"/>'+
+    '<text x="230" y="188" text-anchor="middle" font-size="11" font-weight="900" fill="#2b231d">包包</text>'+
+    '<line x1="166" y1="288" x2="196" y2="288" stroke="#685e52" stroke-width="1.3" stroke-dasharray="3 2"/>'+
+    '<rect x="192" y="276" width="60" height="22" rx="11" fill="#fff" stroke="#cbbca3" stroke-width="1.2"/>'+
+    '<text x="222" y="291" text-anchor="middle" font-size="11" font-weight="900" fill="#2b231d">鞋配件</text>'+
+  '</svg>';
+}
+
+function flatLaySvg(f, label){
+  return '<svg viewBox="0 0 180 74" role="img" aria-label="'+esc(label)+'穿搭示意">'+
+    '<path d="M22 14 L34 10 Q42 14 50 10 L62 14 L70 30 L60 34 L56 24 L56 62 L28 62 L28 24 L24 34 L14 30 Z" fill="'+f.top+'" stroke="rgba(43,35,29,.35)" stroke-width="1.6" stroke-linejoin="round"/>'+
+    '<path d="M84 14 L114 14 L118 62 L103 62 L99 34 L95 62 L80 62 Z" fill="'+f.bottom+'" stroke="rgba(43,35,29,.35)" stroke-width="1.6" stroke-linejoin="round"/>'+
+    '<path d="M138 26 Q148 12 158 26" fill="none" stroke="rgba(43,35,29,.45)" stroke-width="2"/>'+
+    '<rect x="132" y="26" width="32" height="28" rx="6" fill="'+f.bag+'" stroke="rgba(43,35,29,.35)" stroke-width="1.5"/>'+
+    '<circle cx="148" cy="63" r="6" fill="'+f.acc+'" stroke="rgba(43,35,29,.35)" stroke-width="1.3"/>'+
+  '</svg>';
+}
+
+function renderOutfitStage(){
+  var d = DATA[activeKey];
+  var o = OUTFIT[activeKey];
+  var m = o.modes[outfitMode] || o.modes.self;
+  var cureO = OUTFIT[d.cureFrom];
+  var feedO = OUTFIT[d.feedFrom];
+  outfitStage.innerHTML =
+    '<div class="outfit-stage">'+
+      '<div class="outfit-canvas">'+
+        outfitLookSvg(m)+
+        '<div class="outfit-badge-bar">'+
+          '<span class="ob-pill">目前主角：'+d.name+'（'+d.zang+'）</span>'+
+          '<span class="ob-pill">本行色：'+esc(o.mainName)+'</span>'+
+        '</div>'+
+      '</div>'+
+      '<div class="outfit-panel">'+
+        '<div class="outfit-mode-bar" role="group" aria-label="穿搭情境切換">'+
+          '<button type="button" class="outfit-mode-btn'+(outfitMode==="self"?" on":"")+'" data-omode="self">✨ 補'+d.name+'氣（穿'+o.el+'色）</button>'+
+          '<button type="button" class="outfit-mode-btn'+(outfitMode==="cure"?" on":"")+'" data-omode="cure">🛡️ 情緒降溫（'+d.cureRule.split("：")[0]+'・穿'+cureO.el+'色）</button>'+
+          '<button type="button" class="outfit-mode-btn'+(outfitMode==="feed"?" on":"")+'" data-omode="feed">💧 日常補養（'+d.feedRule.split("：")[0]+'・穿'+feedO.el+'色）</button>'+
+        '</div>'+
+        '<h3 class="outfit-title">'+esc(m.label)+'</h3>'+
+        '<p class="outfit-desc">'+esc(m.desc)+'</p>'+
+        '<div class="swatch-row">'+o.swatches.map(function(sw){
+          return '<span class="swatch-pill"><span class="swatch-dot" style="background:'+sw.c+'"></span>'+esc(sw.n)+'</span>';
+        }).join("")+'</div>'+
+        '<div class="outfit-parts">'+
+          '<div class="op-card"><span class="op-sw" style="background:'+m.top.color+'"></span><div><div class="op-k">上衣主視覺</div><div class="op-v">'+esc(m.top.name)+'</div><div class="op-s">'+esc(m.top.note)+'</div></div></div>'+
+          '<div class="op-card"><span class="op-sw" style="background:'+m.bottom.color+'"></span><div><div class="op-k">下身褲／裙</div><div class="op-v">'+esc(m.bottom.name)+'</div><div class="op-s">'+esc(m.bottom.note)+'</div></div></div>'+
+          '<div class="op-card"><span class="op-sw" style="background:'+m.bag.color+'"></span><div><div class="op-k">包包點綴</div><div class="op-v">'+esc(m.bag.name)+'</div><div class="op-s">'+esc(m.bag.note)+'</div></div></div>'+
+          '<div class="op-card"><span class="op-sw" style="background:'+m.acc.color+'"></span><div><div class="op-k">鞋襪／配件</div><div class="op-v">'+esc(m.acc.name)+'</div><div class="op-s">'+esc(m.acc.note)+'</div></div></div>'+
+        '</div>'+
+        '<div class="outfit-avoid">💡 '+esc(m.avoid)+'</div>'+
+      '</div>'+
+    '</div>';
+}
+
+function renderOutfitGrid(){
+  outfitGrid.innerHTML = ORDER.map(function(k){
+    var o = OUTFIT[k];
+    var d = DATA[k];
+    return '<button type="button" class="oc-card'+(k===activeKey?' on':'')+'" data-pick="'+k+'">'+
+      '<div class="oc-top"><span>'+o.el+'｜'+esc(o.mainName)+'</span><span class="emo-k">'+d.zang+'・'+d.zhi+'</span></div>'+
+      '<div class="oc-svg">'+flatLaySvg(o.flat, o.el+o.mainName)+'</div>'+
+      '<div class="oc-dots">'+o.swatches.map(function(s){return '<span title="'+esc(s.n)+'" style="background:'+s.c+'"></span>';}).join("")+'</div>'+
+      '<div class="oc-names">'+o.swatches.map(function(s){return s.n;}).join("・")+'</div>'+
+      '<div class="oc-when">'+esc(o.when)+'</div>'+
+    '</button>';
+  }).join("");
+}
+
+function renderColorQuick(){
+  colorQuick.innerHTML = COLOR_QUICK.map(function(item){
+    var elName = DATA[item.k].name;
+    return '<button type="button" class="cq-btn" data-pick="'+item.k+'" data-jump-outfit="1"><span class="swatch-dot" style="background:'+item.c+'"></span>'+esc(item.n)+' → 屬<b>'+elName+'</b></button>';
+  }).join("");
 }
 
 function renderWhyGrid(){
@@ -1017,11 +1473,13 @@ function selectKey(k, opts){
   activeKey = k;
   if(!opts || !opts.keepInput) qInput.value = "";
   reliefArea.innerHTML = reliefCardHtml(k, "");
+  renderOutfitStage();
   updateVisuals([k]);
   if(opts && opts.scrollTop) reliefArea.scrollIntoView({ behavior:"smooth", block:"nearest" });
 }
 
 function runSearch(){
+  if(isComposing) return;
   var q = qInput.value.trim();
   if(!q){ selectKey(activeKey, { keepInput:true }); return; }
   var tokens = q.split(/[\s、,，/]+/).filter(Boolean);
@@ -1031,15 +1489,18 @@ function runSearch(){
     return tokens.every(function(tk){ return hay.indexOf(tk) >= 0; });
   });
   if(!hits.length){
-    reliefArea.innerHTML = '<div class="empty-msg">找不到「'+esc(q)+'」，試試輸入：生氣、心悸、木剋土、培土生金、眼睛、胃、焦慮、咳嗽、腰痠、兔、甲。</div>';
+    reliefArea.innerHTML = '<div class="empty-msg">找不到「'+esc(q)+'」，試試輸入：生氣、心悸、綠色、奶茶色、深藍、穿搭、木剋土、眼睛、胃、咳嗽、腰痠。</div>';
     return;
   }
   activeKey = hits[0];
   reliefArea.innerHTML = hits.map(function(k){ return reliefCardHtml(k, "符合「"+q+"」"); }).join("");
+  renderOutfitStage();
   updateVisuals(hits);
 }
 
 document.addEventListener("click", function(e){
+  var om = e.target.closest("[data-omode]");
+  if(om){ outfitMode = om.getAttribute("data-omode"); renderOutfitStage(); return; }
   var gp = e.target.closest("[data-go-pane]");
   if(gp){ switchPane(gp.getAttribute("data-go-pane"), true); return; }
   var tb = e.target.closest("#subTabs button");
@@ -1051,8 +1512,14 @@ document.addEventListener("click", function(e){
   var pick = e.target.closest("[data-pick]");
   if(pick){
     var k = pick.getAttribute("data-pick");
-    var scrollUp = !!(pick.closest("#pane-why") || pick.closest("#pane-remedy") || pick.closest("#pane-table") || pick.closest("#humanSvg") || pick.closest("#starSvg"));
+    var jumpOutfit = pick.getAttribute("data-jump-outfit") === "1";
+    var inOutfit = !!pick.closest("#pane-outfit");
+    var scrollUp = !inOutfit && !!(pick.closest("#pane-why") || pick.closest("#pane-remedy") || pick.closest("#pane-table") || pick.closest("#humanSvg") || pick.closest("#starSvg"));
     selectKey(k, { scrollTop: scrollUp });
+    if(jumpOutfit || inOutfit){
+      var st = document.getElementById("outfitStage");
+      if(st) st.scrollIntoView({ behavior:"smooth", block:"nearest" });
+    }
     return;
   }
   var wm = e.target.closest("#whyModeSeg button");
@@ -1084,6 +1551,8 @@ document.addEventListener("keydown", function(e){
     selectKey(pick.getAttribute("data-pick"), { scrollTop: true });
   }
 });
+qInput.addEventListener("compositionstart", function(){ isComposing = true; });
+qInput.addEventListener("compositionend", function(){ isComposing = false; runSearch(); });
 qInput.addEventListener("input", runSearch);
 document.getElementById("qClear").addEventListener("click", function(){
   qInput.value = "";
@@ -1095,8 +1564,10 @@ document.getElementById("btnPrint").addEventListener("click", function(){ window
 renderPairResult();
 renderWhyGrid();
 renderEmoGrid();
+renderOutfitGrid();
+renderColorQuick();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=6").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=7").catch(function(){}); }
 })();
 </script>
 </body>
