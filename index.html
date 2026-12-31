@@ -6,11 +6,11 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v7">
-<link rel="manifest" href="manifest.webmanifest?v=7">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=7">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=7">
-<title>五行部位・情緒消解・顏色穿搭與身體對照</title>
+<meta name="app-version" content="v8">
+<link rel="manifest" href="manifest.webmanifest?v=8">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=8">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=8">
+<title>五行部位・生肖弱點・顏色穿搭與情緒消解</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -401,6 +401,53 @@ body{
 }
 .cq-btn:hover{border-color:var(--jade2);background:#edf5f0}
 
+/* 12 Zodiac Weak-Point & Color Outfit Guide */
+.zodiac-box{
+  background:linear-gradient(180deg,#fdfbf6 0%,#f6efe2 100%);
+  border:1.5px solid #dfd2bc;border-radius:16px;padding:13px 15px;margin-bottom:16px;
+  display:flex;flex-direction:column;gap:11px;
+}
+.zodiac-hd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.zodiac-hd h3{margin:0;font-size:1.05rem;font-weight:900;color:var(--jade)}
+.zodiac-pills{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+@media(max-width:780px){.zodiac-pills{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:440px){.zodiac-pills{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.z-btn{
+  display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:5px 8px;
+  border-radius:12px;border:1.5px solid #d8ccb8;background:#fff;color:var(--ink);
+  font:inherit;font-size:.88em;font-weight:900;cursor:pointer;transition:all .14s;
+}
+.z-btn:hover{border-color:var(--jade2);background:#f4faf6;transform:translateY(-1px)}
+.z-btn .z-el{font-size:.76em;padding:1px 6px;border-radius:999px;color:#fff;font-weight:800}
+.z-btn.wood .z-el{background:#4d8f3b}
+.z-btn.fire .z-el{background:#c62828}
+.z-btn.earth .z-el{background:#bd860a}
+.z-btn.metal .z-el{background:#596573}
+.z-btn.water .z-el{background:#232327}
+.z-btn.on{border-color:var(--jade);background:#e8f4ee;box-shadow:0 3px 10px rgba(30,75,64,.16)}
+.z-card{
+  background:#fff;border:1.5px solid #e1d5c1;border-radius:14px;padding:13px 15px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.z-card-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.z-card-title{font-size:1.08em;font-weight:900;color:var(--ink);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.z-tag{padding:2px 10px;border-radius:999px;font-size:.78em;font-weight:900;color:#fff}
+.z-tag.wood{background:#4d8f3b}
+.z-tag.fire{background:#c62828}
+.z-tag.earth{background:#bd860a}
+.z-tag.metal{background:#596573}
+.z-tag.water{background:#232327}
+.z-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:740px){.z-grid2{grid-template-columns:1fr}}
+.z-sub{border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:.88em;line-height:1.55}
+.z-sub.weak{background:#fdf3f0;border:1px solid #e7c3b8}
+.z-sub.wear{background:#eff7f2;border:1px solid #bdd8c7}
+.z-sub h4{margin:0;font-size:.96em;font-weight:900}
+.z-sub.weak h4{color:#8f161b}
+.z-sub.wear h4{color:#174a3a}
+.z-sub p{margin:0}
+.z-actions{display:flex;flex-wrap:wrap;gap:7px;padding-top:2px}
+
 .foot{text-align:center;font-size:.84em;color:var(--mut);padding:4px 0 6px}
 
 @media print{
@@ -417,10 +464,10 @@ body{
 <div class="wrap">
   <header class="hero">
     <div class="hero-left">
-      <img class="hero-ic" src="icon-192.png?v=7" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=8" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v7</span></h1>
-        <p class="hero-sub">先點你的情緒或困擾 → 馬上告訴你怎麼消解、傷哪裡、今天怎麼穿最對味</p>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v8</span></h1>
+        <p class="hero-sub">查情緒消解、生肖五行易弱部位、生活屬色穿搭視覺圖，一篇看懂</p>
       </div>
     </div>
     <div class="hero-actions">
@@ -461,7 +508,7 @@ body{
       </button>
     </div>
     <div class="search-bar">
-      <input type="text" id="qInput" placeholder="🔍 或直接打字查：生氣、心悸、綠色、奶茶色、深藍、穿搭、木剋土、眼睛、胃…" autocomplete="off" aria-label="關鍵字查詢">
+      <input type="text" id="qInput" placeholder="🔍 或直接打字查：屬兔、屬龍、生氣、綠色、奶茶色、深藍、穿搭、木剋土、眼睛、胃…" autocomplete="off" aria-label="關鍵字查詢">
       <button type="button" class="btn" id="qClear">清除</button>
     </div>
   </section>
@@ -472,7 +519,7 @@ body{
   <!-- 第三步：下方用 5 個大頁籤分流，畫面清爽不雜亂 -->
   <nav class="sub-tabs" id="subTabs" role="tablist" aria-label="深入圖解與核對切換">
     <button type="button" class="on" data-pane="pane-visual">🎨 人體圖＋生剋星圖</button>
-    <button type="button" data-pane="pane-outfit">👕 五行顏色＆穿搭視覺圖</button>
+    <button type="button" data-pane="pane-outfit">👕 生肖弱點＆屬色穿搭圖</button>
     <button type="button" data-pane="pane-why">🌱 為什麼木剋土＆兩行查表</button>
     <button type="button" data-pane="pane-remedy">🧠 五組情緒對治＆相生滋養</button>
     <button type="button" data-pane="pane-table">📊 13 欄五行核對總表</button>
@@ -651,12 +698,21 @@ body{
     </div>
   </section>
 
-  <!-- 頁籤 2：五行顏色＆生活穿搭視覺圖 -->
-  <section class="card tab-pane" id="pane-outfit" aria-label="五行顏色與生活穿搭視覺圖">
+  <!-- 頁籤 2：生肖弱點＆五行顏色生活穿搭視覺圖 -->
+  <section class="card tab-pane" id="pane-outfit" aria-label="生肖弱點與五行顏色生活穿搭視覺圖">
+    <div class="card-hd">
+      <h2>🐾 12 生肖五行：容易哪裡較弱？＋專屬屬色穿搭</h2>
+    </div>
+    <p class="hint">點一下你的生肖，馬上看出「本命五行容易較弱的身體部位」、「相剋連動要注意的地方」，以及日常怎麼穿屬色最補氣、最舒服！</p>
+    <div class="zodiac-box">
+      <div class="zodiac-pills" id="zodiacPills" role="tablist" aria-label="選擇十二生肖"></div>
+      <div id="zodiacDetail" aria-live="polite"></div>
+    </div>
+
     <div class="card-hd">
       <h2>👕 五行顏色・生活穿搭視覺圖導引（把五行穿在身上，看圖就能配）</h2>
     </div>
-    <p class="hint">不只記「青紅黃白黑」五正色！下方直接用日常衣服視覺圖帶你配出「補本行」、「情緒降溫（相剋平衡）」、「日常養氣（相生滋養）」三種穿法，點任一卡片立刻切換全身配色。</p>
+    <p class="hint">下方直接用日常衣服視覺圖帶你配出「補本行」、「情緒降溫（相剋平衡）」、「日常養氣（相生滋養）」三種穿法，點任一卡片立刻切換全身配色。</p>
     <div id="outfitStage" aria-live="polite"></div>
     <div class="card-hd" style="margin-top:4px">
       <h2>🎨 五行代表色系總覽（點一下立刻試穿這一行）</h2>
@@ -740,7 +796,7 @@ body{
     <p class="hint" style="margin:8px 0 0">※ 五體依傳統《黃帝內經》正確對應校正：肝主筋（木）、心主脈（火）、脾主肉（土）、肺主皮毛（金）、腎主骨（水）。五色延伸穿搭色系可切換至上方「👕 五行顏色＆穿搭視覺圖」檢視。</p>
   </section>
 
-  <footer class="foot">五行部位 v7｜傳統五行相生相剋、五色穿搭與中醫情志基礎對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v8｜傳統五行相生相剋、12 生肖易弱部位、五色穿搭與中醫情志基礎對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <script>
@@ -1114,6 +1170,21 @@ var OUTFIT = {
   }
 };
 
+var ZODIACS = [
+  { id:"rat",   ico:"🐭", name:"鼠", zhi:"子水", el:"water", weakMain:"腎氣、泌尿膀胱、腰膝、耳鳴與手腳畏冷", weakLink:"水過寒易剋火 → 冬天循環慢、容易怕冷睡不暖", wearFormula:"本命屬水（深藍／黑）＋金生水（純白／銀灰）：白襯衫配牛仔深藍褲最顯精神又補元氣。", tip:"平日護好後腰與腳踝保暖，怕冷心慌時改搭奶茶／卡其（土）定心。" },
+  { id:"ox",    ico:"🐮", name:"牛", zhi:"丑土", el:"earth", weakMain:"脾胃消化、脹氣、肌肉僵硬與濕氣水腫", weakLink:"土重易剋水 → 久坐操勞時腰痠疲倦、下半身易浮腫", wearFormula:"本命屬土（奶茶杏／卡其／焦糖棕）＋火生土（暖橘／酒紅）：暖橘針織配卡其寬褲最暖胃。", tip:"少喝冰飲；若操心過度卡住，換穿薄荷綠／青綠（木）出門散步最鬆土。" },
+  { id:"tiger", ico:"🐯", name:"虎", zhi:"寅木", el:"wood",  weakMain:"肝膽疏泄、眼睛乾澀、肩頸筋膜緊繃與偏頭痛", weakLink:"木旺易剋土 → 壓力大或趕時間時容易胃脹、消化慢", wearFormula:"本命屬木（墨綠／鼠尾草綠）＋水生木（藏青／黑）：鼠尾草綠上衣配藏青長褲最養肝氣。", tip:"熬夜最傷肝血；火氣上來時換穿純白／銀灰（金）幫自己降溫收斂。" },
+  { id:"rabbit",ico:"🐰", name:"兔", zhi:"卯木", el:"wood",  weakMain:"眼睛疲勞、肝血偏虛、肩頸筋緊與淺眠多夢", weakLink:"木鬱易剋土 → 情緒悶住時容易沒胃口、腸胃敏感", wearFormula:"本命屬木（薄荷綠／青綠）＋水生木（牛仔藍／深藍）：薄荷綠針織配深藍裙褲溫柔滋養。", tip:"多拉筋伸展、睡前遠離螢幕；煩躁時穿米白／珍珠白（金）柔和收心。" },
+  { id:"dragon",ico:"🐲", name:"龍", zhi:"辰土", el:"earth", weakMain:"腸胃脹氣、濕熱困脾、口乾疲倦與四肢沉重", weakLink:"土鬱易剋水 → 熬夜操煩時易水腫、精神透支", wearFormula:"本命屬土（大地黃／駝色／咖啡）＋火生土（珊瑚粉／酒紅）：酒紅配件搭駝色大衣氣場穩又暖脾。", tip:"飲食清淡溫熱；想太多鑽牛角尖時穿青綠色（木）破結舒壓。" },
+  { id:"snake", ico:"🐍", name:"蛇", zhi:"巳火", el:"fire",  weakMain:"心神睡眠、心悸胸悶、口舌易上火與末梢循環", weakLink:"火旺易剋金 → 熬夜燥熱時容易喉乾、鼻過敏或皮膚乾", wearFormula:"本命屬火（酒紅／珊瑚粉／薰衣草紫）＋木生火（墨綠／橄欖綠）：珊瑚粉上衣配橄欖綠褲溫和提氣。", tip:"睡前避開刺激畫面；太亢奮睡不著時改穿藏青／霧霾藍（水）降火安神。" },
+  { id:"horse", ico:"🐴", name:"馬", zhi:"午火", el:"fire",  weakMain:"心血耗損、心神亢奮失眠、血脈循環與口乾舌破", weakLink:"火過旺易剋金 → 忙到停不下來時易乾咳、氣短疲累", wearFormula:"本命屬火（暖橘／正紅點綴／紫紅）＋木生火（鼠尾草綠）：暖色小包搭低飽和綠衣活力不燥。", tip:"午間小憩最養心；心浮氣躁時換穿牛仔藍／純黑（水）立刻沉澱降溫。" },
+  { id:"goat",  ico:"🐑", name:"羊", zhi:"未土", el:"earth", weakMain:"脾胃虛弱、消化不良、容易想太多與肌肉無力感", weakLink:"土燥易剋水 → 操心久了容易腰痠、怕累睡眠淺", wearFormula:"本命屬土（鵝黃／奶茶杏／卡其）＋火生土（暖粉／磚紅）：溫柔奶茶色配珊瑚粉圍巾最能暖胃定神。", tip:"三餐定時吃溫熱熟食；陷入糾結時穿草綠／橄欖綠（木）起身活動。" },
+  { id:"monkey",ico:"🐵", name:"猴", zhi:"申金", el:"metal", weakMain:"呼吸道支氣管、鼻子過敏、皮膚乾燥與大腸排便", weakLink:"金旺易剋木 → 緊繃求快時容易肩頸僵硬、眼酸易煩", wearFormula:"本命屬金（純白／銀灰／香檳金）＋土生金（卡其／奶茶）：米白上衣配卡其褲「培土生金」最護肺。", tip:"換季多喝溫水潤燥；心情低落鬱悶時加點珊瑚粉／暖橘（火）提亮氣色。" },
+  { id:"rooster",ico:"🐔",name:"雞", zhi:"酉金", el:"metal", weakMain:"肺氣偏弱、鼻敏感乾咳、皮膚乾癢與情緒易感傷", weakLink:"金燥易剋木 → 吹風受燥時容易筋緊、眼睛乾澀", wearFormula:"本命屬金（米白／珍珠白／淺灰）＋土生金（焦糖棕／駝色）：奶油白針織配駝色長褲溫潤又高級。", tip:"晨起深呼吸、少吃生冷；難過嘆氣時穿暖橘／酒紅（火）曬太陽最解鬱。" },
+  { id:"dog",   ico:"🐶", name:"狗", zhi:"戌土", el:"earth", weakMain:"胃酸胃脹、思慮操勞、肩背肌肉緊繃與消化不順", weakLink:"土厚易剋水 → 長期扛責任易腰痠、睡眠不夠深沉", wearFormula:"本命屬土（卡其／焦糖咖／米黃）＋火生土（酒紅／暖橘）：焦糖棕包配暖色上衣踏實又順氣。", tip:"吃飯時放下手機專心吃；思緒打結時穿墨綠／青綠（木）去戶外走走。" },
+  { id:"pig",   ico:"🐷", name:"豬", zhi:"亥水", el:"water", weakMain:"腎氣元氣、下肢水腫、腰痠畏冷、耳鳴與容易嗜睡", weakLink:"水旺易剋火 → 天冷時手腳冰涼、循環偏慢易倦怠", wearFormula:"本命屬水（藏青／霧霾藍／炭黑）＋金生水（純白／銀飾）：白T配藏青寬褲＋銀飾清爽最補水氣。", tip:"泡腳暖腰最加分；緊張沒底氣時換穿奶茶／卡其大地色（土）立刻穩住。" }
+];
+
 var COLOR_QUICK = [
   { n:"青綠／墨綠", c:"#4d8f3b", k:"wood" },
   { n:"薄荷綠／橄欖綠", c:"#8bc6a3", k:"wood" },
@@ -1135,6 +1206,7 @@ var starMode = "focus";
 var whyMode = "ke";
 var emoMode = "ke";
 var outfitMode = "self";
+var activeZodiac = "tiger";
 var pairA = "wood", pairB = "earth";
 var isComposing = false;
 
@@ -1149,6 +1221,8 @@ var pairResult = document.getElementById("pairResult");
 var outfitStage = document.getElementById("outfitStage");
 var outfitGrid = document.getElementById("outfitGrid");
 var colorQuick = document.getElementById("colorQuick");
+var zodiacPills = document.getElementById("zodiacPills");
+var zodiacDetail = document.getElementById("zodiacDetail");
 
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];});}
 
@@ -1181,8 +1255,8 @@ function reliefCardHtml(k, matchNote){
       '</div>'+
       '<div class="color-strip">'+
         '<div class="color-strip-hd">'+
-          '<h3>👕 五行顏色＆生活穿搭速配（'+d.name+'行＝'+esc(o.mainName)+'）</h3>'+
-          '<button type="button" class="next-btn" data-go-pane="pane-outfit">🎨 看全身穿搭視覺圖</button>'+
+          '<h3>👕 五行顏色＆生活穿搭速配（'+d.name+'行＝'+esc(o.mainName)+'｜生肖：'+ZODIACS.filter(function(z){return z.el===k;}).map(function(z){return z.ico+z.name;}).join("、")+'）</h3>'+
+          '<button type="button" class="next-btn" data-go-pane="pane-outfit">🐾 看生肖弱點＆穿搭圖</button>'+
         '</div>'+
         '<div class="swatch-row">'+o.swatches.map(function(sw){
           return '<span class="swatch-pill"><span class="swatch-dot" style="background:'+sw.c+'"></span>'+esc(sw.n)+'</span>';
@@ -1334,6 +1408,45 @@ function renderOutfitGrid(){
   }).join("");
 }
 
+function renderZodiac(){
+  zodiacPills.innerHTML = ZODIACS.map(function(z){
+    return '<button type="button" class="z-btn '+z.el+(z.id===activeZodiac?' on':'')+'" data-zodiac="'+z.id+'">'+
+      '<span>'+z.ico+' '+z.name+'</span><span class="z-el">'+DATA[z.el].name+'</span>'+
+    '</button>';
+  }).join("");
+  var z = ZODIACS.filter(function(item){ return item.id === activeZodiac; })[0] || ZODIACS[0];
+  var d = DATA[z.el];
+  var o = OUTFIT[z.el];
+  var feedO = OUTFIT[d.feedFrom];
+  zodiacDetail.innerHTML =
+    '<div class="z-card">'+
+      '<div class="z-card-top">'+
+        '<div class="z-card-title">'+z.ico+' 屬'+z.name+'（'+z.zhi+'） <span class="z-tag '+z.el+'">本命屬'+d.name+'・'+d.zang+d.fu+'</span></div>'+
+        '<div class="swatch-row">'+
+          o.swatches.slice(0,3).map(function(s){return '<span class="swatch-pill"><span class="swatch-dot" style="background:'+s.c+'"></span>本命：'+esc(s.n)+'</span>';}).join("")+
+          feedO.swatches.slice(0,2).map(function(s){return '<span class="swatch-pill"><span class="swatch-dot" style="background:'+s.c+'"></span>補弱：'+esc(s.n)+'</span>';}).join("")+
+        '</div>'+
+      '</div>'+
+      '<div class="z-grid2">'+
+        '<div class="z-sub weak">'+
+          '<h4>🩺 屬'+z.name+'容易哪邊較弱？</h4>'+
+          '<p><b>主顧部位（'+d.name+'行）：</b>'+esc(z.weakMain)+'</p>'+
+          '<p><b>連動小心：</b>'+esc(z.weakLink)+'</p>'+
+        '</div>'+
+        '<div class="z-sub wear">'+
+          '<h4>👕 屬'+z.name+'日常屬色穿搭公式</h4>'+
+          '<p><b>怎麼配最好看：</b>'+esc(z.wearFormula)+'</p>'+
+          '<p><b>生活小提醒：</b>'+esc(z.tip)+'</p>'+
+        '</div>'+
+      '</div>'+
+      '<div class="z-actions">'+
+        '<button type="button" class="next-btn" data-z-try="self">✨ 下方視覺圖試穿：屬'+z.name+'本命色（'+esc(o.mainName)+'）</button>'+
+        '<button type="button" class="next-btn" data-z-try="feed">💧 下方視覺圖試穿：補弱滋養色（'+d.feedRule.split("：")[0]+'・'+esc(feedO.mainName)+'）</button>'+
+        '<button type="button" class="next-btn" data-z-try="cure">🛡️ 下方視覺圖試穿：情緒降溫色（'+d.cureRule.split("：")[0]+'）</button>'+
+      '</div>'+
+    '</div>';
+}
+
 function renderColorQuick(){
   colorQuick.innerHTML = COLOR_QUICK.map(function(item){
     var elName = DATA[item.k].name;
@@ -1472,7 +1585,13 @@ function selectKey(k, opts){
   if(!DATA[k]) return;
   activeKey = k;
   if(!opts || !opts.keepInput) qInput.value = "";
+  var curZ = ZODIACS.filter(function(z){ return z.id === activeZodiac; })[0];
+  if(!curZ || curZ.el !== k){
+    var firstZ = ZODIACS.filter(function(z){ return z.el === k; })[0];
+    if(firstZ) activeZodiac = firstZ.id;
+  }
   reliefArea.innerHTML = reliefCardHtml(k, "");
+  renderZodiac();
   renderOutfitStage();
   updateVisuals([k]);
   if(opts && opts.scrollTop) reliefArea.scrollIntoView({ behavior:"smooth", block:"nearest" });
@@ -1493,12 +1612,30 @@ function runSearch(){
     return;
   }
   activeKey = hits[0];
+  var zHit = ZODIACS.filter(function(z){ return q.indexOf(z.name) >= 0; })[0];
+  if(zHit) activeZodiac = zHit.id;
   reliefArea.innerHTML = hits.map(function(k){ return reliefCardHtml(k, "符合「"+q+"」"); }).join("");
+  renderZodiac();
   renderOutfitStage();
   updateVisuals(hits);
 }
 
 document.addEventListener("click", function(e){
+  var zb = e.target.closest("[data-zodiac]");
+  if(zb){
+    activeZodiac = zb.getAttribute("data-zodiac");
+    var zObj = ZODIACS.filter(function(z){ return z.id === activeZodiac; })[0];
+    if(zObj){ outfitMode = "self"; selectKey(zObj.el, { keepInput:true }); }
+    return;
+  }
+  var zt = e.target.closest("[data-z-try]");
+  if(zt){
+    outfitMode = zt.getAttribute("data-z-try");
+    renderOutfitStage();
+    var st2 = document.getElementById("outfitStage");
+    if(st2) st2.scrollIntoView({ behavior:"smooth", block:"nearest" });
+    return;
+  }
   var om = e.target.closest("[data-omode]");
   if(om){ outfitMode = om.getAttribute("data-omode"); renderOutfitStage(); return; }
   var gp = e.target.closest("[data-go-pane]");
@@ -1514,6 +1651,7 @@ document.addEventListener("click", function(e){
     var k = pick.getAttribute("data-pick");
     var jumpOutfit = pick.getAttribute("data-jump-outfit") === "1";
     var inOutfit = !!pick.closest("#pane-outfit");
+    if(inOutfit) outfitMode = "self";
     var scrollUp = !inOutfit && !!(pick.closest("#pane-why") || pick.closest("#pane-remedy") || pick.closest("#pane-table") || pick.closest("#humanSvg") || pick.closest("#starSvg"));
     selectKey(k, { scrollTop: scrollUp });
     if(jumpOutfit || inOutfit){
@@ -1567,7 +1705,7 @@ renderEmoGrid();
 renderOutfitGrid();
 renderColorQuick();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=7").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=8").catch(function(){}); }
 })();
 </script>
 </body>
