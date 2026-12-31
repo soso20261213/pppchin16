@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v22">
-<link rel="manifest" href="manifest.webmanifest?v=22">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=22">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=22">
+<meta name="app-version" content="v23">
+<link rel="manifest" href="manifest.webmanifest?v=23">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=23">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=23">
 <title>五行部位・喜用神資料庫・生肖太歲坐向穿搭</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -700,9 +700,9 @@ body{
   <header class="hero">
     <div class="hero-left">
       <button type="button" class="mob-menu-btn" id="btnMobMenu" aria-label="開啟左側分類選單" aria-expanded="false" aria-controls="sideNav">☰</button>
-      <img class="hero-ic" src="icon-192.png?v=22" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=23" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v22</span></h1>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v23</span></h1>
         <p class="hero-sub" id="heroSub">左側切換分類：情緒消解・喜用神資料庫・生肖弱點與流年太歲提示・穿搭圖</p>
       </div>
     </div>
@@ -1126,7 +1126,7 @@ body{
     </main>
   </div>
 
-  <footer class="foot">五行部位 v22｜傳統五行相生相剋、五行根本喜用神、流年太歲、12 生肖易弱部位、坐向與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v23｜傳統五行相生相剋、五行根本喜用神、流年太歲、12 生肖易弱部位、坐向與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 坐向判斷白話圖解彈窗（房向／書桌／床位一次搞懂） -->
@@ -1898,13 +1898,13 @@ function calcBaziProfile(inp){
   if(strong === true){
     sc[childW].fuyi = 3 * scale; sc[wealthW].fuyi = 2.8 * scale; sc[officerW].fuyi = 2.2 * scale;
     sc[selfW].fuyi = -3 * scale; sc[motherW].fuyi = -2.8 * scale;
-    reasons.push("【五行扶抑・強者宜洩剋】日主「"+GAN[dayP.g]+dayWx+"」"+strength+"（同類"+selfW+"＋母行"+motherW+"共佔 "+Math.round(ratio*100)+"%），力量已足，依五行根本宜用「"+childW+"（我生洩秀）、"+wealthW+"（我剋耗力）、"+officerW+"（剋我節制）」讓氣流通，忌再補"+selfW+"、"+motherW+"。");
+    reasons.push("【1. 日主扶抑（強弱為先）】日主「"+GAN[dayP.g]+dayWx+"」"+strength+"（同類"+selfW+"＋母行"+motherW+"共佔 "+Math.round(ratio*100)+"%），力量已足，依五行根本宜用「"+childW+"（我生洩秀）、"+wealthW+"（我剋耗力）、"+officerW+"（剋我節制）」讓氣流通，忌再補"+selfW+"、"+motherW+"。");
   }else if(strong === false){
     sc[motherW].fuyi = 3.2 * scale; sc[selfW].fuyi = 2.8 * scale;
     sc[childW].fuyi = -2 * scale; sc[wealthW].fuyi = -2.6 * scale; sc[officerW].fuyi = -3 * scale;
-    reasons.push("【五行扶抑・弱者宜生扶】日主「"+GAN[dayP.g]+dayWx+"」"+strength+"（同類"+selfW+"＋母行"+motherW+"只佔 "+Math.round(ratio*100)+"%），底氣偏弱，依中醫與五行根本「虛則補其母」優先補「"+motherW+"（生我母行）」與「"+selfW+"（同類助身）」，減少"+officerW+"、"+wealthW+"、"+childW+"耗損。");
+    reasons.push("【1. 日主扶抑（強弱為先）】日主「"+GAN[dayP.g]+dayWx+"」"+strength+"（同類"+selfW+"＋母行"+motherW+"只佔 "+Math.round(ratio*100)+"%），底氣偏弱，依五行根本「虛則補其母」優先補「"+motherW+"（生我母行）」與「"+selfW+"（同類助身）」，減少"+officerW+"、"+wealthW+"、"+childW+"耗損。");
   }else{
-    reasons.push("【五行扶抑・中和求流通】日主「"+GAN[dayP.g]+dayWx+"」中和（幫身佔 "+Math.round(ratio*100)+"%），強弱接近平衡，以補偏缺、抑過旺讓五行順暢流通為主。");
+    reasons.push("【1. 日主扶抑（強弱為先）】日主「"+GAN[dayP.g]+dayWx+"」中和（幫身佔 "+Math.round(ratio*100)+"%），強弱接近平衡，以補偏缺、抑過旺讓五行順暢流通為主。");
   }
 
   /* 2. 五行偏旺／偏缺補偏救弊 ＋ 相生通關 */
@@ -1919,7 +1919,7 @@ function calcBaziProfile(inp){
     balNotes.push("「"+ow+"」偏旺（"+Math.round(share[ow]*100)+"%），宜用"+xieW+"順洩或"+keW+"適度制衡，忌再加重"+ow);
   });
   lackWx.forEach(function(lw){
-    if(sc[lw].fuyi >= 0){ sc[lw].balance += 1.6; balNotes.push("「"+lw+"」偏弱／缺（"+Math.round(share[lw]*100)+"%），且不背離扶抑方向，優先補齊"); }
+    if(sc[lw].fuyi >= 0){ sc[lw].balance += 1.6; balNotes.push("「"+lw+"」偏弱／缺（"+Math.round(share[lw]*100)+"%），且合乎扶抑方向，優先補齊"); }
     else { sc[lw].balance += 0.4; }
   });
   /* 兩行交戰取通關（例：火旺剋金，取土火生土、土生金） */
@@ -1929,8 +1929,9 @@ function calcBaziProfile(inp){
       balNotes.push(p[0]+"與"+p[1]+"皆旺相戰，取「"+p[2]+"」居中通關（"+p[0]+"生"+p[2]+"、"+p[2]+"生"+p[1]+"）");
     }
   });
-  if(balNotes.length) reasons.push("【五行補偏與通關】" + balNotes.join("；") + "。");
-  else reasons.push("【五行分布】五氣分布相對均勻，無單一行極端偏旺，直接依日主扶抑方向調養即可。");
+  if(balNotes.length) reasons.push("【2. 補偏救弊與通關】" + balNotes.join("；") + "。");
+  else reasons.push("【2. 補偏救弊與通關】五氣分布相對均勻，無單一行極端偏旺，直接依日主扶抑方向調養即可。");
+  reasons.push("【原則提醒】五行偏缺不等於一定是喜用神，仍以全局平衡（扶抑）為優先。");
 
   WX.forEach(function(w){ sc[w].total = Math.round((sc[w].fuyi + sc[w].balance) * 10) / 10; });
   var sorted = WX.slice().sort(function(a, b){ return sc[b].total - sc[a].total || sc[b].fuyi - sc[a].fuyi || share[a] - share[b]; });
@@ -2142,9 +2143,13 @@ function renderOutfitStage(){
       '</div>'+
       '<div class="outfit-panel">'+
         '<div class="outfit-mode-bar" role="group" aria-label="穿搭情境切換">'+
-          '<button type="button" class="outfit-mode-btn'+(outfitMode==="self"?" on":"")+'" data-omode="self">✨ 補'+d.name+'氣（穿'+o.el+'色）</button>'+
-          '<button type="button" class="outfit-mode-btn'+(outfitMode==="cure"?" on":"")+'" data-omode="cure">🛡️ 情緒降溫（'+d.cureRule.split("：")[0]+'・穿'+cureO.el+'色）</button>'+
-          '<button type="button" class="outfit-mode-btn'+(outfitMode==="feed"?" on":"")+'" data-omode="feed">💧 日常補養（'+d.feedRule.split("：")[0]+'・穿'+feedO.el+'色）</button>'+
+          '<button type="button" class="outfit-mode-btn'+(outfitMode==="self"?" on":"")+'" data-omode="self">🌟 日常主色：補'+d.name+'氣（長期）</button>'+
+          '<button type="button" class="outfit-mode-btn'+(outfitMode==="cure"?" on":"")+'" data-omode="cure">🛡️ 情緒降溫色（短期・'+d.cureRule.split("：")[0]+'）</button>'+
+          '<button type="button" class="outfit-mode-btn'+(outfitMode==="feed"?" on":"")+'" data-omode="feed">💧 母行滋養色（'+d.feedRule.split("：")[0]+'）</button>'+
+        '</div>'+
+        '<div style="font-size:.82em;line-height:1.5;padding:7px 10px;border-radius:10px;background:#fff;border:1px dashed #d8ccb8;color:#4a4035">'+
+          '<b>🌟 日常主色（長期）：</b>'+(activeCalc?'已帶入「'+esc(activeCalc.safeName)+'」，平時優先穿喜用神<b>「'+esc(activeCalc.xiFirst)+'行（'+esc(OUTFIT[WX_TO_KEY[activeCalc.xiFirst]].mainName)+'）」</b>。':'平時優先穿個人喜用神五行色。')+'　'+
+          '<b>🛡️ 情緒降溫色（短期）：</b>僅在當下生氣、亢奮、焦慮等情緒過旺時臨時穿相剋色中和，平復後仍回到喜用色。'+
         '</div>'+
         '<h3 class="outfit-title">'+esc(m.label)+'</h3>'+
         '<p class="outfit-desc">'+esc(m.desc)+'</p>'+
@@ -2198,6 +2203,9 @@ function renderZodiac(){
         '</div>'+
       '</div>'+
       taiSuiBoxHtml(z.id, null)+
+      '<div style="font-size:.83em;line-height:1.5;padding:8px 11px;border-radius:10px;background:#faf6ee;border:1px solid #e2d6c1;color:#4d4338">'+
+        '💡 <b>主從定位提醒：</b>生肖五行僅看出生年地支（1/12 資訊），屬於體質與氣場的輔助參考；若已算過喜用神，日常穿搭、飲食與坐向一律以<b>喜用神五行為主、生肖為輔</b>。'+
+      '</div>'+
       '<div class="z-grid2">'+
         '<div class="z-sub weak">'+
           '<h4>🩺 屬'+z.name+'容易哪邊較弱？</h4>'+
@@ -2299,16 +2307,18 @@ function renderXyResult(){
         '</div>'+
         '<div class="xy-summary">'+
           '<b>結論先看：</b>你的喜用神為 <b>'+esc(c.xiWx.map(function(w,i){return i===0?w+"（首選★）":w;}).join("、"))+'</b>'+(c.jiWx.length?'，平時少碰過多 <b>'+esc(c.jiWx.join("、"))+'</b>':'')+'。以下已幫你把「喜用神＋五行強弱＋生肖＋流年太歲」整合成 6 大生活建議：'+
+          '<div style="margin-top:6px;padding-top:6px;border-top:1px dashed #9fc5b0;font-size:.86em;color:#2c5243">※ <b>簡化估算說明：</b>本系統採「節氣四柱＋五行比例＋日主扶抑＋通關」簡化估算，未涵蓋從格、專旺格、地支刑沖合害與大運流年，僅供日常養生與穿搭參考。</div>'+
         '</div>'+
         taiSuiBoxHtml(c.zodiacId, c)+
         '<div class="advice-grid">'+
           '<div class="adv-card">'+
-            '<h4>👕 1. 喜用屬色＆日常穿搭（最優先）</h4>'+
+            '<h4>👕 1. 喜用屬色＆日常穿搭（長期 vs 短期分流）</h4>'+
             '<div class="swatch-row">'+
               xiOut.swatches.slice(0,3).map(function(s){return '<span class="swatch-pill"><span class="swatch-dot" style="background:'+s.c+'"></span>首選'+c.xiFirst+'：'+esc(s.n)+'</span>';}).join("")+
               secXiSwatches.map(function(s){return '<span class="swatch-pill"><span class="swatch-dot" style="background:'+s.c+'"></span>次選'+c.xiWx[1]+'：'+esc(s.n)+'</span>';}).join("")+
             '</div>'+
-            '<p>日常主色優先穿<b>「'+c.xiFirst+'行：'+esc(xiOut.mainName)+'」</b>。'+(jiNames?'忌神色（'+esc(jiNames)+'）建議當小面積點綴就好，避免整身同色。':'')+'</p>'+
+            '<p><b>🌟 日常主色（長期）：</b>優先穿喜用神<b>「'+c.xiFirst+'行：'+esc(xiOut.mainName)+'」</b>。'+(jiNames?'忌神色（'+esc(jiNames)+'）僅作小面積點綴，避免整身同色。':'')+'</p>'+
+            '<p><b>🛡️ 情緒降溫色（短期）：</b>僅在當下生氣、亢奮、焦慮等情緒過旺時，臨時用「相剋五行色」中和降躁，平復後仍回到喜用色。</p>'+
             '<div class="z-actions"><button type="button" class="next-btn" data-apply-xi="outfit">👕 帶入下方全身穿搭視覺圖試穿</button></div>'+
           '</div>'+
           '<div class="adv-card">'+
@@ -2420,29 +2430,34 @@ function renderPairResult(){
   document.querySelectorAll("#pairA [data-pa]").forEach(function(btn){ btn.classList.toggle("on", btn.getAttribute("data-pa") === pairA); });
   document.querySelectorAll("#pairB [data-pb]").forEach(function(btn){ btn.classList.toggle("on", btn.getAttribute("data-pb") === pairB); });
   if(pairA === pairB){
+    var childObj = DATA[a.feedTo];
     pairResult.innerHTML = '<div class="pair-res">'+
       '<div>'+a.whyShengSvg+'</div>'+
       '<div>'+
-        '<div class="pair-res-hd"><span class="pair-badge same">同五行・比和</span><span class="pair-res-title">'+a.name+' 配 '+b.name+'（同氣相求）</span></div>'+
-        '<p class="pair-res-txt">兩邊都屬「<b>'+a.name+'（'+a.zang+'・'+a.zhi+'）</b>」，氣場相同容易共鳴，也要避免過旺失衡；可搭配<b>'+esc(a.cureFromLbl)+'</b>來平衡，或用<b>'+esc(a.feedFromLbl)+'</b>來滋養。</p>'+
+        '<div class="pair-res-hd"><span class="pair-badge same">同五行・比和</span><span class="pair-res-title">'+a.name+' 配 '+b.name+'（同氣相求・力量疊加）</span></div>'+
+        '<p class="pair-res-txt">兩邊都屬「<b>'+a.name+'（'+a.zang+'・'+a.zhi+'）</b>」，氣場相同最易共鳴。若原本偏弱可互相幫扶壯大；但<b>若已經過旺則容易固執卡住</b>，此時宜用「<b>洩秀</b>」順勢疏通（'+a.name+'生'+childObj.name+'，用'+childObj.name+'洩出多餘能量），或用「<b>剋我</b>」適度節制（'+esc(a.cureFromLbl)+'）。</p>'+
       '</div></div>';
     return;
   }
-  var kind = "", target = null, dir = "";
-  if(a.feedTo === pairB){ kind = "sheng"; target = b; dir = a.name+" 生 "+b.name; }
-  else if(b.feedTo === pairA){ kind = "sheng"; target = a; dir = b.name+" 生 "+a.name; }
-  else if(a.cureTo === pairB){ kind = "ke"; target = b; dir = a.name+" 剋 "+b.name; }
-  else if(b.cureTo === pairA){ kind = "ke"; target = a; dir = b.name+" 剋 "+a.name; }
+  var kind = "", target = null, src = null, dir = "";
+  if(a.feedTo === pairB){ kind = "sheng"; src = a; target = b; dir = a.name+" 生 "+b.name; }
+  else if(b.feedTo === pairA){ kind = "sheng"; src = b; target = a; dir = b.name+" 生 "+a.name; }
+  else if(a.cureTo === pairB){ kind = "ke"; src = a; target = b; dir = a.name+" 剋 "+b.name; }
+  else if(b.cureTo === pairA){ kind = "ke"; src = b; target = a; dir = b.name+" 剋 "+a.name; }
   var isKe = kind === "ke";
   var svg = isKe ? target.whyKeSvg : target.whyShengSvg;
   var title = isKe ? (dir + "（" + target.cureHead.split("（")[0] + "）") : (dir + "（" + target.feedHead.split("（")[0] + "）");
   var whyT = isKe ? target.whyKeTitle : target.whyShengTitle;
   var whyBody = isKe ? target.whyKeDetail : (target.whyShengShort + " " + target.feedDetail);
+  var extraLine = isKe
+    ? '<p class="pair-res-txt" style="font-size:.88em;color:#574b40"><b>🌱 相剋怎麼調和（通關）：</b>若兩行都偏旺互撞，可用「'+src.name+'生'+DATA[src.feedTo].name+'、'+DATA[src.feedTo].name+'生'+target.name+'」的居中五行「<b>'+DATA[src.feedTo].name+'</b>」來通關化解。</p>'
+    : '<p class="pair-res-txt" style="font-size:.88em;color:#1d4a3a"><b>🔄 反過來看（子洩母・洩秀／耗氣）：</b>「'+target.name+'」同時會順勢洩掉「'+src.name+'」的能量——當'+src.name+'過旺時，用'+target.name+'能<b>洩秀疏通</b>轉成活力；但若'+src.name+'本身已偏弱，'+target.name+'太旺反而會<b>耗氣疲累</b>，須先把母行'+src.name+'養足。</p>';
   pairResult.innerHTML = '<div class="pair-res '+(isKe?'is-ke':'is-sheng')+'">'+
     '<div>'+svg+'</div>'+
     '<div>'+
-      '<div class="pair-res-hd"><span class="pair-badge '+(isKe?'ke':'sheng')+'">'+(isKe?'相剋・情緒對治':'相生・母子滋養')+'</span><span class="pair-res-title">'+esc(title)+'</span></div>'+
+      '<div class="pair-res-hd"><span class="pair-badge '+(isKe?'ke':'sheng')+'">'+(isKe?'相剋・制衡對治':'相生・母生子／子洩母')+'</span><span class="pair-res-title">'+esc(title)+'</span></div>'+
       '<p class="pair-res-txt"><b>'+esc(whyT)+'</b> '+esc(whyBody)+'</p>'+
+      extraLine+
       '<div class="next-btns" style="margin-top:8px"><button type="button" class="next-btn" data-pick="'+target.key+'" data-go-mood="1">💡 帶入「'+target.name+'（'+target.zang+'）」看怎麼消解</button></div>'+
     '</div></div>';
 }
@@ -2546,7 +2561,7 @@ document.addEventListener("click", function(e){
   if(e.target.closest("#btnPrintXy")){ window.print(); return; }
   if(e.target.closest("#pbWearXi") && activeCalc){
     outfitMode = "self";
-    selectKey(WX_TO_KEY[activeCalc.xiFirst], { keepInput:true });
+    selectKey(WX_TO_KEY[activeCalc.xiFirst], { keepInput:true, keepZodiac:true });
     switchPane("pane-outfit", true);
     return;
   }
@@ -2593,10 +2608,10 @@ document.addEventListener("click", function(e){
     var act = ap.getAttribute("data-apply-xi");
     if(act === "outfit"){
       outfitMode = "self";
-      selectKey(WX_TO_KEY[activeCalc.xiFirst], { keepInput:true });
+      selectKey(WX_TO_KEY[activeCalc.xiFirst], { keepInput:true, keepZodiac:true });
       switchPane("pane-outfit", true);
     }else if(act === "body"){
-      selectKey(WX_TO_KEY[activeCalc.lowWx], { keepInput:true });
+      selectKey(WX_TO_KEY[activeCalc.lowWx], { keepInput:true, keepZodiac:true });
       switchPane("pane-visual", true);
     }
     return;
@@ -2712,7 +2727,7 @@ document.getElementById("btnSaveXy").addEventListener("click", function(){
   applyProfileCalc(res, profiles.length - 1);
 });
 document.getElementById("btnExportDb").addEventListener("click", function(){
-  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v22", profiles:profiles }, null, 2)], { type:"application/json" });
+  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v23", profiles:profiles }, null, 2)], { type:"application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "五行部位_12人喜用神資料庫.json";
@@ -2996,7 +3011,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v22｜傳統五行相生相剋、五行根本喜用神、流年太歲、坐向與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v23｜傳統五行相生相剋、五行根本喜用神、流年太歲、坐向與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
@@ -3137,7 +3152,7 @@ renderSlotGrid();
 renderXyResult();
 renderProfBanner();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=22").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=23").catch(function(){}); }
 })();
 </script>
 </body>
