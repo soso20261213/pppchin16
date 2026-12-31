@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v14">
-<link rel="manifest" href="manifest.webmanifest?v=14">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=14">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=14">
+<meta name="app-version" content="v15">
+<link rel="manifest" href="manifest.webmanifest?v=15">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=15">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=15">
 <title>五行部位・喜用神資料庫・生肖太歲穿搭與情緒消解</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -467,7 +467,7 @@ body{
   font:inherit;font-size:.86em;font-weight:900;cursor:pointer;transition:all .14s;
 }
 .z-btn-top{display:flex;align-items:center;gap:4px}
-.z-ts-mini{font-size:.68em;font-weight:900;padding:1px 6px;border-radius:999px;background:#fdecea;color:#a62429;border:1px solid #ecc0bc;line-height:1.25;white-space:nowrap}
+.z-ts-mini{font-size:.65em;font-weight:900;padding:1px 4px;border-radius:999px;background:#fdecea;color:#a62429;border:1px solid #ecc0bc;line-height:1.25;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .ts-box{
   border-radius:12px;padding:10px 13px;font-size:.88em;line-height:1.58;
   display:flex;flex-direction:column;gap:5px;
@@ -656,10 +656,10 @@ body{
 <div class="wrap">
   <header class="hero">
     <div class="hero-left">
-      <img class="hero-ic" src="icon-192.png?v=14" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=15" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v14</span></h1>
-        <p class="hero-sub">左側切換分類：情緒消解・喜用神資料庫・生肖弱點與 2026／2027 太歲提示・穿搭圖</p>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v15</span></h1>
+        <p class="hero-sub" id="heroSub">左側切換分類：情緒消解・喜用神資料庫・生肖弱點與流年太歲提示・穿搭圖</p>
       </div>
     </div>
     <div class="hero-actions" style="display:flex;gap:7px;flex-wrap:wrap">
@@ -984,9 +984,9 @@ body{
   <!-- 頁籤 3：生肖弱點＆五行顏色生活穿搭視覺圖 -->
   <section class="card tab-pane" id="pane-outfit" aria-label="生肖弱點與五行顏色生活穿搭視覺圖">
     <div class="card-hd">
-      <h2>🐾 12 生肖五行：容易哪裡較弱？＋2026丙午／2027丁未太歲＋屬色穿搭</h2>
+      <h2 id="zodiacSecTitle">🐾 12 生肖五行：容易哪裡較弱？＋流年太歲＋屬色穿搭</h2>
     </div>
-    <p class="hint">點一下你的生肖，馬上看出「易弱身體部位」、「<b>2026 丙午馬年＆2027 丁未羊年</b>是否有犯太歲／沖太歲／刑破害提示」，以及日常屬色穿搭公式！</p>
+    <p class="hint" id="zodiacSecHint">點一下你的生肖，馬上看出「易弱身體部位」、「當年度流年太歲提示（每年 1/1 自動隱藏過期年份、7/1 自動預告明年度太歲）」，以及日常屬色穿搭公式！</p>
     <div class="zodiac-box">
       <div class="zodiac-pills" id="zodiacPills" role="tablist" aria-label="選擇十二生肖"></div>
       <div id="zodiacDetail" aria-live="polite"></div>
@@ -1081,7 +1081,7 @@ body{
     </main>
   </div>
 
-  <footer class="foot">五行部位 v14｜傳統五行相生相剋、八字喜用神、2026丙午／2027丁未太歲提示、12 生肖易弱部位與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v15｜傳統五行相生相剋、八字喜用神、流年太歲自動提示、12 生肖易弱部位與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 長圖檔預覽與下載／列印 PDF 視窗 -->
@@ -1490,24 +1490,76 @@ var ZODIACS = [
   { id:"pig",   ico:"🐷", name:"豬", zhi:"亥水", el:"water", weakMain:"腎氣元氣、下肢水腫、腰痠畏冷、耳鳴與容易嗜睡", weakLink:"水旺易剋火 → 天冷時手腳冰涼、循環偏慢易倦怠", wearFormula:"本命屬水（藏青／霧霾藍／炭黑）＋金生水（純白／銀飾）：白T配藏青寬褲＋銀飾清爽最補水氣。", tip:"泡腳暖腰最加分；緊張沒底氣時換穿奶茶／卡其大地色（土）立刻穩住。" }
 ];
 
-var TAISUI = {
-  horse:  { y26:{ type:"值太歲＋刑太歲（本命年・午午自刑）", short:"26值刑", tip:"2026 丙午本命年兼自刑，情緒與決策別急躁，大事多緩一步、可安太歲求心安。" }, y27:null },
-  rat:    { y26:{ type:"沖太歲（子午正沖）", short:"26沖", tip:"2026 丙午年正沖太歲，易有工作／居所變動或奔波，注意交通與作息安全，宜主動規劃換新。" },
-            y27:{ type:"害太歲（子未相害）", short:"27害", tip:"2027 丁未年害太歲，留意人際誤會、合作溝通留白紙黑字、少捲入是非。" } },
-  ox:     { y26:{ type:"害太歲（丑午相害）", short:"26害", tip:"2026 丙午年害太歲，注意溝通細節與腸胃睡眠，避免過度操心他人事。" },
-            y27:{ type:"沖太歲＋刑太歲（丑未正沖兼三刑）", short:"27沖刑", tip:"2027 丁未年沖刑太歲，留意變動與人際摩擦，凡事穩紮穩打、重大投資保守為宜。" } },
-  rabbit: { y26:{ type:"破太歲（卯午相破）", short:"26破", tip:"2026 丙午年破太歲，留意財物細節、合約條款與情緒波動，避免衝動消費或口角。" }, y27:null },
-  goat:   { y26:null,
-            y27:{ type:"值太歲（本命年・犯太歲）", short:"27值", tip:"2027 丁未本命年，易感壓力與轉折，保持作息規律、可安太歲並多用喜用色穩運。" } },
-  dog:    { y26:null,
-            y27:{ type:"破太歲＋刑太歲（未戌相破兼三刑）", short:"27破刑", tip:"2027 丁未年破刑太歲，防口舌與計畫臨時變動，凡事留備案、少與人硬碰硬。" } }
-};
-function getTaiSui(zid){
-  var t = TAISUI[zid] || { y26:null, y27:null };
-  var shorts = [];
-  if(t.y26) shorts.push(t.y26.short);
-  if(t.y27) shorts.push(t.y27.short);
-  return { y26:t.y26, y27:t.y27, has:!!(t.y26 || t.y27), shortText:shorts.join("・") };
+/* ============ 流年太歲自動引擎（過期年份 1/1 自動隱藏；每年 7/1 自動露出下一年太歲） ============ */
+var HAI_MAP = {0:7, 7:0, 1:6, 6:1, 2:5, 5:2, 3:4, 4:3, 8:11, 11:8, 9:10, 10:9};
+var PO_MAP  = {0:9, 9:0, 3:6, 6:3, 4:1, 1:4, 7:10, 10:7, 2:11, 11:2, 5:8, 8:5};
+var XING_MAP = {0:[3], 3:[0], 2:[5,8], 5:[2,8], 8:[2,5], 1:[7,10], 7:[1,10], 10:[1,7]};
+var SELF_XING = [4, 6, 9, 11];
+var SHENGXIAO_ARR = ["鼠","牛","虎","兔","龍","蛇","馬","羊","猴","雞","狗","豬"];
+var ZID_TO_ZHI = { rat:0, ox:1, tiger:2, rabbit:3, dragon:4, snake:5, horse:6, goat:7, monkey:8, rooster:9, dog:10, pig:11 };
+
+function yearGzInfo(year){
+  var idx = ((year - 4) % 60 + 60) % 60;
+  var g = idx % 10, z = idx % 12;
+  var gan = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"][g];
+  var zhi = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"][z];
+  var gWx = ["木","木","火","火","土","土","金","金","水","水"][g];
+  var zWx = ["水","土","木","木","土","火","火","土","金","金","土","水"][z];
+  var wxLbl = gWx === zWx ? (gWx + "旺") : (gWx + zWx);
+  return { year:year, shortY:String(year).slice(-2), g:g, z:z, gz:gan + zhi, sx:SHENGXIAO_ARR[z], gWx:gWx, zWx:zWx, wxLbl:wxLbl };
+}
+function getActiveTaiSuiYears(refDate){
+  var now = refDate || new Date();
+  var y = now.getFullYear(), m = now.getMonth() + 1;
+  var ys = [yearGzInfo(y)];
+  if(m >= 7) ys.push(yearGzInfo(y + 1)); /* 每年 7/1 起自動露出明年太歲；1/1 起舊年自然不顯示 */
+  return ys;
+}
+function calcYearTaiSui(yInfo, zid){
+  var pz = ZID_TO_ZHI[zid];
+  if(pz === undefined) return null;
+  var yz = yInfo.z;
+  var isZhi = pz === yz;
+  var isChong = ((pz + 6) % 12) === yz;
+  var isHai = HAI_MAP[yz] === pz;
+  var isPo = PO_MAP[yz] === pz;
+  var isSelfXing = isZhi && SELF_XING.indexOf(yz) >= 0;
+  var isXing = isSelfXing || ((XING_MAP[yz] || []).indexOf(pz) >= 0);
+  if(!isZhi && !isChong && !isHai && !isPo && !isXing) return null;
+  var types = [], shorts = [], tips = [];
+  if(isZhi){ types.push("值太歲"); shorts.push("值"); tips.push("本命年易感壓力與轉折，大事多緩一步、可安太歲求心安"); }
+  if(isChong){ types.push("沖太歲"); shorts.push("沖"); tips.push("正沖易有工作／居所變動或奔波，注意交通安全、宜主動規劃換新"); }
+  if(isPo){ types.push("破太歲"); shorts.push("破"); tips.push("留意財物細節、合約條款與計畫臨時變動，凡事留備案"); }
+  if(isHai){ types.push("害太歲"); shorts.push("害"); tips.push("防人際誤會與口舌是非，重要溝通留白紙黑字、少操心他人事"); }
+  if(isXing){ types.push("刑太歲"); shorts.push("刑"); if(!isZhi && !isChong && !isPo) tips.push("留意情緒緊繃與人際摩擦，凡事穩紮穩打、少硬碰硬"); }
+  var relNote = isSelfXing ? "本命年・" + ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"][yz] + ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"][yz] + "自刑"
+    : (isZhi ? "本命年・犯太歲"
+    : (isChong ? (isXing ? "正沖兼三刑" : "正沖")
+    : (isPo ? (isXing ? "相破兼三刑" : "相破")
+    : (isHai ? "相害" : "相刑"))));
+  return {
+    year: yInfo.year, gz: yInfo.gz, wxLbl: yInfo.wxLbl,
+    type: types.join("＋") + "（" + relNote + "）",
+    short: yInfo.shortY + shorts.join(""),
+    tip: yInfo.year + " " + yInfo.gz + "年（" + yInfo.wxLbl + "）：" + tips.join("；") + "。"
+  };
+}
+function getTaiSui(zid, refDate){
+  var years = getActiveTaiSuiYears(refDate);
+  var hits = [];
+  years.forEach(function(yi, idx){
+    var h = calcYearTaiSui(yi, zid);
+    if(h){ h.isNext = idx > 0; hits.push(h); }
+  });
+  return {
+    years: years,
+    hits: hits,
+    has: hits.length > 0,
+    shortText: hits.map(function(h){ return h.short; }).join("・")
+  };
+}
+function taiSuiRangeLabel(years){
+  return years.map(function(yi){ return yi.year + " " + yi.gz + yi.sx + "年"; }).join("・");
 }
 function taiSuiBoxHtml(zid, calc){
   var ts = getTaiSui(zid);
@@ -1515,33 +1567,35 @@ function taiSuiBoxHtml(zid, calc){
   var zLbl = zObj ? ("屬" + zObj.name) : "";
   var wxNote = "";
   if(calc){
-    var n26 = calc.xiWx.indexOf("火") >= 0 ? "2026 丙午（火旺）正好契合你的喜用「火」，順勢行動有助力" : (calc.jiWx.indexOf("火") >= 0 ? "2026 丙午（火旺）逢忌神火，穿搭與作息多降燥穩神" : "2026 丙午（天干丙火・地支午火）流年偏熱");
-    var n27 = (calc.xiWx.indexOf("火") >= 0 || calc.xiWx.indexOf("土") >= 0) ? "2027 丁未（火土）帶喜用助力，穩步累積收穫佳" : ((calc.jiWx.indexOf("火") >= 0 || calc.jiWx.indexOf("土") >= 0) ? "2027 丁未（火土）忌神偏旺，少操煩並多補喜用色" : "2027 丁未（天干丁火・地支未土）流年溫燥");
-    wxNote = '<div style="font-size:.92em;color:#463d34;padding-top:2px"><b>流年五行呼應：</b>' + esc(n26) + "；" + esc(n27) + "。</div>";
+    var parts = ts.years.map(function(yi){
+      var hasXi = calc.xiWx.indexOf(yi.gWx) >= 0 || calc.xiWx.indexOf(yi.zWx) >= 0;
+      var hasJi = calc.jiWx.indexOf(yi.gWx) >= 0 || calc.jiWx.indexOf(yi.zWx) >= 0;
+      if(hasXi && !hasJi) return yi.year + " " + yi.gz + "（" + yi.wxLbl + "）帶喜用助力，順勢把握收穫佳";
+      if(hasJi && !hasXi) return yi.year + " " + yi.gz + "（" + yi.wxLbl + "）逢忌神偏旺，作息與穿搭多補喜用色平衡";
+      return yi.year + " " + yi.gz + "（" + yi.wxLbl + "）流年平穩，依喜用色日常調養即可";
+    });
+    wxNote = '<div style="font-size:.92em;color:#463d34;padding-top:2px"><b>流年五行呼應：</b>' + esc(parts.join("；")) + "。</div>";
   }
   if(!ts.has){
     return '<div class="ts-box ok">'+
-      '<div class="ts-row"><span class="ts-pill ok">✅ 流年平順</span><b>'+zLbl+'｜2026 丙午馬年・2027 丁未羊年皆無犯太歲</b></div>'+
+      '<div class="ts-row"><span class="ts-pill ok">✅ 流年平順</span><b>'+zLbl+'｜'+esc(taiSuiRangeLabel(ts.years))+'無犯太歲</b></div>'+
       wxNote+
     '</div>';
   }
   return '<div class="ts-box warn">'+
-    '<div class="ts-row"><b>🏮 '+zLbl+' 流年太歲提示（2026 丙午年／2027 丁未年）：</b>'+
-      (ts.y26 ? '<span class="ts-pill y26">2026 丙午：'+esc(ts.y26.type)+'</span>' : '')+
-      (ts.y27 ? '<span class="ts-pill y27">2027 丁未：'+esc(ts.y27.type)+'</span>' : '')+
+    '<div class="ts-row"><b>🏮 '+zLbl+' 流年太歲提示（'+esc(ts.years.map(function(y){return y.year+" "+y.gz;}).join("／"))+'）：</b>'+
+      ts.hits.map(function(h){
+        return '<span class="ts-pill '+(h.isNext?'y27':'y26')+'">'+h.year+' '+h.gz+'：'+esc(h.type)+'</span>';
+      }).join("")+
     '</div>'+
-    (ts.y26 ? '<div>• <b>2026 丙午年（火旺）：</b>'+esc(ts.y26.tip)+'</div>' : '')+
-    (ts.y27 ? '<div>• <b>2027 丁未年（火土）：</b>'+esc(ts.y27.tip)+'</div>' : '')+
+    ts.hits.map(function(h){ return '<div>• '+esc(h.tip)+'</div>'; }).join("")+
     wxNote+
   '</div>';
 }
 function taiSuiPlainText(zid){
   var ts = getTaiSui(zid);
-  if(!ts.has) return "2026 丙午馬年・2027 丁未羊年皆無犯太歲（流年平順）。";
-  var arr = [];
-  if(ts.y26) arr.push("2026 丙午年【" + ts.y26.type + "】：" + ts.y26.tip);
-  if(ts.y27) arr.push("2027 丁未年【" + ts.y27.type + "】：" + ts.y27.tip);
-  return arr.join("\n");
+  if(!ts.has) return taiSuiRangeLabel(ts.years) + "無犯太歲（流年平順）。";
+  return ts.hits.map(function(h){ return h.year + " " + h.gz + "年【" + h.type + "】：" + h.tip.split("：").slice(1).join("："); }).join("\n");
 }
 
 var COLOR_QUICK = [
@@ -2802,12 +2856,12 @@ function exportLongImage(){
           { t:"🧠 情緒調理與舒壓法（以情勝情）", b:"命盤中「"+c.highWx+"」較旺，壓力大時易偏向「"+highD.zhi+"」；專屬解法："+highD.cureHead+"（"+highD.cureRule.split("：")[0]+"）——"+highD.cureShort },
           { t:"🥗 飲食五味＆作息調養", b:xiLife.diet },
           { t:"🧭 幸運方位＆生活開運小物", b:xiLife.space + "\n隨身好物：" + xiLife.item },
-          { t:"🐾 生肖本命（"+zObj.ico+"屬"+zObj.name+"）＆ 2026丙午／2027丁未太歲", b:"生肖易弱部位："+zObj.weakMain+"。\n流年太歲："+taiSuiPlainText(zObj.id)+"\n穿搭順序：日常招好運以八字喜用神「"+c.xiFirst+"（"+focusOut.mainName+"）」優先，情緒急救則看當下情緒相剋平衡色。" }
+          { t:"🐾 生肖本命（"+zObj.ico+"屬"+zObj.name+"）＆ "+getActiveTaiSuiYears().map(function(y){return y.year+y.gz;}).join("／")+"太歲", b:"生肖易弱部位："+zObj.weakMain+"。\n流年太歲："+taiSuiPlainText(zObj.id)+"\n穿搭順序：日常招好運以八字喜用神「"+c.xiFirst+"（"+focusOut.mainName+"）」優先，情緒急救則看當下情緒相剋平衡色。" }
         ];
       }else{
         blocks = [
           { t:"🩺 為什麼會不舒服？" + d.hurtHead, b:d.hurtDesc + "\n常見症狀：" + d.hurtSyms.join("、") + "。\n日常滋養：" + d.feedHead + "（" + d.feedRule.split("：")[0] + "）——" + d.feedDetail },
-          { t:"🐾 對應生肖易弱部位（" + zObj.ico + "屬" + zObj.name + "・" + zObj.zhi + "）＆ 太歲提示", b:"主顧部位：" + zObj.weakMain + "。\n2026丙午／2027丁未太歲：" + taiSuiPlainText(zObj.id) + "\n專屬穿搭公式：" + zObj.wearFormula }
+          { t:"🐾 對應生肖易弱部位（" + zObj.ico + "屬" + zObj.name + "・" + zObj.zhi + "）＆ 太歲提示", b:"主顧部位：" + zObj.weakMain + "。\n流年太歲：" + taiSuiPlainText(zObj.id) + "\n專屬穿搭公式：" + zObj.wearFormula }
         ];
       }
 
@@ -2839,7 +2893,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v14｜傳統五行相生相剋、喜用神、2026丙午／2027丁未太歲與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v15｜傳統五行相生相剋、喜用神、流年太歲自動提示與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
@@ -2876,6 +2930,14 @@ document.getElementById("btnPrintLongImg").addEventListener("click", function(){
 });
 window.addEventListener("afterprint", function(){ document.body.classList.remove("printing-longimg"); });
 
+(function(){
+  var ys = getActiveTaiSuiYears();
+  var yrTxt = ys.map(function(y){ return y.year + y.gz; }).join("／");
+  var zTitle = document.getElementById("zodiacSecTitle");
+  if(zTitle) zTitle.textContent = "🐾 12 生肖五行：容易哪裡較弱？＋" + yrTxt + "太歲＋屬色穿搭";
+  var zHint = document.getElementById("zodiacSecHint");
+  if(zHint) zHint.innerHTML = "點一下你的生肖，馬上看出「易弱身體部位」、「<b>" + esc(taiSuiRangeLabel(ys)) + "</b>太歲提示（每年 1/1 自動隱藏過期年份、7/1 自動預告來年太歲）」，以及日常屬色穿搭公式！";
+})();
 loadProfiles();
 renderPairResult();
 renderWhyGrid();
@@ -2886,7 +2948,7 @@ renderSlotGrid();
 renderXyResult();
 renderProfBanner();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=14").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=15").catch(function(){}); }
 })();
 </script>
 </body>
