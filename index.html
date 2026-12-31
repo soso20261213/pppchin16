@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v10">
-<link rel="manifest" href="manifest.webmanifest?v=10">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=10">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=10">
+<meta name="app-version" content="v11">
+<link rel="manifest" href="manifest.webmanifest?v=11">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=11">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=11">
 <title>五行部位・喜用神資料庫・生肖穿搭與情緒消解</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +49,55 @@ body{
   padding:12px 12px max(36px,env(safe-area-inset-bottom));
 }
 @media(min-width:900px){body{font-size:18.5px;padding:20px 24px 56px}}
-.wrap{max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+
+/* Left Sidebar + Main Content Shell */
+.app-shell{
+  display:grid;grid-template-columns:248px minmax(0,1fr);gap:16px;align-items:start;
+}
+@media(max-width:960px){.app-shell{grid-template-columns:212px minmax(0,1fr);gap:12px}}
+@media(max-width:700px){.app-shell{grid-template-columns:1fr;gap:12px}}
+.side-nav{
+  position:sticky;top:14px;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:12px;box-shadow:0 6px 20px rgba(64,49,28,.06);
+  display:flex;flex-direction:column;gap:10px;
+}
+@media(max-width:700px){.side-nav{position:static;padding:10px}}
+.side-lbl{
+  font-size:.78em;font-weight:900;color:var(--mut);letter-spacing:.06em;
+  padding:0 6px;display:flex;align-items:center;justify-content:space-between;
+}
+.side-list{display:flex;flex-direction:column;gap:5px}
+@media(max-width:700px){
+  .side-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(155px,48%),1fr));gap:6px}
+}
+.side-btn{
+  width:100%;text-align:left;min-height:42px;padding:8px 11px;border-radius:12px;
+  border:1.5px solid transparent;background:#faf6ee;color:#3c332b;
+  font:inherit;font-size:.9em;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;gap:8px;transition:all .14s;line-height:1.25;
+}
+.side-btn:hover{background:#f0eadc;border-color:#d8ccb8;color:var(--jade)}
+.side-btn.on{
+  background:linear-gradient(180deg,#276354 0%,#1a473c 100%);
+  color:#fff;border-color:#15382f;box-shadow:0 4px 12px rgba(26,71,60,.24);
+}
+.side-btn .sb-ico{font-size:1.12em;flex:0 0 auto}
+.side-sep{height:1px;background:#eae2d4;margin:2px 2px}
+.side-el-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.side-el-btn{
+  min-height:36px;padding:4px 2px;border-radius:10px;border:1.5px solid #d8ccb8;
+  background:#fff;color:var(--ink);font:inherit;font-size:.86em;font-weight:900;
+  cursor:pointer;transition:all .14s;text-align:center;
+}
+.side-el-btn:hover{border-color:var(--jade2)}
+.side-el-btn.on.wood{background:#4d8f3b;border-color:#2f5f22;color:#fff}
+.side-el-btn.on.fire{background:#c62828;border-color:#8a1616;color:#fff}
+.side-el-btn.on.earth{background:#c48e0c;border-color:#875d04;color:#fff}
+.side-el-btn.on.metal{background:#475569;border-color:#1e293b;color:#fff}
+.side-el-btn.on.water{background:#232327;border-color:#000;color:#fff}
+.main-col{min-width:0;display:flex;flex-direction:column;gap:14px}
 
 /* Header */
 .hero{
@@ -210,6 +258,7 @@ body{
 .sub-tabs button.on{background:linear-gradient(180deg,#276354 0%,#1a473c 100%);color:#fff;border-color:#15382f;box-shadow:0 3px 10px rgba(26,71,60,.24)}
 .tab-pane{display:none}
 .tab-pane.on{display:block}
+#pane-mood.on{display:flex;flex-direction:column;gap:14px}
 
 /* Visual Diagrams Grid */
 .vis-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:14px;align-items:stretch}
@@ -569,7 +618,8 @@ body{
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff;padding:0;font-size:10.5pt}
-  .hero-actions,.search-bar,.next-btns,.sub-tabs,.seg-mini,.xy-form-box,.slot-grid,.prof-banner-btns,.z-actions,.outfit-mode-bar,.color-quick,.img-modal{display:none!important}
+  .hero-actions,.search-bar,.next-btns,.sub-tabs,.side-nav,.seg-mini,.xy-form-box,.slot-grid,.prof-banner-btns,.z-actions,.outfit-mode-bar,.color-quick,.img-modal{display:none!important}
+  .app-shell{display:block!important}
   .tab-pane{display:none!important}
   .tab-pane.on{display:block!important;margin-top:8px}
   .card,.relief-card,.xy-res-card{box-shadow:none;break-inside:avoid}
@@ -587,14 +637,13 @@ body{
 <div class="wrap">
   <header class="hero">
     <div class="hero-left">
-      <img class="hero-ic" src="icon-192.png?v=10" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=11" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v10</span></h1>
-        <p class="hero-sub">情緒消解・12 人喜用神資料庫・生肖弱點・穿搭視覺圖・一鍵長圖／PDF</p>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v11</span></h1>
+        <p class="hero-sub">左側切換分類：情緒消解・喜用神資料庫・生肖穿搭・人體圖・核對總表</p>
       </div>
     </div>
     <div class="hero-actions" style="display:flex;gap:7px;flex-wrap:wrap">
-      <button type="button" class="btn" data-go-pane="pane-xiyong">🔮 喜用神／12人資料庫</button>
       <button type="button" class="btn" id="btnLongImg">🖼️ 匯出長圖（PNG）</button>
       <button type="button" class="btn btn-primary" id="btnPrint">🖨️ 列印／存 PDF</button>
     </div>
@@ -603,59 +652,76 @@ body{
   <!-- 若已帶入個人資料，頂端常駐顯示目前對象與喜用神 -->
   <section class="prof-banner" id="profBanner" aria-live="polite"></section>
 
-  <!-- 第一步：超直覺引導選擇器（不用懂五行，看人話點就對了） -->
-  <section class="card" aria-label="先選你現在的狀態">
-    <div class="guide-head">
-      <h2 class="guide-q"><span class="guide-step">第 1 步</span>你現在有哪種困擾？點一下看怎麼消解</h2>
-    </div>
-    <div class="mood-grid" id="moodGrid" role="tablist" aria-label="選擇目前情緒或狀態">
-      <button type="button" class="mood-btn wood on" data-pick="wood">
-        <span class="m-top"><span class="m-ico">😠</span>正在生氣／火大</span>
-        <span class="m-sub">胸悶・易怒・眼乾紅</span>
-        <span class="m-el">木・肝膽</span>
-      </button>
-      <button type="button" class="mood-btn fire" data-pick="fire">
-        <span class="m-top"><span class="m-ico">😵‍💫</span>太亢奮／睡不著</span>
-        <span class="m-sub">心悸・心神不寧</span>
-        <span class="m-el">火・心小腸</span>
-      </button>
-      <button type="button" class="mood-btn earth" data-pick="earth">
-        <span class="m-top"><span class="m-ico">🤯</span>想太多／焦慮</span>
-        <span class="m-sub">鑽牛角尖・胃脹氣</span>
-        <span class="m-el">土・脾胃</span>
-      </button>
-      <button type="button" class="mood-btn metal" data-pick="metal">
-        <span class="m-top"><span class="m-ico">😢</span>難過悲傷／低落</span>
-        <span class="m-sub">氣短嘆氣・鼻過敏</span>
-        <span class="m-el">金・肺大腸</span>
-      </button>
-      <button type="button" class="mood-btn water" data-pick="water">
-        <span class="m-top"><span class="m-ico">😨</span>害怕緊張／慌張</span>
-        <span class="m-sub">心慌腳軟・腰痠畏冷</span>
-        <span class="m-el">水・腎膀胱</span>
-      </button>
-    </div>
-    <div class="search-bar">
-      <input type="text" id="qInput" placeholder="🔍 或直接打字查：屬兔、屬龍、生氣、綠色、奶茶色、深藍、穿搭、木剋土、眼睛、胃…" autocomplete="off" aria-label="關鍵字查詢">
-      <button type="button" class="btn" id="qClear">清除</button>
-    </div>
-  </section>
+  <!-- 左側分類欄 ＋ 右側主內容 -->
+  <div class="app-shell">
+    <aside class="side-nav" aria-label="功能分類側邊欄">
+      <div class="side-lbl"><span>📂 功能類別</span></div>
+      <nav class="side-list" id="subTabs" role="tablist" aria-label="切換功能類別">
+        <button type="button" class="side-btn on" data-pane="pane-mood"><span class="sb-ico">💡</span><span>情緒消解＆速查</span></button>
+        <button type="button" class="side-btn" data-pane="pane-visual"><span class="sb-ico">🎨</span><span>人體圖＋生剋星圖</span></button>
+        <button type="button" class="side-btn" data-pane="pane-xiyong"><span class="sb-ico">🔮</span><span>喜用神・12人庫</span></button>
+        <button type="button" class="side-btn" data-pane="pane-outfit"><span class="sb-ico">👕</span><span>生肖弱點＆屬色穿搭</span></button>
+        <button type="button" class="side-btn" data-pane="pane-why"><span class="sb-ico">🌱</span><span>木剋土原理＆兩行查</span></button>
+        <button type="button" class="side-btn" data-pane="pane-remedy"><span class="sb-ico">🧠</span><span>情緒對治＆臟腑滋養</span></button>
+        <button type="button" class="side-btn" data-pane="pane-table"><span class="sb-ico">📊</span><span>13 欄五行核對總表</span></button>
+      </nav>
+      <div class="side-sep"></div>
+      <div class="side-lbl"><span>⚡ 五行快選</span></div>
+      <div class="side-el-bar" aria-label="快速切換五行">
+        <button type="button" class="side-el-btn wood on" data-pick="wood">木</button>
+        <button type="button" class="side-el-btn fire" data-pick="fire">火</button>
+        <button type="button" class="side-el-btn earth" data-pick="earth">土</button>
+        <button type="button" class="side-el-btn metal" data-pick="metal">金</button>
+        <button type="button" class="side-el-btn water" data-pick="water">水</button>
+      </div>
+    </aside>
 
-  <!-- 第二步：正下方立刻給出「現在怎麼消解？」3 招行動指引！ -->
-  <section id="reliefArea" aria-live="polite"></section>
+    <main class="main-col" id="mainCol">
+      <!-- 類別 1：情緒消解＆速查 -->
+      <div class="tab-pane on" id="pane-mood">
+        <section class="card" aria-label="先選你現在的狀態">
+          <div class="guide-head">
+            <h2 class="guide-q"><span class="guide-step">第 1 步</span>你現在有哪種困擾？點一下看怎麼消解</h2>
+          </div>
+          <div class="mood-grid" id="moodGrid" role="tablist" aria-label="選擇目前情緒或狀態">
+            <button type="button" class="mood-btn wood on" data-pick="wood">
+              <span class="m-top"><span class="m-ico">😠</span>正在生氣／火大</span>
+              <span class="m-sub">胸悶・易怒・眼乾紅</span>
+              <span class="m-el">木・肝膽</span>
+            </button>
+            <button type="button" class="mood-btn fire" data-pick="fire">
+              <span class="m-top"><span class="m-ico">😵‍💫</span>太亢奮／睡不著</span>
+              <span class="m-sub">心悸・心神不寧</span>
+              <span class="m-el">火・心小腸</span>
+            </button>
+            <button type="button" class="mood-btn earth" data-pick="earth">
+              <span class="m-top"><span class="m-ico">🤯</span>想太多／焦慮</span>
+              <span class="m-sub">鑽牛角尖・胃脹氣</span>
+              <span class="m-el">土・脾胃</span>
+            </button>
+            <button type="button" class="mood-btn metal" data-pick="metal">
+              <span class="m-top"><span class="m-ico">😢</span>難過悲傷／低落</span>
+              <span class="m-sub">氣短嘆氣・鼻過敏</span>
+              <span class="m-el">金・肺大腸</span>
+            </button>
+            <button type="button" class="mood-btn water" data-pick="water">
+              <span class="m-top"><span class="m-ico">😨</span>害怕緊張／慌張</span>
+              <span class="m-sub">心慌腳軟・腰痠畏冷</span>
+              <span class="m-el">水・腎膀胱</span>
+            </button>
+          </div>
+          <div class="search-bar">
+            <input type="text" id="qInput" placeholder="🔍 或直接打字查：屬兔、屬龍、生氣、綠色、奶茶色、深藍、穿搭、木剋土、眼睛、胃…" autocomplete="off" aria-label="關鍵字查詢">
+            <button type="button" class="btn" id="qClear">清除</button>
+          </div>
+        </section>
 
-  <!-- 第三步：下方用 6 個大頁籤分流，畫面清爽不雜亂 -->
-  <nav class="sub-tabs" id="subTabs" role="tablist" aria-label="深入圖解與核對切換">
-    <button type="button" class="on" data-pane="pane-visual">🎨 人體圖＋生剋星圖</button>
-    <button type="button" data-pane="pane-xiyong">🔮 喜用神＆12人資料庫</button>
-    <button type="button" data-pane="pane-outfit">👕 生肖弱點＆屬色穿搭圖</button>
-    <button type="button" data-pane="pane-why">🌱 為什麼木剋土＆兩行查表</button>
-    <button type="button" data-pane="pane-remedy">🧠 五組情緒對治＆相生滋養</button>
-    <button type="button" data-pane="pane-table">📊 13 欄五行核對總表</button>
-  </nav>
+        <!-- 正下方立刻給出「現在怎麼消解？」3 招行動指引！ -->
+        <section id="reliefArea" aria-live="polite"></section>
+      </div>
 
-  <!-- 頁籤 1：人體部位圖＋生剋星圖 -->
-  <section class="card tab-pane on" id="pane-visual" aria-label="互動視覺圖">
+      <!-- 類別 2：人體部位圖＋生剋星圖 -->
+      <section class="card tab-pane" id="pane-visual" aria-label="互動視覺圖">
     <div class="card-hd">
       <h2>🎨 互動視覺圖（點身體部位或五行圓圈，上方消解指引立刻跟著變）</h2>
     </div>
@@ -988,10 +1054,12 @@ body{
         </tbody>
       </table>
     </div>
-    <p class="hint" style="margin:8px 0 0">※ 五體依傳統《黃帝內經》正確對應校正：肝主筋（木）、心主脈（火）、脾主肉（土）、肺主皮毛（金）、腎主骨（水）。五色延伸穿搭色系可切換至上方「👕 五行顏色＆穿搭視覺圖」檢視。</p>
+    <p class="hint" style="margin:8px 0 0">※ 五體依傳統《黃帝內經》正確對應校正：肝主筋（木）、心主脈（火）、脾主肉（土）、肺主皮毛（金）、腎主骨（水）。五色延伸穿搭色系可切換至左側「👕 生肖弱點＆屬色穿搭」檢視。</p>
   </section>
+    </main>
+  </div>
 
-  <footer class="foot">五行部位 v10｜傳統五行相生相剋、八字喜用神、12 生肖易弱部位、五色穿搭與中醫情志基礎對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v11｜傳統五行相生相剋、八字喜用神、12 生肖易弱部位、五色穿搭與中醫情志基礎對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 長圖檔預覽與下載／列印 PDF 視窗 -->
@@ -1416,7 +1484,7 @@ var COLOR_QUICK = [
 ];
 
 var activeKey = "wood";
-var activePane = "pane-visual";
+var activePane = "pane-mood";
 var starMode = "focus";
 var whyMode = "ke";
 var emoMode = "ke";
@@ -1669,8 +1737,8 @@ function switchPane(paneId, shouldScroll){
   document.querySelectorAll("#subTabs button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-pane") === paneId); });
   document.querySelectorAll(".tab-pane").forEach(function(p){ p.classList.toggle("on", p.id === paneId); });
   if(shouldScroll){
-    var el = document.getElementById(paneId);
-    if(el) el.scrollIntoView({ behavior:"smooth", block:"start" });
+    var mc = document.getElementById("mainCol");
+    if(mc) mc.scrollIntoView({ behavior:"smooth", block:"start" });
   }
 }
 
@@ -2103,7 +2171,7 @@ function renderPairResult(){
     '<div>'+
       '<div class="pair-res-hd"><span class="pair-badge '+(isKe?'ke':'sheng')+'">'+(isKe?'相剋・情緒對治':'相生・母子滋養')+'</span><span class="pair-res-title">'+esc(title)+'</span></div>'+
       '<p class="pair-res-txt"><b>'+esc(whyT)+'</b> '+esc(whyBody)+'</p>'+
-      '<div class="next-btns" style="margin-top:8px"><button type="button" class="next-btn" data-pick="'+target.key+'">💡 帶入上方看「'+target.name+'（'+target.zang+'）」怎麼消解</button></div>'+
+      '<div class="next-btns" style="margin-top:8px"><button type="button" class="next-btn" data-pick="'+target.key+'" data-go-mood="1">💡 帶入「'+target.name+'（'+target.zang+'）」看怎麼消解</button></div>'+
     '</div></div>';
 }
 
@@ -2276,7 +2344,7 @@ document.addEventListener("click", function(e){
   var gp = e.target.closest("[data-go-pane]");
   if(gp){ switchPane(gp.getAttribute("data-go-pane"), true); return; }
   var tb = e.target.closest("#subTabs button");
-  if(tb){ switchPane(tb.getAttribute("data-pane"), false); return; }
+  if(tb){ switchPane(tb.getAttribute("data-pane"), true); return; }
   var pa = e.target.closest("[data-pa]");
   if(pa){ pairA = pa.getAttribute("data-pa"); renderPairResult(); return; }
   var pb = e.target.closest("[data-pb]");
@@ -2284,12 +2352,13 @@ document.addEventListener("click", function(e){
   var pick = e.target.closest("[data-pick]");
   if(pick){
     var k = pick.getAttribute("data-pick");
+    var goMood = pick.getAttribute("data-go-mood") === "1";
     var jumpOutfit = pick.getAttribute("data-jump-outfit") === "1";
     var inOutfit = !!pick.closest("#pane-outfit");
     if(inOutfit) outfitMode = "self";
-    var scrollUp = !inOutfit && !!(pick.closest("#pane-why") || pick.closest("#pane-remedy") || pick.closest("#pane-table") || pick.closest("#humanSvg") || pick.closest("#starSvg"));
-    selectKey(k, { scrollTop: scrollUp });
-    if(jumpOutfit || inOutfit){
+    selectKey(k, { keepInput:true });
+    if(goMood){ switchPane("pane-mood", true); }
+    else if(jumpOutfit || inOutfit){
       var st = document.getElementById("outfitStage");
       if(st) st.scrollIntoView({ behavior:"smooth", block:"nearest" });
     }
@@ -2650,7 +2719,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v10｜傳統五行相生相剋、喜用神、生肖弱點與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v11｜傳統五行相生相剋、喜用神、生肖弱點與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
@@ -2697,7 +2766,7 @@ renderSlotGrid();
 renderXyResult();
 renderProfBanner();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=10").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=11").catch(function(){}); }
 })();
 </script>
 </body>
