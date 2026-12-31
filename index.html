@@ -6,11 +6,11 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v8">
-<link rel="manifest" href="manifest.webmanifest?v=8">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=8">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=8">
-<title>五行部位・生肖弱點・顏色穿搭與情緒消解</title>
+<meta name="app-version" content="v9">
+<link rel="manifest" href="manifest.webmanifest?v=9">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=9">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=9">
+<title>五行部位・喜用神資料庫・生肖穿搭與情緒消解</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -448,6 +448,98 @@ body{
 .z-sub p{margin:0}
 .z-actions{display:flex;flex-wrap:wrap;gap:7px;padding-top:2px}
 
+/* Active Profile Banner & Useful God (喜用神) + 12-Slot Database */
+.prof-banner{
+  display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;
+  padding:11px 15px;border-radius:15px;
+  background:linear-gradient(135deg,#1d4c40 0%,#2a6858 100%);color:#fff;
+  box-shadow:0 5px 16px rgba(26,71,60,.2);
+}
+.prof-banner.on{display:flex}
+.prof-banner-main{font-size:.94em;font-weight:800;line-height:1.45}
+.prof-banner-main b{color:#ffe699}
+.prof-banner-btns{display:flex;flex-wrap:wrap;gap:6px}
+.pb-btn{
+  min-height:34px;padding:3px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.45);
+  background:rgba(255,255,255,.15);color:#fff;font:inherit;font-size:.82em;font-weight:800;cursor:pointer;white-space:nowrap;
+}
+.pb-btn:hover{background:rgba(255,255,255,.28)}
+
+.xy-form-box{
+  background:#faf6ee;border:1.5px solid #e1d5c1;border-radius:15px;padding:14px 16px;margin-bottom:14px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.xy-fields{display:grid;grid-template-columns:1.3fr repeat(3,minmax(0,.85fr)) 1.5fr;gap:8px;align-items:end}
+@media(max-width:780px){.xy-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.xy-field{display:flex;flex-direction:column;gap:4px}
+.xy-field label{font-size:.8em;font-weight:800;color:var(--mut)}
+.xy-field input,.xy-field select{
+  min-height:40px;padding:6px 10px;border-radius:10px;border:1.5px solid #d5c7b0;
+  background:#fff;color:var(--ink);font:inherit;font-size:.92em;font-weight:700;width:100%;
+}
+.xy-field input:focus,.xy-field select:focus{outline:none;border-color:var(--jade2);box-shadow:0 0 0 3px rgba(39,99,84,.14)}
+.xy-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.xy-err{color:#a62429;font-size:.88em;font-weight:800}
+
+.slot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+@media(max-width:860px){.slot-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.slot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.slot-card{
+  border:1.5px solid #ddd1bc;border-radius:13px;padding:9px 10px;background:#fffdf9;
+  display:flex;flex-direction:column;gap:4px;position:relative;transition:all .14s;cursor:pointer;text-align:left;font:inherit;color:var(--ink);
+}
+.slot-card:hover{border-color:var(--jade2);background:#f5faf7}
+.slot-card.on{border-color:var(--jade);background:#e8f4ee;box-shadow:0 3px 12px rgba(30,75,64,.18)}
+.slot-card.empty{border-style:dashed;background:#faf7f1;color:var(--mut);align-items:center;justify-content:center;min-height:82px;text-align:center;font-size:.84em;font-weight:700}
+.slot-top{display:flex;align-items:center;justify-content:flex-start;gap:5px;font-weight:900;font-size:.92em;padding-right:24px}
+.slot-num{font-size:.72em;padding:1px 6px;border-radius:999px;background:#ece3d3;color:#5c5042;font-weight:800}
+.slot-meta{font-size:.78em;color:var(--mut);line-height:1.35}
+.slot-xi{font-size:.8em;font-weight:900;color:var(--jade)}
+.slot-del{
+  position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:999px;border:1px solid #e0c3ba;
+  background:#fff;color:#a62429;font-size:12px;font-weight:900;cursor:pointer;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.slot-del:hover{background:#fdf0ee}
+
+.xy-res-card{
+  border:2px solid var(--jade);border-radius:16px;overflow:hidden;background:#fffdf9;
+  box-shadow:0 6px 20px rgba(30,75,64,.1);
+}
+.xy-res-hd{
+  padding:13px 16px;background:linear-gradient(135deg,#245c4e 0%,#173f35 100%);color:#fff;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+}
+.xy-res-hd h3{margin:0;font-size:1.12em;font-weight:900}
+.xy-res-bd{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.pillars-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:520px){.pillars-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pil-box{background:#faf6ee;border:1px solid #dfd5c3;border-radius:11px;padding:8px 10px;text-align:center}
+.pil-box .pk{font-size:.76em;color:var(--mut);font-weight:800}
+.pil-box .pv{font-size:1.22em;font-weight:900;color:var(--ink);letter-spacing:.08em}
+.pil-box .pw{font-size:.78em;color:var(--jade);font-weight:800}
+.wx-bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+@media(max-width:600px){.wx-bars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wxb{background:#fff;border:1px solid #e3dac8;border-radius:10px;padding:7px 9px}
+.wxb-top{display:flex;justify-content:space-between;font-size:.82em;font-weight:900;margin-bottom:4px}
+.wxb-track{height:8px;border-radius:999px;background:#eee6d8;overflow:hidden}
+.wxb-fill{height:100%;border-radius:999px}
+.wxb-fill.wood{background:#4d8f3b}
+.wxb-fill.fire{background:#c62828}
+.wxb-fill.earth{background:#bd860a}
+.wxb-fill.metal{background:#64748b}
+.wxb-fill.water{background:#232327}
+.xy-summary{
+  padding:11px 14px;border-radius:12px;background:#edf6f0;border:1.5px solid #a7cfba;
+  font-size:.92em;line-height:1.65;color:#1b382d;
+}
+.advice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:740px){.advice-grid{grid-template-columns:1fr}}
+.adv-card{background:#faf6ee;border:1px solid #e1d6c3;border-radius:13px;padding:11px 13px;display:flex;flex-direction:column;gap:5px}
+.adv-card h4{margin:0;font-size:.98em;font-weight:900;color:var(--jade)}
+.adv-card p{margin:0;font-size:.88em;line-height:1.58;color:#2f2822}
+.xy-why-list{margin:0;padding-left:18px;font-size:.84em;color:#4f463c;line-height:1.6}
+
 .foot{text-align:center;font-size:.84em;color:var(--mut);padding:4px 0 6px}
 
 @media print{
@@ -464,16 +556,20 @@ body{
 <div class="wrap">
   <header class="hero">
     <div class="hero-left">
-      <img class="hero-ic" src="icon-192.png?v=8" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=9" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v8</span></h1>
-        <p class="hero-sub">查情緒消解、生肖五行易弱部位、生活屬色穿搭視覺圖，一篇看懂</p>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v9</span></h1>
+        <p class="hero-sub">情緒消解・12 人喜用神資料庫・生肖弱點與生活屬色穿搭，全方位對應</p>
       </div>
     </div>
-    <div class="hero-actions">
+    <div class="hero-actions" style="display:flex;gap:7px;flex-wrap:wrap">
+      <button type="button" class="btn" data-go-pane="pane-xiyong">🔮 喜用神／12人資料庫</button>
       <button type="button" class="btn btn-primary" id="btnPrint">🖨️ 列印／存 PDF</button>
     </div>
   </header>
+
+  <!-- 若已帶入個人資料，頂端常駐顯示目前對象與喜用神 -->
+  <section class="prof-banner" id="profBanner" aria-live="polite"></section>
 
   <!-- 第一步：超直覺引導選擇器（不用懂五行，看人話點就對了） -->
   <section class="card" aria-label="先選你現在的狀態">
@@ -516,9 +612,10 @@ body{
   <!-- 第二步：正下方立刻給出「現在怎麼消解？」3 招行動指引！ -->
   <section id="reliefArea" aria-live="polite"></section>
 
-  <!-- 第三步：下方用 5 個大頁籤分流，畫面清爽不雜亂 -->
+  <!-- 第三步：下方用 6 個大頁籤分流，畫面清爽不雜亂 -->
   <nav class="sub-tabs" id="subTabs" role="tablist" aria-label="深入圖解與核對切換">
     <button type="button" class="on" data-pane="pane-visual">🎨 人體圖＋生剋星圖</button>
+    <button type="button" data-pane="pane-xiyong">🔮 喜用神＆12人資料庫</button>
     <button type="button" data-pane="pane-outfit">👕 生肖弱點＆屬色穿搭圖</button>
     <button type="button" data-pane="pane-why">🌱 為什麼木剋土＆兩行查表</button>
     <button type="button" data-pane="pane-remedy">🧠 五組情緒對治＆相生滋養</button>
@@ -698,7 +795,73 @@ body{
     </div>
   </section>
 
-  <!-- 頁籤 2：生肖弱點＆五行顏色生活穿搭視覺圖 -->
+  <!-- 頁籤 2：喜用神判定＆12人資料庫（帶入即跑全方面建議） -->
+  <section class="card tab-pane" id="pane-xiyong" aria-label="喜用神與12人資料庫">
+    <div class="card-hd">
+      <h2>🔮 八字喜用神判定＆12 人資料庫（帶入資料→全方位建議）</h2>
+      <div class="xy-actions">
+        <button type="button" class="btn" id="btnExportDb">📤 匯出備份</button>
+        <button type="button" class="btn" id="btnImportDb">📥 匯入還原</button>
+        <input type="file" id="importDbFile" accept=".json,application/json" style="display:none">
+      </div>
+    </div>
+    <p class="hint">輸入「國曆 年・月・日・時辰」，依節氣四柱＋調候／扶抑／病藥三法自動判斷喜用神（與「嫻嫻算算」同套演算法）；可儲存最多 <b>12 位親友資料</b>在本機瀏覽器，點一下即可帶入並自動產出穿搭、養生、情緒、飲食、方位全方位建議。</p>
+
+    <div class="xy-form-box">
+      <div class="xy-fields">
+        <div class="xy-field">
+          <label for="xyName">稱呼（例：自己、媽媽）</label>
+          <input type="text" id="xyName" maxlength="16" placeholder="輸入稱呼（可留空）">
+        </div>
+        <div class="xy-field">
+          <label for="xyY">國曆年（1900–2050）</label>
+          <input type="number" id="xyY" min="1900" max="2050" value="1988" placeholder="例：1988">
+        </div>
+        <div class="xy-field">
+          <label for="xyM">國曆月</label>
+          <input type="number" id="xyM" min="1" max="12" value="6" placeholder="1–12">
+        </div>
+        <div class="xy-field">
+          <label for="xyD">國曆日</label>
+          <input type="number" id="xyD" min="1" max="31" value="15" placeholder="1–31">
+        </div>
+        <div class="xy-field">
+          <label for="xyH">出生時辰</label>
+          <select id="xyH">
+            <option value="-1">不知道時辰（以三柱計算）</option>
+            <option value="0">早子時（00:00–00:59）</option>
+            <option value="2">丑時（01:00–02:59）</option>
+            <option value="4">寅時（03:00–04:59）</option>
+            <option value="6">卯時（05:00–06:59）</option>
+            <option value="8">辰時（07:00–08:59）</option>
+            <option value="10" selected>巳時（09:00–10:59）</option>
+            <option value="12">午時（11:00–12:59）</option>
+            <option value="14">未時（13:00–14:59）</option>
+            <option value="16">申時（15:00–16:59）</option>
+            <option value="18">酉時（17:00–18:59）</option>
+            <option value="20">戌時（19:00–20:59）</option>
+            <option value="22">亥時（21:00–22:59）</option>
+            <option value="23">晚子時（23:00–23:59・換日）</option>
+          </select>
+        </div>
+      </div>
+      <div class="xy-actions">
+        <button type="button" class="btn btn-primary" id="btnCalcXy">🔮 立即算喜用神＋全方位建議</button>
+        <button type="button" class="btn" id="btnSaveXy">💾 存進 12 人資料庫</button>
+        <span class="xy-err" id="xyErr" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="card-hd" style="margin-top:2px">
+      <h2>🗂️ 12 人個人資料庫（點一下立即帶入＋套用建議）</h2>
+      <span class="hint" id="dbCountHint" style="margin:0">已存 0 / 12 筆</span>
+    </div>
+    <div class="slot-grid" id="slotGrid"></div>
+
+    <div id="xyResultArea" aria-live="polite"></div>
+  </section>
+
+  <!-- 頁籤 3：生肖弱點＆五行顏色生活穿搭視覺圖 -->
   <section class="card tab-pane" id="pane-outfit" aria-label="生肖弱點與五行顏色生活穿搭視覺圖">
     <div class="card-hd">
       <h2>🐾 12 生肖五行：容易哪裡較弱？＋專屬屬色穿搭</h2>
@@ -796,7 +959,7 @@ body{
     <p class="hint" style="margin:8px 0 0">※ 五體依傳統《黃帝內經》正確對應校正：肝主筋（木）、心主脈（火）、脾主肉（土）、肺主皮毛（金）、腎主骨（水）。五色延伸穿搭色系可切換至上方「👕 五行顏色＆穿搭視覺圖」檢視。</p>
   </section>
 
-  <footer class="foot">五行部位 v8｜傳統五行相生相剋、12 生肖易弱部位、五色穿搭與中醫情志基礎對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v9｜傳統五行相生相剋、八字喜用神、12 生肖易弱部位、五色穿搭與中醫情志基礎對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <script>
@@ -1223,6 +1386,229 @@ var outfitGrid = document.getElementById("outfitGrid");
 var colorQuick = document.getElementById("colorQuick");
 var zodiacPills = document.getElementById("zodiacPills");
 var zodiacDetail = document.getElementById("zodiacDetail");
+var profBanner = document.getElementById("profBanner");
+var slotGrid = document.getElementById("slotGrid");
+var dbCountHint = document.getElementById("dbCountHint");
+var xyResultArea = document.getElementById("xyResultArea");
+var xyErr = document.getElementById("xyErr");
+var xyName = document.getElementById("xyName");
+var xyY = document.getElementById("xyY");
+var xyM = document.getElementById("xyM");
+var xyD = document.getElementById("xyD");
+var xyH = document.getElementById("xyH");
+
+/* ============ 八字四柱與喜用神計算（與「嫻嫻算算」同套節氣＋三法） ============ */
+var GAN = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+var ZHI = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+var WX = ["木","火","土","金","水"];
+var WX_TO_KEY = {"木":"wood","火":"fire","土":"earth","金":"metal","水":"water"};
+var GAN_WX = ["木","木","火","火","土","土","金","金","水","水"];
+var ZHI_WX = ["水","土","木","木","土","火","火","土","金","金","土","水"];
+var ZHI_TO_ZID = ["rat","ox","tiger","rabbit","dragon","snake","horse","goat","monkey","rooster","dog","pig"];
+var CANG_MAP = {0:[[9,"本"]],1:[[5,"本"],[9,"中"],[7,"餘"]],2:[[0,"本"],[2,"中"],[4,"餘"]],3:[[1,"本"]],4:[[4,"本"],[1,"中"],[9,"餘"]],5:[[2,"本"],[6,"中"],[4,"餘"]],6:[[3,"本"],[5,"中"]],7:[[5,"本"],[3,"中"],[1,"餘"]],8:[[6,"本"],[8,"中"],[4,"餘"]],9:[[7,"本"]],10:[[4,"本"],[7,"中"],[3,"餘"]],11:[[8,"本"],[0,"中"]]};
+var JIE = [["小寒",285,1,1],["立春",315,2,2],["驚蟄",345,3,3],["清明",15,4,4],["立夏",45,5,5],["芒種",75,6,6],["小暑",105,7,7],["立秋",135,8,8],["白露",165,9,9],["寒露",195,10,10],["立冬",225,11,11],["大雪",255,0,12]];
+var TIAOHOU_TABLE = {
+  0:[[3,6],[3,6],[2,9],[6,2],[6,2],[9,3],[9,3],[9,3],[6,3],[3,6],[3,6],[6,2]],
+  1:[[2,4],[2,9],[2,9],[2,9],[9,2],[9,2],[9,2],[9,2],[2,9],[9,2],[9,2],[2,4]],
+  2:[[0,4],[8,0],[8,6],[8,6],[8,0],[8,6],[8,6],[8,6],[8,4],[8,9],[0,8],[0,4]],
+  3:[[0,6],[0,6],[0,6],[0,6],[0,6],[8,6],[0,8],[0,6],[0,6],[0,6],[0,6],[0,6]],
+  4:[[2,0],[2,0],[2,0],[2,0],[0,2],[0,2],[8,0],[9,2],[2,9],[2,9],[0,9],[0,2]],
+  5:[[2,0],[2,0],[2,9],[2,9],[2,9],[9,2],[9,2],[9,2],[2,9],[2,9],[0,2],[2,0]],
+  6:[[3,2],[2,3],[2,0],[3,0],[0,3],[8,4],[8,9],[3,0],[3,0],[3,0],[0,8],[3,2]],
+  7:[[2,8],[2,8],[5,8],[8,0],[8,0],[8,9],[8,9],[8,6],[8,0],[8,0],[8,0],[8,2]],
+  8:[[4,2],[2,4],[6,2],[4,7],[0,6],[7,9],[9,6],[7,0],[4,3],[0,4],[0,2],[4,2]],
+  9:[[2,7],[2,3],[7,2],[6,7],[2,7],[7,6],[6,7],[6,7],[3,0],[7,2],[7,0],[6,7]]
+};
+var MONTH_CLIMATE = ["寒冬水冷","寒冬臘月","初春微寒","春木漸暖","春末濕土","初夏漸熱","炎夏燥熱","夏末濕熱","初秋金旺","秋涼乾燥","秋末轉寒","初冬水寒"];
+var LIFE_GUIDE = {
+  wood:{
+    diet:"五味屬「酸」：可適量吃檸檬水、奇異果、綠色蔬菜、毛豆、青花菜、綠茶；作息重「早睡養肝血」與每天拉筋伸展。",
+    space:"幸運方位「東方」；桌面或居家適合放小盆栽、原木筆筒、木質餐具，多去公園步道或森林散步最補能量。",
+    item:"青綠／鼠尾草綠衣著、木質手鍊、綠色水壺或植栽筆記本。"
+  },
+  fire:{
+    diet:"五味屬「苦」：可適量喝溫熱花草茶、紅棗枸杞茶、番茄、南瓜、胡蘿蔔、苦瓜（微苦清心），少喝冰飲。",
+    space:"幸運方位「南方」；居家適合暖黃燈光、多拉開窗簾曬太陽，早上出門曬 10 分鐘日光最能提振心陽。",
+    item:"珊瑚粉／酒紅／暖橘或紫色衣飾、暖色系包包、香氛蠟燭。"
+  },
+  earth:{
+    diet:"五味屬「甘（天然微甜）」：適合小米粥、地瓜、南瓜、山藥、玉米、紅豆，三餐定時吃溫熱熟食最養脾胃。",
+    space:"幸運方位「中央／東北與西南」；適合陶瓷馬克杯、大地色抱枕、整潔收納的書桌，赤腳踩草地或慢走最接地氣。",
+    item:"奶茶杏／卡其／焦糖棕衣著、皮質包袋、黃玉或陶瓷小物。"
+  },
+  metal:{
+    diet:"五味屬「辛（溫和辛香潤肺）」：適合白蘿蔔、水梨、銀耳、蓮藕、杏仁茶、百合、蔥薑蒜適量，保持呼吸道濕潤。",
+    space:"幸運方位「西方」；適合簡約留白的空間、不鏽鋼保溫杯、俐落收納，晨起做 5 分鐘深呼吸最養肺氣。",
+    item:"純白／米白／銀灰／香檳金衣飾、金屬手錶、珍珠飾品。"
+  },
+  water:{
+    diet:"五味屬「鹹（天然海味滋腎）」：適合黑豆、黑芝麻、黑木耳、海帶紫菜、核桃，多喝溫開水、避免過鹹重口味。",
+    space:"幸運方位「北方」；適合水邊散步、泡腳／泡澡暖身、安靜閱讀環境，晚上減少過度刺激幫助深眠養腎。",
+    item:"藏青／牛仔深藍／霧霾藍／炭黑衣著、藍色水杯、黑曜石或水波紋配件。"
+  }
+};
+var termCache = {};
+function sunLon(ms){
+  var JD = ms / 864e5 + 2440587.5, T = (JD - 2451545) / 36525;
+  var L0 = (280.46646 + T * (36000.76983 + 0.0003032 * T)) % 360;
+  var M = 357.52911 + T * (35999.05029 - 0.0001537 * T), Mr = M * Math.PI / 180;
+  var C = Math.sin(Mr) * (1.914602 - T * (0.004817 + 0.000014 * T)) + Math.sin(2 * Mr) * (0.019993 - 0.000101 * T) + Math.sin(3 * Mr) * 0.000289;
+  var omega = 125.04 - 1934.136 * T;
+  return (((L0 + C - 0.00569 - 0.00478 * Math.sin(omega * Math.PI / 180)) % 360) + 360) % 360;
+}
+function termInstant(year, jieIdx){
+  var key = year + "-" + jieIdx;
+  if(termCache[key]) return termCache[key];
+  var target = JIE[jieIdx][1], am = JIE[jieIdx][3];
+  var lo = Date.UTC(year, am - 1, 1) - 3 * 864e5, hi = Date.UTC(year, am - 1, 1) + 32 * 864e5;
+  function diff(t){ var d = sunLon(t) - target; while(d > 180) d -= 360; while(d < -180) d += 360; return d; }
+  for(var i = 0; i < 50; i++){ var mid = (lo + hi) / 2; if(diff(mid) < 0) lo = mid; else hi = mid; }
+  var v = (lo + hi) / 2; termCache[key] = v; return v;
+}
+function jieListAround(year){
+  var out = [];
+  for(var y = year - 1; y <= year + 1; y++) for(var i = 0; i < 12; i++) out.push({ name:JIE[i][0], zhi:JIE[i][2], t:termInstant(y, i) });
+  out.sort(function(a, b){ return a.t - b.t; });
+  return out;
+}
+function dayPillarIndex(y, m, d){
+  var n = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(1949, 9, 1)) / 864e5) % 60;
+  return (n + 60) % 60;
+}
+function shiShen(dayGan, otherGan){
+  var dw = WX.indexOf(GAN_WX[dayGan]), ow = WX.indexOf(GAN_WX[otherGan]);
+  var same = (dayGan % 2) === (otherGan % 2), rel = (ow - dw + 5) % 5;
+  if(rel === 0) return same ? "比肩" : "劫財";
+  if(rel === 1) return same ? "食神" : "傷官";
+  if(rel === 2) return same ? "偏財" : "正財";
+  if(rel === 3) return same ? "七殺" : "正官";
+  return same ? "偏印" : "正印";
+}
+function calcBaziProfile(inp){
+  var y = parseInt(inp.y, 10), m = parseInt(inp.m, 10), d = parseInt(inp.d, 10), h = parseInt(inp.h, 10);
+  if(!y || y < 1900 || y > 2050) return { error:"年份請填 1900–2050。" };
+  if(!m || m < 1 || m > 12) return { error:"月份請填 1–12。" };
+  if(!d || d < 1 || d > 31) return { error:"日期請填 1–31。" };
+  var chk = new Date(Date.UTC(y, m - 1, d));
+  if(chk.getUTCFullYear() !== y || chk.getUTCMonth() !== m - 1 || chk.getUTCDate() !== d) return { error:"國曆 "+y+"-"+m+"-"+d+" 不是有效日期。" };
+  var unknownTime = isNaN(h) || h < 0;
+  var hh = unknownTime ? 12 : h;
+  var utcMs = Date.UTC(y, m - 1, d, hh, 0) - 8 * 3600e3; /* UTC+8 台灣時間 */
+  var lichun = termInstant(y, 1);
+  var gzYear = y - (utcMs < lichun ? 1 : 0);
+  var yIdx = ((gzYear - 4) % 60 + 60) % 60;
+  var yearP = { g:yIdx % 10, z:yIdx % 12 };
+  var list = jieListAround(y), curJie = list[0];
+  for(var i = 0; i < list.length; i++){ if(list[i].t <= utcMs) curJie = list[i]; else break; }
+  var mZhi = curJie.zhi;
+  var mGan = ([2,4,6,8,0][yearP.g % 5] + ((mZhi - 2 + 12) % 12)) % 10;
+  var monthP = { g:mGan, z:mZhi };
+  var dy = y, dm = m, dd = d;
+  if(!unknownTime && hh >= 23){
+    var nd = new Date(Date.UTC(dy, dm - 1, dd) + 864e5);
+    dy = nd.getUTCFullYear(); dm = nd.getUTCMonth() + 1; dd = nd.getUTCDate();
+  }
+  var dIdx = dayPillarIndex(dy, dm, dd);
+  var dayP = { g:dIdx % 10, z:dIdx % 12 };
+  var hourP = null;
+  if(!unknownTime){
+    var hZhi = Math.floor((hh + 1) / 2) % 12;
+    hourP = { g:([0,2,4,6,8][dayP.g % 5] + hZhi) % 10, z:hZhi };
+  }
+  var pillars = [{ k:"年柱", p:yearP }, { k:"月柱", p:monthP }, { k:"日柱", p:dayP }];
+  if(hourP) pillars.push({ k:"時柱", p:hourP });
+  var score = { "木":0, "火":0, "土":0, "金":0, "水":0 };
+  pillars.forEach(function(it, idx){
+    score[GAN_WX[it.p.g]] += 2;
+    CANG_MAP[it.p.z].forEach(function(c){
+      var w = c[1] === "本" ? 2 : (c[1] === "中" ? 1 : 0.5);
+      if(idx === 1) w *= 2;
+      score[GAN_WX[c[0]]] += w;
+    });
+  });
+  var total = WX.reduce(function(s, w){ return s + score[w]; }, 0);
+  var dayWx = GAN_WX[dayP.g], dw = WX.indexOf(dayWx);
+  var ratio = (score[dayWx] + score[WX[(dw + 4) % 5]]) / total;
+  var strength, strong;
+  if(ratio >= 0.58){ strength = "身強"; strong = true; }
+  else if(ratio >= 0.52){ strength = "偏強"; strong = true; }
+  else if(ratio > 0.44){ strength = "中和"; strong = null; }
+  else if(ratio > 0.36){ strength = "偏弱"; strong = false; }
+  else { strength = "身弱"; strong = false; }
+  var monthSS = shiShen(dayP.g, CANG_MAP[monthP.z][0][0]);
+  var sc = {}; WX.forEach(function(w){ sc[w] = { tiaohou:0, fuyi:0, bingyao:0, total:0 }; });
+  var reasons = [];
+  var tiao = TIAOHOU_TABLE[dayP.g][monthP.z], tiaoWx = [GAN_WX[tiao[0]], GAN_WX[tiao[1]]];
+  sc[tiaoWx[0]].tiaohou += 4;
+  sc[tiaoWx[1]].tiaohou += (tiaoWx[1] === tiaoWx[0] ? 0.5 : 3);
+  reasons.push("【調候・看季節】生於"+ZHI[monthP.z]+"月（"+MONTH_CLIMATE[monthP.z]+"），優先以「"+tiaoWx[0]+(tiaoWx[1]!==tiaoWx[0]?"、"+tiaoWx[1]:"")+"」調和氣候。");
+  var scale = (strength === "身強" || strength === "身弱") ? 1 : 0.7;
+  if(strong === true){
+    sc[WX[(dw + 1) % 5]].fuyi = 3 * scale; sc[WX[(dw + 2) % 5]].fuyi = 3 * scale; sc[WX[(dw + 3) % 5]].fuyi = 2 * scale;
+    sc[WX[dw]].fuyi = -3 * scale; sc[WX[(dw + 4) % 5]].fuyi = -3 * scale;
+    reasons.push("【扶抑・看強弱】日主"+GAN[dayP.g]+dayWx+strength+"（幫身約"+Math.round(ratio*100)+"%），宜洩宜剋：喜"+WX[(dw+1)%5]+"、"+WX[(dw+2)%5]+"、"+WX[(dw+3)%5]+"，忌再補"+WX[dw]+"、"+WX[(dw+4)%5]+"。");
+  }else if(strong === false){
+    sc[WX[(dw + 4) % 5]].fuyi = 3 * scale; sc[WX[dw]].fuyi = 3 * scale;
+    sc[WX[(dw + 1) % 5]].fuyi = -2 * scale; sc[WX[(dw + 2) % 5]].fuyi = -3 * scale; sc[WX[(dw + 3) % 5]].fuyi = -3 * scale;
+    reasons.push("【扶抑・看強弱】日主"+GAN[dayP.g]+dayWx+strength+"（幫身約"+Math.round(ratio*100)+"%），宜生宜扶：喜印星"+WX[(dw+4)%5]+"與同類"+WX[dw]+"扶身。");
+  }else{
+    reasons.push("【扶抑・看強弱】日主"+GAN[dayP.g]+dayWx+"中和（幫身約"+Math.round(ratio*100)+"%），強弱平衡，以調候與病藥為主。");
+  }
+  var share = {}; WX.forEach(function(w){ share[w] = score[w] / total; });
+  var diseases = WX.filter(function(w){ return share[w] >= 0.30; });
+  diseases.forEach(function(bing){
+    var bi = WX.indexOf(bing), keYao = WX[(bi + 3) % 5], xieYao = WX[(bi + 1) % 5];
+    sc[bing].bingyao -= 2;
+    if(share[keYao] < 0.30) sc[keYao].bingyao += 2;
+    if(share[xieYao] < 0.30) sc[xieYao].bingyao += 1.5;
+  });
+  [["金","木","水"],["木","土","火"],["土","水","金"],["水","火","木"],["火","金","土"]].forEach(function(p){
+    if(share[p[0]] >= 0.24 && share[p[1]] >= 0.24 && share[p[2]] < 0.30) sc[p[2]].bingyao += 2;
+  });
+  if(monthSS === "比肩" || monthSS === "劫財"){ sc[WX[(dw + 3) % 5]].bingyao += 1; sc[WX[(dw + 2) % 5]].bingyao += 1; }
+  else if((monthSS === "正印" || monthSS === "偏印") && strong === true){ sc[WX[(dw + 2) % 5]].bingyao += 1; }
+  else if((monthSS === "正官" || monthSS === "七殺") && strong === false){ sc[WX[(dw + 4) % 5]].bingyao += 1; }
+  if(diseases.length) reasons.push("【病藥・調失衡】命盤中「"+diseases.join("、")+"」偏旺（超過 30%），優先以能剋制或疏洩它的五行為藥。");
+  WX.forEach(function(w){ if(sc[w].bingyao > 3) sc[w].bingyao = 3; sc[w].total = Math.round((sc[w].tiaohou + sc[w].fuyi + sc[w].bingyao) * 10) / 10; });
+  var sorted = WX.slice().sort(function(a, b){ return sc[b].total - sc[a].total || sc[b].tiaohou - sc[a].tiaohou || sc[b].bingyao - sc[a].bingyao || sc[b].fuyi - sc[a].fuyi; });
+  var xiWx = sorted.filter(function(w){ return sc[w].total >= 2.5 || (w === tiaoWx[0] && sc[w].total >= 1.5); }).slice(0, 3);
+  if(!xiWx.length) xiWx = sorted.filter(function(w){ return sc[w].total > 0; }).slice(0, 2);
+  if(!xiWx.length) xiWx = [tiaoWx[0]];
+  var jiWx = sorted.filter(function(w){ return sc[w].total <= -2 && xiWx.indexOf(w) < 0; }).reverse();
+  var lowWx = WX.slice().sort(function(a, b){ return share[a] - share[b]; })[0];
+  var highWx = WX.slice().sort(function(a, b){ return share[b] - share[a]; })[0];
+  return {
+    name: (inp.name || "").trim() || ("命主（"+y+"/"+m+"/"+d+"）"),
+    y:y, m:m, d:d, h:unknownTime ? -1 : hh, unknownTime:unknownTime,
+    yearP:yearP, monthP:monthP, dayP:dayP, hourP:hourP, pillars:pillars,
+    dayGanName: GAN[dayP.g] + dayWx, dayWx:dayWx, strength:strength, ratio:ratio,
+    share:share, score:score, total:total,
+    xiWx:xiWx, xiFirst:xiWx[0], jiWx:jiWx, lowWx:lowWx, highWx:highWx,
+    reasons:reasons, zodiacId: ZHI_TO_ZID[yearP.z], curJie:curJie.name
+  };
+}
+
+var DB_KEY = "pppchin16_profiles_v1";
+var MAX_SLOTS = 12;
+var profiles = [];
+var activeProfileIdx = -1;
+var activeCalc = null;
+
+function loadProfiles(){
+  try{
+    var raw = localStorage.getItem(DB_KEY);
+    var arr = raw ? JSON.parse(raw) : [];
+    if(Array.isArray(arr)) profiles = arr.slice(0, MAX_SLOTS);
+  }catch(_){ profiles = []; }
+}
+function saveProfiles(){
+  try{ localStorage.setItem(DB_KEY, JSON.stringify(profiles.slice(0, MAX_SLOTS))); }catch(_){}
+}
+function hourLabel(h){
+  if(h === null || h === undefined || h < 0) return "未知時辰";
+  var map = {0:"早子時",2:"丑時",4:"寅時",6:"卯時",8:"辰時",10:"巳時",12:"午時",14:"未時",16:"申時",18:"酉時",20:"戌時",22:"亥時",23:"晚子時"};
+  return map[h] || (h + "時");
+}
 
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];});}
 
@@ -1370,6 +1756,7 @@ function renderOutfitStage(){
         '<div class="outfit-badge-bar">'+
           '<span class="ob-pill">目前主角：'+d.name+'（'+d.zang+'）</span>'+
           '<span class="ob-pill">本行色：'+esc(o.mainName)+'</span>'+
+          (activeCalc ? '<span class="ob-pill" style="background:#e8f4ee;border-color:#1e4b40;color:#174a3a">🔮 '+esc(activeCalc.name)+' 喜用神：'+esc(activeCalc.xiWx.join("、"))+'</span>' : '')+
         '</div>'+
       '</div>'+
       '<div class="outfit-panel">'+
@@ -1445,6 +1832,137 @@ function renderZodiac(){
         '<button type="button" class="next-btn" data-z-try="cure">🛡️ 下方視覺圖試穿：情緒降溫色（'+d.cureRule.split("：")[0]+'）</button>'+
       '</div>'+
     '</div>';
+}
+
+function renderProfBanner(){
+  if(!activeCalc){
+    profBanner.classList.remove("on");
+    profBanner.innerHTML = "";
+    return;
+  }
+  var c = activeCalc;
+  var zObj = ZODIACS.filter(function(z){ return z.id === c.zodiacId; })[0];
+  profBanner.classList.add("on");
+  profBanner.innerHTML =
+    '<div class="prof-banner-main">👤 目前已帶入：<b>'+esc(c.name)+'</b>（'+(zObj?zObj.ico+'屬'+zObj.name+'・':'')+'日主 '+esc(c.dayGanName)+'・'+esc(c.strength)+'）｜喜用神：<b>'+esc(c.xiWx.map(function(w,i){return i===0?w+"★":w;}).join("、"))+'</b>'+(c.jiWx.length?'｜忌：'+esc(c.jiWx.join("、")):'')+'</div>'+
+    '<div class="prof-banner-btns">'+
+      '<button type="button" class="pb-btn" data-go-pane="pane-xiyong">📋 看全方位建議</button>'+
+      '<button type="button" class="pb-btn" id="pbWearXi">👕 試穿喜用色</button>'+
+      '<button type="button" class="pb-btn" id="pbClearProf">✕ 取消帶入</button>'+
+    '</div>';
+}
+
+function renderSlotGrid(){
+  dbCountHint.textContent = "已存 " + profiles.length + " / " + MAX_SLOTS + " 筆";
+  var html = "";
+  for(var i = 0; i < MAX_SLOTS; i++){
+    var p = profiles[i];
+    if(p){
+      var calc = calcBaziProfile(p);
+      var zObj = calc && !calc.error ? ZODIACS.filter(function(z){ return z.id === calc.zodiacId; })[0] : null;
+      html += '<div class="slot-card'+(i===activeProfileIdx?' on':'')+'" data-slot-load="'+i+'" tabindex="0" role="button">'+
+        '<button type="button" class="slot-del" data-slot-del="'+i+'" title="刪除此筆" aria-label="刪除第'+(i+1)+'筆">×</button>'+
+        '<div class="slot-top"><span>'+(zObj?zObj.ico+' ':'')+esc(p.name || ('第'+(i+1)+'位'))+'</span><span class="slot-num">#'+(i+1)+'</span></div>'+
+        '<div class="slot-meta">'+p.y+'/'+p.m+'/'+p.d+'・'+esc(hourLabel(p.h))+'</div>'+
+        (calc && !calc.error ? '<div class="slot-xi">喜用：'+esc(calc.xiWx.join("、"))+'（'+calc.strength+'）</div>' : '')+
+      '</div>';
+    }else{
+      html += '<button type="button" class="slot-card empty" data-slot-empty="'+i+'">＋ 空位 #'+(i+1)+'<br><small>填好上方資料按儲存</small></button>';
+    }
+  }
+  slotGrid.innerHTML = html;
+}
+
+function renderXyResult(){
+  if(!activeCalc){
+    xyResultArea.innerHTML = '<div class="empty-msg">👆 在上方輸入國曆年、月、日、時辰並按「🔮 立即算喜用神」，或點選上方 12 人資料庫中已存的卡片，立即產出 6 大面向全方位個人建議！</div>';
+    return;
+  }
+  var c = activeCalc;
+  var xiKey = WX_TO_KEY[c.xiFirst];
+  var xiData = DATA[xiKey], xiOut = OUTFIT[xiKey], xiLife = LIFE_GUIDE[xiKey];
+  var lowKey = WX_TO_KEY[c.lowWx], lowData = DATA[lowKey];
+  var highKey = WX_TO_KEY[c.highWx], highData = DATA[highKey];
+  var zObj = ZODIACS.filter(function(z){ return z.id === c.zodiacId; })[0] || ZODIACS[0];
+  var zElName = DATA[zObj.el].name;
+  var secXiSwatches = c.xiWx.length > 1 ? OUTFIT[WX_TO_KEY[c.xiWx[1]]].swatches.slice(0,2) : [];
+  var jiNames = c.jiWx.map(function(w){ return w+"（"+OUTFIT[WX_TO_KEY[w]].mainName+"）"; }).join("、");
+
+  xyResultArea.innerHTML =
+    '<article class="xy-res-card">'+
+      '<div class="xy-res-hd">'+
+        '<h3>🔮 '+esc(c.name)+' 的喜用神與全方位建議（'+zObj.ico+'屬'+zObj.name+'・日主 '+esc(c.dayGanName)+'・'+esc(c.strength)+'）</h3>'+
+        '<span class="relief-hd-sub">首選喜用神：'+esc(c.xiFirst)+'★'+(c.xiWx.length>1?'・次選：'+esc(c.xiWx.slice(1).join("、")):'')+'</span>'+
+      '</div>'+
+      '<div class="xy-res-bd">'+
+        '<div class="pillars-row">'+
+          c.pillars.map(function(it){
+            return '<div class="pil-box"><div class="pk">'+it.k+'</div><div class="pv">'+GAN[it.p.g]+ZHI[it.p.z]+'</div><div class="pw">'+GAN_WX[it.p.g]+'／'+ZHI_WX[it.p.z]+'</div></div>';
+          }).join("")+
+          (c.unknownTime ? '<div class="pil-box"><div class="pk">時柱</div><div class="pv" style="color:var(--mut)">未填</div><div class="pw">以三柱推算</div></div>' : '')+
+        '</div>'+
+        '<div class="wx-bars">'+
+          WX.map(function(w){
+            var k = WX_TO_KEY[w], pct = Math.round(c.share[w] * 100);
+            var tag = w === c.xiFirst ? " ★喜用" : (c.xiWx.indexOf(w) >= 0 ? " 喜" : (c.jiWx.indexOf(w) >= 0 ? " 忌" : ""));
+            return '<div class="wxb"><div class="wxb-top"><span>'+w+tag+'</span><span>'+pct+'%</span></div><div class="wxb-track"><div class="wxb-fill '+k+'" style="width:'+Math.max(4, pct)+'%"></div></div></div>';
+          }).join("")+
+        '</div>'+
+        '<div class="xy-summary">'+
+          '<b>結論先看：</b>你的喜用神為 <b>'+esc(c.xiWx.map(function(w,i){return i===0?w+"（首選★）":w;}).join("、"))+'</b>'+(c.jiWx.length?'，平時少碰過多 <b>'+esc(c.jiWx.join("、"))+'</b>':'')+'。以下已幫你把「喜用神＋五行強弱＋生肖」整合成 6 大生活建議：'+
+        '</div>'+
+        '<div class="advice-grid">'+
+          '<div class="adv-card">'+
+            '<h4>👕 1. 喜用屬色＆日常穿搭（最優先）</h4>'+
+            '<div class="swatch-row">'+
+              xiOut.swatches.slice(0,3).map(function(s){return '<span class="swatch-pill"><span class="swatch-dot" style="background:'+s.c+'"></span>首選'+c.xiFirst+'：'+esc(s.n)+'</span>';}).join("")+
+              secXiSwatches.map(function(s){return '<span class="swatch-pill"><span class="swatch-dot" style="background:'+s.c+'"></span>次選'+c.xiWx[1]+'：'+esc(s.n)+'</span>';}).join("")+
+            '</div>'+
+            '<p>日常主色優先穿<b>「'+c.xiFirst+'行：'+esc(xiOut.mainName)+'」</b>。'+(jiNames?'忌神色（'+esc(jiNames)+'）建議當小面積點綴就好，避免整身同色。':'')+'</p>'+
+            '<div class="z-actions"><button type="button" class="next-btn" data-apply-xi="outfit">👕 帶入下方全身穿搭視覺圖試穿</button></div>'+
+          '</div>'+
+          '<div class="adv-card">'+
+            '<h4>🩺 2. 身體易弱部位＆養生重點</h4>'+
+            '<p><b>命盤最缺／偏弱（'+c.lowWx+'，'+Math.round(c.share[c.lowWx]*100)+'%）：</b>多顧<b>'+lowData.zang+lowData.fu+'、'+lowData.guan+'、'+lowData.ti+'</b>。</p>'+
+            '<p><b>命盤最旺易緊繃（'+c.highWx+'，'+Math.round(c.share[c.highWx]*100)+'%）：</b>注意「'+highData.hurtHead.split("（")[0]+'」，常見不適：'+highData.hurtSyms.slice(0,3).join("、")+'。</p>'+
+            '<div class="z-actions"><button type="button" class="next-btn" data-apply-xi="body">🧍 去人體圖看我該顧的部位</button></div>'+
+          '</div>'+
+          '<div class="adv-card">'+
+            '<h4>🧠 3. 情緒調理與舒壓法</h4>'+
+            '<p>你命盤中<b>「'+c.highWx+'」</b>偏旺，壓力大時較容易偏向<b>「'+highData.zhi+'」</b>的情緒反應。</p>'+
+            '<p><b>專屬解法：</b>用<b>「'+esc(highData.cureHead)+'」</b>（'+esc(highData.cureRule.split("：")[0])+'）來中和——'+esc(highData.cureShort)+'</p>'+
+          '</div>'+
+          '<div class="adv-card">'+
+            '<h4>🥗 4. 飲食五味＆作息調養</h4>'+
+            '<p>'+esc(xiLife.diet)+'</p>'+
+          '</div>'+
+          '<div class="adv-card">'+
+            '<h4>🧭 5. 幸運方位＆生活小物</h4>'+
+            '<p>'+esc(xiLife.space)+'</p>'+
+            '<p><b>隨身好物：</b>'+esc(xiLife.item)+'</p>'+
+          '</div>'+
+          '<div class="adv-card">'+
+            '<h4>🐾 6. 生肖本命 vs 八字喜用對照</h4>'+
+            '<p>你的生肖是<b>'+zObj.ico+'屬'+zObj.name+'（年支屬'+zElName+'）</b>，天生要多顧：'+esc(zObj.weakMain)+'。</p>'+
+            '<p><b>穿搭優先順序：</b>'+(zElName===c.xiFirst?'你的生肖本命剛好和喜用神同屬「'+c.xiFirst+'」，穿'+esc(xiOut.mainName)+'最合拍！':'日常招好運以八字喜用神<b>「'+c.xiFirst+'（'+esc(xiOut.mainName)+'）」</b>為主；情緒急救則看當下情緒的相剋平衡色。')+'</p>'+
+          '</div>'+
+        '</div>'+
+        '<ul class="xy-why-list">'+c.reasons.map(function(r){return '<li>'+esc(r)+'</li>';}).join("")+'</ul>'+
+      '</div>'+
+    '</article>';
+}
+
+function applyProfileCalc(calc, slotIdx){
+  activeCalc = calc;
+  if(typeof slotIdx === "number") activeProfileIdx = slotIdx;
+  if(calc){
+    activeZodiac = calc.zodiacId;
+    outfitMode = "self";
+    selectKey(WX_TO_KEY[calc.xiFirst], { keepInput:true, keepZodiac:true });
+  }
+  renderProfBanner();
+  renderSlotGrid();
+  renderXyResult();
 }
 
 function renderColorQuick(){
@@ -1585,10 +2103,12 @@ function selectKey(k, opts){
   if(!DATA[k]) return;
   activeKey = k;
   if(!opts || !opts.keepInput) qInput.value = "";
-  var curZ = ZODIACS.filter(function(z){ return z.id === activeZodiac; })[0];
-  if(!curZ || curZ.el !== k){
-    var firstZ = ZODIACS.filter(function(z){ return z.el === k; })[0];
-    if(firstZ) activeZodiac = firstZ.id;
+  if(!opts || !opts.keepZodiac){
+    var curZ = ZODIACS.filter(function(z){ return z.id === activeZodiac; })[0];
+    if(!curZ || curZ.el !== k){
+      var firstZ = ZODIACS.filter(function(z){ return z.el === k; })[0];
+      if(firstZ) activeZodiac = firstZ.id;
+    }
   }
   reliefArea.innerHTML = reliefCardHtml(k, "");
   renderZodiac();
@@ -1621,6 +2141,62 @@ function runSearch(){
 }
 
 document.addEventListener("click", function(e){
+  if(e.target.closest("#pbWearXi") && activeCalc){
+    outfitMode = "self";
+    selectKey(WX_TO_KEY[activeCalc.xiFirst], { keepInput:true });
+    switchPane("pane-outfit", true);
+    return;
+  }
+  if(e.target.closest("#pbClearProf")){
+    activeCalc = null; activeProfileIdx = -1;
+    renderProfBanner(); renderSlotGrid(); renderXyResult(); renderOutfitStage();
+    return;
+  }
+  var delBtn = e.target.closest("[data-slot-del]");
+  if(delBtn){
+    e.stopPropagation();
+    var di = parseInt(delBtn.getAttribute("data-slot-del"), 10);
+    if(di >= 0 && di < profiles.length){
+      profiles.splice(di, 1);
+      if(activeProfileIdx === di){ activeProfileIdx = -1; }
+      else if(activeProfileIdx > di){ activeProfileIdx--; }
+      saveProfiles(); renderSlotGrid();
+    }
+    return;
+  }
+  var loadCard = e.target.closest("[data-slot-load]");
+  if(loadCard){
+    var li = parseInt(loadCard.getAttribute("data-slot-load"), 10);
+    var p = profiles[li];
+    if(p){
+      xyName.value = p.name || ""; xyY.value = p.y; xyM.value = p.m; xyD.value = p.d; xyH.value = String(p.h);
+      xyErr.textContent = "";
+      var res = calcBaziProfile(p);
+      if(res.error){ xyErr.textContent = res.error; return; }
+      applyProfileCalc(res, li);
+      var xr = document.getElementById("xyResultArea");
+      if(xr) xr.scrollIntoView({ behavior:"smooth", block:"nearest" });
+    }
+    return;
+  }
+  var emptySlot = e.target.closest("[data-slot-empty]");
+  if(emptySlot){
+    xyName.focus();
+    return;
+  }
+  var ap = e.target.closest("[data-apply-xi]");
+  if(ap && activeCalc){
+    var act = ap.getAttribute("data-apply-xi");
+    if(act === "outfit"){
+      outfitMode = "self";
+      selectKey(WX_TO_KEY[activeCalc.xiFirst], { keepInput:true });
+      switchPane("pane-outfit", true);
+    }else if(act === "body"){
+      selectKey(WX_TO_KEY[activeCalc.lowWx], { keepInput:true });
+      switchPane("pane-visual", true);
+    }
+    return;
+  }
   var zb = e.target.closest("[data-zodiac]");
   if(zb){
     activeZodiac = zb.getAttribute("data-zodiac");
@@ -1698,14 +2274,76 @@ document.getElementById("qClear").addEventListener("click", function(){
   qInput.focus();
 });
 document.getElementById("btnPrint").addEventListener("click", function(){ window.print(); });
+document.getElementById("btnCalcXy").addEventListener("click", function(){
+  xyErr.textContent = "";
+  var res = calcBaziProfile({ name:xyName.value, y:xyY.value, m:xyM.value, d:xyD.value, h:xyH.value });
+  if(res.error){ xyErr.textContent = res.error; return; }
+  applyProfileCalc(res, -1);
+});
+document.getElementById("btnSaveXy").addEventListener("click", function(){
+  xyErr.textContent = "";
+  var inp = { name:(xyName.value || "").trim(), y:parseInt(xyY.value,10), m:parseInt(xyM.value,10), d:parseInt(xyD.value,10), h:parseInt(xyH.value,10) };
+  var res = calcBaziProfile(inp);
+  if(res.error){ xyErr.textContent = res.error; return; }
+  inp.name = res.name;
+  var existIdx = -1;
+  for(var i = 0; i < profiles.length; i++){
+    if(profiles[i].name === inp.name && profiles[i].y === inp.y && profiles[i].m === inp.m && profiles[i].d === inp.d && profiles[i].h === inp.h){ existIdx = i; break; }
+  }
+  if(existIdx >= 0){
+    profiles[existIdx] = inp;
+    saveProfiles();
+    applyProfileCalc(res, existIdx);
+    xyErr.textContent = "已更新第 "+(existIdx+1)+" 筆資料。";
+    return;
+  }
+  if(profiles.length >= MAX_SLOTS){
+    xyErr.textContent = "12 人資料庫已滿，請先點卡片右上角「×」刪除一筆再存。";
+    return;
+  }
+  profiles.push(inp);
+  saveProfiles();
+  applyProfileCalc(res, profiles.length - 1);
+});
+document.getElementById("btnExportDb").addEventListener("click", function(){
+  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v9", profiles:profiles }, null, 2)], { type:"application/json" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "五行部位_12人喜用神資料庫.json";
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+});
+document.getElementById("btnImportDb").addEventListener("click", function(){ document.getElementById("importDbFile").click(); });
+document.getElementById("importDbFile").addEventListener("change", function(ev){
+  var f = ev.target.files && ev.target.files[0];
+  if(!f) return;
+  var rd = new FileReader();
+  rd.onload = function(){
+    try{
+      var obj = JSON.parse(String(rd.result || "{}"));
+      var arr = Array.isArray(obj) ? obj : (Array.isArray(obj.profiles) ? obj.profiles : []);
+      profiles = arr.filter(function(p){ return p && p.y && p.m && p.d; }).slice(0, MAX_SLOTS);
+      saveProfiles();
+      activeProfileIdx = -1;
+      renderSlotGrid();
+      xyErr.textContent = "已匯入 " + profiles.length + " 筆資料！點卡片即可帶入。";
+    }catch(_){ xyErr.textContent = "匯入失敗：JSON 格式不正確。"; }
+    ev.target.value = "";
+  };
+  rd.readAsText(f, "utf-8");
+});
 
+loadProfiles();
 renderPairResult();
 renderWhyGrid();
 renderEmoGrid();
 renderOutfitGrid();
 renderColorQuick();
+renderSlotGrid();
+renderXyResult();
+renderProfBanner();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=8").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=9").catch(function(){}); }
 })();
 </script>
 </body>
