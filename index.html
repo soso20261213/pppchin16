@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v27">
-<link rel="manifest" href="manifest.webmanifest?v=27">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=27">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=27">
+<meta name="app-version" content="v28">
+<link rel="manifest" href="manifest.webmanifest?v=28">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=28">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=28">
 <title>五行部位・喜用神資料庫・生肖太歲坐向穿搭</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -143,8 +143,9 @@ body{
 .hero-sub{margin:2px 0 0;font-size:.86em;color:var(--mut)}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
-  min-height:40px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line-strong);
-  background:var(--card);color:var(--ink);font:inherit;font-size:.9em;font-weight:800;cursor:pointer;white-space:nowrap;
+  min-height:40px;padding:6px 15px;border-radius:20px;border:1.5px solid var(--line-strong);
+  background:var(--card);color:var(--ink);font:inherit;font-size:.9em;font-weight:800;cursor:pointer;
+  white-space:normal;text-align:center;line-height:1.35;max-width:100%;
 }
 .btn:hover{background:var(--tray)}
 .btn-primary{background:linear-gradient(180deg,#276354 0%,#1a473c 100%);border-color:#15382f;color:#fff}
@@ -267,8 +268,9 @@ body{
 .next-meta{font-size:.86em;color:var(--mut);font-weight:700}
 .next-btns{display:flex;flex-wrap:wrap;gap:7px}
 .next-btn{
-  min-height:36px;padding:4px 13px;border-radius:999px;border:1.5px solid var(--jade2);
-  background:#fff;color:var(--jade);font:inherit;font-size:.88em;font-weight:800;cursor:pointer;white-space:nowrap;
+  min-height:36px;padding:6px 13px;border-radius:20px;border:1.5px solid var(--jade2);
+  background:#fff;color:var(--jade);font:inherit;font-size:.88em;font-weight:800;cursor:pointer;
+  white-space:normal;text-align:left;line-height:1.4;max-width:100%;word-break:break-word;
 }
 .next-btn:hover{background:#edf5f0}
 .empty-msg{padding:18px;border-radius:14px;background:#faf6ee;border:1.5px dashed var(--line-strong);text-align:center;color:var(--mut);font-weight:700}
@@ -508,7 +510,7 @@ body{
 .z-btn.on{border-color:var(--jade);background:#e8f4ee;box-shadow:0 3px 10px rgba(30,75,64,.16)}
 .z-card{
   background:#fff;border:1.5px solid #e1d5c1;border-radius:14px;padding:13px 15px;
-  display:flex;flex-direction:column;gap:10px;
+  display:flex;flex-direction:column;gap:10px;min-width:0;
 }
 .z-card-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .z-card-title{font-size:1.08em;font-weight:900;color:var(--ink);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
@@ -527,7 +529,7 @@ body{
 .z-sub.weak h4{color:#8f161b}
 .z-sub.wear h4{color:#174a3a}
 .z-sub p{margin:0}
-.z-actions{display:flex;flex-wrap:wrap;gap:7px;padding-top:2px}
+.z-actions{display:flex;flex-wrap:wrap;gap:7px;padding-top:2px;min-width:0}
 
 /* Active Profile Banner & Useful God (喜用神) + 12-Slot Database */
 .prof-banner{
@@ -710,9 +712,9 @@ body{
   <header class="hero">
     <div class="hero-left">
       <button type="button" class="mob-menu-btn" id="btnMobMenu" aria-label="開啟左側分類選單" aria-expanded="false" aria-controls="sideNav">☰</button>
-      <img class="hero-ic" src="icon-192.png?v=27" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=28" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v27</span></h1>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v28</span></h1>
         <p class="hero-sub" id="heroSub">左側切換分類：情緒消解・喜用神資料庫・生肖弱點與流年太歲提示・穿搭圖</p>
       </div>
     </div>
@@ -1136,7 +1138,7 @@ body{
     </main>
   </div>
 
-  <footer class="foot">五行部位 v27｜傳統五行相生相剋、五行根本喜用神、十神流年提醒、流年太歲、12 生肖易弱部位與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v28｜傳統五行相生相剋、五行根本喜用神、十神流年提醒、流年太歲、12 生肖易弱部位與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 快捷檢視彈窗（人體該顧部位圖／喜用色全身穿搭，不跳離原閱讀畫面） -->
@@ -2314,9 +2316,9 @@ function renderZodiac(){
         '</div>'+
       '</div>'+
       '<div class="z-actions">'+
-        '<button type="button" class="next-btn" data-z-try="self">✨ 下方視覺圖試穿：屬'+z.name+'本命色（'+esc(o.mainName)+'）</button>'+
-        '<button type="button" class="next-btn" data-z-try="feed">💧 下方視覺圖試穿：補弱滋養色（'+d.feedRule.split("：")[0]+'・'+esc(feedO.mainName)+'）</button>'+
-        '<button type="button" class="next-btn" data-z-try="cure">🛡️ 下方視覺圖試穿：情緒降溫色（'+d.cureRule.split("：")[0]+'）</button>'+
+        '<button type="button" class="next-btn" data-z-try="self">✨ 試穿本命色（屬'+z.name+'・'+esc(o.mainName)+'）</button>'+
+        '<button type="button" class="next-btn" data-z-try="feed">💧 試穿補弱色（'+d.feedRule.split("：")[0]+'・'+esc(feedO.mainName)+'）</button>'+
+        '<button type="button" class="next-btn" data-z-try="cure">🛡️ 試穿降溫色（'+d.cureRule.split("：")[0]+'）</button>'+
       '</div>'+
     '</div>';
 }
@@ -2822,7 +2824,7 @@ document.getElementById("btnSaveXy").addEventListener("click", function(){
   applyProfileCalc(res, profiles.length - 1);
 });
 document.getElementById("btnExportDb").addEventListener("click", function(){
-  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v27", profiles:profiles }, null, 2)], { type:"application/json" });
+  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v28", profiles:profiles }, null, 2)], { type:"application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "五行部位_12人喜用神資料庫.json";
@@ -3106,7 +3108,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v27｜傳統五行相生相剋、五行根本喜用神、十神流年提醒、太歲與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v28｜傳統五行相生相剋、五行根本喜用神、十神流年提醒、太歲與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
@@ -3364,7 +3366,7 @@ renderSlotGrid();
 renderXyResult();
 renderProfBanner();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=27").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=28").catch(function(){}); }
 })();
 </script>
 </body>
