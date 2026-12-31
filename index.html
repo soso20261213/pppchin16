@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v15">
-<link rel="manifest" href="manifest.webmanifest?v=15">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=15">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=15">
+<meta name="app-version" content="v16">
+<link rel="manifest" href="manifest.webmanifest?v=16">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=16">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=16">
 <title>五行部位・喜用神資料庫・生肖太歲穿搭與情緒消解</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,14 +63,43 @@ body{
   padding:12px;box-shadow:0 6px 20px rgba(64,49,28,.06);
   display:flex;flex-direction:column;gap:10px;
 }
-@media(max-width:700px){.side-nav{position:static;padding:10px}}
 .side-lbl{
   font-size:.78em;font-weight:900;color:var(--mut);letter-spacing:.06em;
   padding:0 6px;display:flex;align-items:center;justify-content:space-between;
 }
 .side-list{display:flex;flex-direction:column;gap:5px}
+/* Mobile Hamburger Button & Slide-Out Left Drawer */
+.mob-menu-btn{
+  display:none;align-items:center;justify-content:center;
+  width:44px;height:44px;flex:0 0 44px;border-radius:12px;
+  border:1.5px solid #1e4b40;background:linear-gradient(180deg,#276354 0%,#1a473c 100%);
+  color:#fff;font-size:1.35rem;font-weight:900;cursor:pointer;line-height:1;
+  box-shadow:0 3px 10px rgba(26,71,60,.22);
+}
+.side-close{
+  display:none;align-items:center;justify-content:center;
+  min-height:30px;padding:2px 10px;border-radius:999px;
+  border:1px solid #d5c7b0;background:#faf6ee;color:var(--ink);
+  font:inherit;font-size:.82em;font-weight:800;cursor:pointer;
+}
+.nav-backdrop{
+  display:none;position:fixed;inset:0;z-index:940;
+  background:rgba(28,22,17,.52);backdrop-filter:blur(1px);
+}
+.nav-backdrop.on{display:block}
 @media(max-width:700px){
-  .side-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(155px,48%),1fr));gap:6px}
+  .mob-menu-btn{display:inline-flex}
+  .side-close{display:inline-flex}
+  .side-nav{
+    position:fixed;top:0;left:0;bottom:0;z-index:950;
+    width:min(286px,84vw);max-width:86vw;border-radius:0 20px 20px 0;
+    padding:16px 14px max(24px,env(safe-area-inset-bottom));
+    overflow-y:auto;transform:translateX(-108%);
+    transition:transform .22s cubic-bezier(.22,.9,.32,1);
+    box-shadow:8px 0 32px rgba(20,16,12,.28);
+  }
+  .side-nav.open{transform:translateX(0)}
+  .side-list{display:flex;flex-direction:column;gap:6px}
 }
 .side-btn{
   width:100%;text-align:left;min-height:42px;padding:8px 11px;border-radius:12px;
@@ -637,7 +666,7 @@ body{
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff;padding:0;font-size:10.5pt}
-  .hero-actions,.search-bar,.next-btns,.sub-tabs,.side-nav,.seg-mini,.xy-form-box,.slot-grid,.prof-banner-btns,.z-actions,.outfit-mode-bar,.color-quick,.img-modal,.pillars-row,.xy-why-list,.xy-priv{display:none!important}
+  .hero-actions,.search-bar,.next-btns,.sub-tabs,.side-nav,.mob-menu-btn,.nav-backdrop,.seg-mini,.xy-form-box,.slot-grid,.prof-banner-btns,.z-actions,.outfit-mode-bar,.color-quick,.img-modal,.pillars-row,.xy-why-list,.xy-priv{display:none!important}
   .app-shell{display:block!important}
   .tab-pane{display:none!important}
   .tab-pane.on{display:block!important;margin-top:8px}
@@ -656,9 +685,10 @@ body{
 <div class="wrap">
   <header class="hero">
     <div class="hero-left">
-      <img class="hero-ic" src="icon-192.png?v=15" alt="五行部位">
+      <button type="button" class="mob-menu-btn" id="btnMobMenu" aria-label="開啟左側分類選單" aria-expanded="false" aria-controls="sideNav">☰</button>
+      <img class="hero-ic" src="icon-192.png?v=16" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v15</span></h1>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v16</span></h1>
         <p class="hero-sub" id="heroSub">左側切換分類：情緒消解・喜用神資料庫・生肖弱點與流年太歲提示・穿搭圖</p>
       </div>
     </div>
@@ -672,9 +702,10 @@ body{
   <section class="prof-banner" id="profBanner" aria-live="polite"></section>
 
   <!-- 左側分類欄 ＋ 右側主內容 -->
+  <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
   <div class="app-shell">
-    <aside class="side-nav" aria-label="功能分類側邊欄">
-      <div class="side-lbl"><span>📂 功能類別</span></div>
+    <aside class="side-nav" id="sideNav" aria-label="功能分類側邊欄">
+      <div class="side-lbl"><span>📂 功能類別</span><button type="button" class="side-close" id="btnCloseNav" aria-label="關閉選單">✕ 關閉</button></div>
       <nav class="side-list" id="subTabs" role="tablist" aria-label="切換功能類別">
         <button type="button" class="side-btn on" data-pane="pane-mood"><span class="sb-ico">💡</span><span>情緒消解＆速查</span></button>
         <button type="button" class="side-btn" data-pane="pane-visual"><span class="sb-ico">🎨</span><span>人體圖＋生剋星圖</span></button>
@@ -1081,7 +1112,7 @@ body{
     </main>
   </div>
 
-  <footer class="foot">五行部位 v15｜傳統五行相生相剋、八字喜用神、流年太歲自動提示、12 生肖易弱部位與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v16｜傳統五行相生相剋、八字喜用神、流年太歲自動提示、12 生肖易弱部位與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 長圖檔預覽與下載／列印 PDF 視窗 -->
@@ -1899,8 +1930,24 @@ function hourLabel(h){
 
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];});}
 
+var sideNav = document.getElementById("sideNav");
+var navBackdrop = document.getElementById("navBackdrop");
+var btnMobMenu = document.getElementById("btnMobMenu");
+function setSideOpen(open){
+  if(!sideNav) return;
+  sideNav.classList.toggle("open", !!open);
+  if(navBackdrop) navBackdrop.classList.toggle("on", !!open);
+  if(btnMobMenu) btnMobMenu.setAttribute("aria-expanded", open ? "true" : "false");
+}
+if(btnMobMenu) btnMobMenu.addEventListener("click", function(){ setSideOpen(!sideNav.classList.contains("open")); });
+var btnCloseNav = document.getElementById("btnCloseNav");
+if(btnCloseNav) btnCloseNav.addEventListener("click", function(){ setSideOpen(false); });
+if(navBackdrop) navBackdrop.addEventListener("click", function(){ setSideOpen(false); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") setSideOpen(false); });
+
 function switchPane(paneId, shouldScroll){
   activePane = paneId;
+  setSideOpen(false);
   document.querySelectorAll("#subTabs button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-pane") === paneId); });
   document.querySelectorAll(".tab-pane").forEach(function(p){ p.classList.toggle("on", p.id === paneId); });
   if(shouldScroll){
@@ -2530,6 +2577,7 @@ document.addEventListener("click", function(e){
     var goMood = pick.getAttribute("data-go-mood") === "1";
     var jumpOutfit = pick.getAttribute("data-jump-outfit") === "1";
     var inOutfit = !!pick.closest("#pane-outfit");
+    if(pick.closest("#sideNav")) setSideOpen(false);
     if(inOutfit) outfitMode = "self";
     selectKey(k, { keepInput:true });
     if(goMood){ switchPane("pane-mood", true); }
@@ -2893,7 +2941,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v15｜傳統五行相生相剋、喜用神、流年太歲自動提示與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v16｜傳統五行相生相剋、喜用神、流年太歲自動提示與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
@@ -2948,7 +2996,7 @@ renderSlotGrid();
 renderXyResult();
 renderProfBanner();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=15").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=16").catch(function(){}); }
 })();
 </script>
 </body>
