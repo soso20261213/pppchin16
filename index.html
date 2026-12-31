@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v19">
-<link rel="manifest" href="manifest.webmanifest?v=19">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=19">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=19">
+<meta name="app-version" content="v20">
+<link rel="manifest" href="manifest.webmanifest?v=20">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=20">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=20">
 <title>五行部位・喜用神資料庫・生肖太歲坐向穿搭</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -711,9 +711,9 @@ body{
   <header class="hero">
     <div class="hero-left">
       <button type="button" class="mob-menu-btn" id="btnMobMenu" aria-label="開啟左側分類選單" aria-expanded="false" aria-controls="sideNav">☰</button>
-      <img class="hero-ic" src="icon-192.png?v=19" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=20" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v19</span></h1>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v20</span></h1>
         <p class="hero-sub" id="heroSub">左側切換分類：情緒消解・喜用神資料庫・生肖弱點與流年太歲提示・穿搭圖</p>
       </div>
     </div>
@@ -978,7 +978,7 @@ body{
         <input type="file" id="importDbFile" accept=".json,application/json" style="display:none">
       </div>
     </div>
-    <p class="hint">輸入「國曆 年・月・日・時辰」，依節氣四柱＋調候／扶抑／病藥三法自動判斷喜用神（與「嫻嫻算算」同套演算法）；可儲存最多 <b>12 位親友資料</b>在本機瀏覽器，點一下即可帶入並自動產出穿搭、養生、情緒、飲食、方位全方位建議。</p>
+    <p class="hint">輸入「國曆 年・月・日・時辰」，依<b>「五行根本」</b>（日主強弱扶抑＋五行偏旺／偏缺補偏救弊＋相生通關）自動判斷喜用神，直接對照五行比例一眼看懂；可存最多 <b>12 位親友資料</b>，帶入即產出穿搭、養生、情緒、飲食、坐向全方位建議。</p>
 
     <div class="xy-form-box">
       <div class="xy-fields">
@@ -1137,7 +1137,7 @@ body{
     </main>
   </div>
 
-  <footer class="foot">五行部位 v19｜傳統五行相生相剋、八字喜用神、流年太歲、12 生肖易弱部位、坐向與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v20｜傳統五行相生相剋、五行根本喜用神、流年太歲、12 生肖易弱部位、坐向與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 坐向判斷白話圖解彈窗（房向／書桌／床位一次搞懂） -->
@@ -1917,45 +1917,56 @@ function calcBaziProfile(inp){
   else if(ratio > 0.36){ strength = "偏弱"; strong = false; }
   else { strength = "身弱"; strong = false; }
   var monthSS = shiShen(dayP.g, CANG_MAP[monthP.z][0][0]);
-  var sc = {}; WX.forEach(function(w){ sc[w] = { tiaohou:0, fuyi:0, bingyao:0, total:0 }; });
+  var sc = {}; WX.forEach(function(w){ sc[w] = { fuyi:0, balance:0, total:0 }; });
   var reasons = [];
-  var tiao = TIAOHOU_TABLE[dayP.g][monthP.z], tiaoWx = [GAN_WX[tiao[0]], GAN_WX[tiao[1]]];
-  sc[tiaoWx[0]].tiaohou += 4;
-  sc[tiaoWx[1]].tiaohou += (tiaoWx[1] === tiaoWx[0] ? 0.5 : 3);
-  reasons.push("【調候・看季節】生於"+ZHI[monthP.z]+"月（"+MONTH_CLIMATE[monthP.z]+"），優先以「"+tiaoWx[0]+(tiaoWx[1]!==tiaoWx[0]?"、"+tiaoWx[1]:"")+"」調和氣候。");
-  var scale = (strength === "身強" || strength === "身弱") ? 1 : 0.7;
-  if(strong === true){
-    sc[WX[(dw + 1) % 5]].fuyi = 3 * scale; sc[WX[(dw + 2) % 5]].fuyi = 3 * scale; sc[WX[(dw + 3) % 5]].fuyi = 2 * scale;
-    sc[WX[dw]].fuyi = -3 * scale; sc[WX[(dw + 4) % 5]].fuyi = -3 * scale;
-    reasons.push("【扶抑・看強弱】日主"+GAN[dayP.g]+dayWx+strength+"（幫身約"+Math.round(ratio*100)+"%），宜洩宜剋：喜"+WX[(dw+1)%5]+"、"+WX[(dw+2)%5]+"、"+WX[(dw+3)%5]+"，忌再補"+WX[dw]+"、"+WX[(dw+4)%5]+"。");
-  }else if(strong === false){
-    sc[WX[(dw + 4) % 5]].fuyi = 3 * scale; sc[WX[dw]].fuyi = 3 * scale;
-    sc[WX[(dw + 1) % 5]].fuyi = -2 * scale; sc[WX[(dw + 2) % 5]].fuyi = -3 * scale; sc[WX[(dw + 3) % 5]].fuyi = -3 * scale;
-    reasons.push("【扶抑・看強弱】日主"+GAN[dayP.g]+dayWx+strength+"（幫身約"+Math.round(ratio*100)+"%），宜生宜扶：喜印星"+WX[(dw+4)%5]+"與同類"+WX[dw]+"扶身。");
-  }else{
-    reasons.push("【扶抑・看強弱】日主"+GAN[dayP.g]+dayWx+"中和（幫身約"+Math.round(ratio*100)+"%），強弱平衡，以調候與病藥為主。");
-  }
   var share = {}; WX.forEach(function(w){ share[w] = score[w] / total; });
-  var diseases = WX.filter(function(w){ return share[w] >= 0.30; });
-  diseases.forEach(function(bing){
-    var bi = WX.indexOf(bing), keYao = WX[(bi + 3) % 5], xieYao = WX[(bi + 1) % 5];
-    sc[bing].bingyao -= 2;
-    if(share[keYao] < 0.30) sc[keYao].bingyao += 2;
-    if(share[xieYao] < 0.30) sc[xieYao].bingyao += 1.5;
+  var selfW = WX[dw], motherW = WX[(dw + 4) % 5], childW = WX[(dw + 1) % 5], wealthW = WX[(dw + 2) % 5], officerW = WX[(dw + 3) % 5];
+
+  /* 1. 五行根本：日主扶抑（虛則補其母、強則洩其勢） */
+  var scale = (strength === "身強" || strength === "身弱") ? 1 : 0.75;
+  if(strong === true){
+    sc[childW].fuyi = 3 * scale; sc[wealthW].fuyi = 2.8 * scale; sc[officerW].fuyi = 2.2 * scale;
+    sc[selfW].fuyi = -3 * scale; sc[motherW].fuyi = -2.8 * scale;
+    reasons.push("【五行扶抑・強者宜洩剋】日主「"+GAN[dayP.g]+dayWx+"」"+strength+"（同類"+selfW+"＋母行"+motherW+"共佔 "+Math.round(ratio*100)+"%），力量已足，依五行根本宜用「"+childW+"（我生洩秀）、"+wealthW+"（我剋耗力）、"+officerW+"（剋我節制）」讓氣流通，忌再補"+selfW+"、"+motherW+"。");
+  }else if(strong === false){
+    sc[motherW].fuyi = 3.2 * scale; sc[selfW].fuyi = 2.8 * scale;
+    sc[childW].fuyi = -2 * scale; sc[wealthW].fuyi = -2.6 * scale; sc[officerW].fuyi = -3 * scale;
+    reasons.push("【五行扶抑・弱者宜生扶】日主「"+GAN[dayP.g]+dayWx+"」"+strength+"（同類"+selfW+"＋母行"+motherW+"只佔 "+Math.round(ratio*100)+"%），底氣偏弱，依中醫與五行根本「虛則補其母」優先補「"+motherW+"（生我母行）」與「"+selfW+"（同類助身）」，減少"+officerW+"、"+wealthW+"、"+childW+"耗損。");
+  }else{
+    reasons.push("【五行扶抑・中和求流通】日主「"+GAN[dayP.g]+dayWx+"」中和（幫身佔 "+Math.round(ratio*100)+"%），強弱接近平衡，以補偏缺、抑過旺讓五行順暢流通為主。");
+  }
+
+  /* 2. 五行偏旺／偏缺補偏救弊 ＋ 相生通關 */
+  var overWx = WX.filter(function(w){ return share[w] >= 0.32; });
+  var lackWx = WX.filter(function(w){ return share[w] <= 0.10; });
+  var balNotes = [];
+  overWx.forEach(function(ow){
+    var oi = WX.indexOf(ow), keW = WX[(oi + 3) % 5], xieW = WX[(oi + 1) % 5];
+    sc[ow].balance -= 2.4;
+    if(share[keW] < 0.28) sc[keW].balance += 1.6;
+    if(share[xieW] < 0.28) sc[xieW].balance += 1.8;
+    balNotes.push("「"+ow+"」偏旺（"+Math.round(share[ow]*100)+"%），宜用"+xieW+"順洩或"+keW+"適度制衡，忌再加重"+ow);
   });
+  lackWx.forEach(function(lw){
+    if(sc[lw].fuyi >= 0){ sc[lw].balance += 1.6; balNotes.push("「"+lw+"」偏弱／缺（"+Math.round(share[lw]*100)+"%），且不背離扶抑方向，優先補齊"); }
+    else { sc[lw].balance += 0.4; }
+  });
+  /* 兩行交戰取通關（例：火旺剋金，取土火生土、土生金） */
   [["金","木","水"],["木","土","火"],["土","水","金"],["水","火","木"],["火","金","土"]].forEach(function(p){
-    if(share[p[0]] >= 0.24 && share[p[1]] >= 0.24 && share[p[2]] < 0.30) sc[p[2]].bingyao += 2;
+    if(share[p[0]] >= 0.26 && share[p[1]] >= 0.26 && share[p[2]] < 0.25){
+      sc[p[2]].balance += 2.0;
+      balNotes.push(p[0]+"與"+p[1]+"皆旺相戰，取「"+p[2]+"」居中通關（"+p[0]+"生"+p[2]+"、"+p[2]+"生"+p[1]+"）");
+    }
   });
-  if(monthSS === "比肩" || monthSS === "劫財"){ sc[WX[(dw + 3) % 5]].bingyao += 1; sc[WX[(dw + 2) % 5]].bingyao += 1; }
-  else if((monthSS === "正印" || monthSS === "偏印") && strong === true){ sc[WX[(dw + 2) % 5]].bingyao += 1; }
-  else if((monthSS === "正官" || monthSS === "七殺") && strong === false){ sc[WX[(dw + 4) % 5]].bingyao += 1; }
-  if(diseases.length) reasons.push("【病藥・調失衡】命盤中「"+diseases.join("、")+"」偏旺（超過 30%），優先以能剋制或疏洩它的五行為藥。");
-  WX.forEach(function(w){ if(sc[w].bingyao > 3) sc[w].bingyao = 3; sc[w].total = Math.round((sc[w].tiaohou + sc[w].fuyi + sc[w].bingyao) * 10) / 10; });
-  var sorted = WX.slice().sort(function(a, b){ return sc[b].total - sc[a].total || sc[b].tiaohou - sc[a].tiaohou || sc[b].bingyao - sc[a].bingyao || sc[b].fuyi - sc[a].fuyi; });
-  var xiWx = sorted.filter(function(w){ return sc[w].total >= 2.5 || (w === tiaoWx[0] && sc[w].total >= 1.5); }).slice(0, 3);
+  if(balNotes.length) reasons.push("【五行補偏與通關】" + balNotes.join("；") + "。");
+  else reasons.push("【五行分布】五氣分布相對均勻，無單一行極端偏旺，直接依日主扶抑方向調養即可。");
+
+  WX.forEach(function(w){ sc[w].total = Math.round((sc[w].fuyi + sc[w].balance) * 10) / 10; });
+  var sorted = WX.slice().sort(function(a, b){ return sc[b].total - sc[a].total || sc[b].fuyi - sc[a].fuyi || share[a] - share[b]; });
+  var xiWx = sorted.filter(function(w){ return sc[w].total >= 1.5; }).slice(0, 2);
   if(!xiWx.length) xiWx = sorted.filter(function(w){ return sc[w].total > 0; }).slice(0, 2);
-  if(!xiWx.length) xiWx = [tiaoWx[0]];
-  var jiWx = sorted.filter(function(w){ return sc[w].total <= -2 && xiWx.indexOf(w) < 0; }).reverse();
+  if(!xiWx.length) xiWx = [sorted[0]];
+  var jiWx = sorted.filter(function(w){ return sc[w].total <= -1.5 && xiWx.indexOf(w) < 0; }).reverse();
   var lowWx = WX.slice().sort(function(a, b){ return share[a] - share[b]; })[0];
   var highWx = WX.slice().sort(function(a, b){ return share[b] - share[a]; })[0];
   return {
@@ -3013,7 +3024,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v19｜傳統五行相生相剋、喜用神、流年太歲、坐向與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v20｜傳統五行相生相剋、五行根本喜用神、流年太歲、坐向與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
@@ -3154,7 +3165,7 @@ renderSlotGrid();
 renderXyResult();
 renderProfBanner();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=19").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=20").catch(function(){}); }
 })();
 </script>
 </body>
