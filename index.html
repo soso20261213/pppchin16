@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v9">
-<link rel="manifest" href="manifest.webmanifest?v=9">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=9">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=9">
+<meta name="app-version" content="v10">
+<link rel="manifest" href="manifest.webmanifest?v=10">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=10">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=10">
 <title>五行部位・喜用神資料庫・生肖穿搭與情緒消解</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -540,15 +540,46 @@ body{
 .adv-card p{margin:0;font-size:.88em;line-height:1.58;color:#2f2822}
 .xy-why-list{margin:0;padding-left:18px;font-size:.84em;color:#4f463c;line-height:1.6}
 
+/* Long Image Export Modal */
+.img-modal{
+  position:fixed;inset:0;z-index:999;background:rgba(28,22,17,.68);
+  display:none;align-items:center;justify-content:center;padding:14px;
+}
+.img-modal.on{display:flex}
+.img-modal-box{
+  width:100%;max-width:680px;max-height:92vh;background:#fffdf8;border-radius:18px;
+  border:1.5px solid #d5c7b0;box-shadow:0 16px 48px rgba(0,0,0,.32);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.img-modal-hd{
+  padding:12px 16px;background:var(--jade);color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.img-modal-hd h3{margin:0;font-size:1.05em;font-weight:900}
+.img-modal-bd{padding:12px 14px;overflow-y:auto;background:#efe8da;text-align:center}
+.img-modal-bd img{width:100%;height:auto;border-radius:12px;box-shadow:0 4px 18px rgba(43,35,29,.18);display:block;margin:0 auto}
+.img-modal-ft{
+  padding:11px 14px;background:#fffdf8;border-top:1px solid #e3dac8;
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+}
+.img-modal-tip{font-size:.82em;color:var(--mut);font-weight:700}
+
 .foot{text-align:center;font-size:.84em;color:var(--mut);padding:4px 0 6px}
 
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff;padding:0;font-size:10.5pt}
-  .hero-actions,.search-bar,.next-btns,.sub-tabs,.seg-mini{display:none!important}
-  .tab-pane{display:block!important;margin-top:10px}
-  .card,.relief-card{box-shadow:none;break-inside:avoid}
+  .hero-actions,.search-bar,.next-btns,.sub-tabs,.seg-mini,.xy-form-box,.slot-grid,.prof-banner-btns,.z-actions,.outfit-mode-bar,.color-quick,.img-modal{display:none!important}
+  .tab-pane{display:none!important}
+  .tab-pane.on{display:block!important;margin-top:8px}
+  .card,.relief-card,.xy-res-card{box-shadow:none;break-inside:avoid}
   .vis-grid{grid-template-columns:1fr 1fr}
+  body.printing-longimg .wrap{display:none!important}
+  body.printing-longimg .img-modal{display:block!important;position:static;background:#fff;padding:0}
+  body.printing-longimg .img-modal-box{max-width:none;max-height:none;border:0;box-shadow:none;border-radius:0}
+  body.printing-longimg .img-modal-hd,body.printing-longimg .img-modal-ft{display:none!important}
+  body.printing-longimg .img-modal-bd{padding:0;background:#fff;overflow:visible}
+  body.printing-longimg .img-modal-bd img{border-radius:0;box-shadow:none;max-width:100%}
 }
 </style>
 </head>
@@ -556,14 +587,15 @@ body{
 <div class="wrap">
   <header class="hero">
     <div class="hero-left">
-      <img class="hero-ic" src="icon-192.png?v=9" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=10" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v9</span></h1>
-        <p class="hero-sub">情緒消解・12 人喜用神資料庫・生肖弱點與生活屬色穿搭，全方位對應</p>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v10</span></h1>
+        <p class="hero-sub">情緒消解・12 人喜用神資料庫・生肖弱點・穿搭視覺圖・一鍵長圖／PDF</p>
       </div>
     </div>
     <div class="hero-actions" style="display:flex;gap:7px;flex-wrap:wrap">
       <button type="button" class="btn" data-go-pane="pane-xiyong">🔮 喜用神／12人資料庫</button>
+      <button type="button" class="btn" id="btnLongImg">🖼️ 匯出長圖（PNG）</button>
       <button type="button" class="btn btn-primary" id="btnPrint">🖨️ 列印／存 PDF</button>
     </div>
   </header>
@@ -959,7 +991,27 @@ body{
     <p class="hint" style="margin:8px 0 0">※ 五體依傳統《黃帝內經》正確對應校正：肝主筋（木）、心主脈（火）、脾主肉（土）、肺主皮毛（金）、腎主骨（水）。五色延伸穿搭色系可切換至上方「👕 五行顏色＆穿搭視覺圖」檢視。</p>
   </section>
 
-  <footer class="foot">五行部位 v9｜傳統五行相生相剋、八字喜用神、12 生肖易弱部位、五色穿搭與中醫情志基礎對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v10｜傳統五行相生相剋、八字喜用神、12 生肖易弱部位、五色穿搭與中醫情志基礎對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+</div>
+
+<!-- 長圖檔預覽與下載／列印 PDF 視窗 -->
+<div class="img-modal" id="imgModal" role="dialog" aria-modal="true" aria-label="長圖檔預覽與下載">
+  <div class="img-modal-box">
+    <div class="img-modal-hd">
+      <h3 id="imgModalTitle">🖼️ 高畫質長圖預覽（PNG）</h3>
+      <button type="button" class="pb-btn" id="btnCloseImgModal">✕ 關閉</button>
+    </div>
+    <div class="img-modal-bd">
+      <img id="longImgPreview" alt="五行部位長圖檔預覽">
+    </div>
+    <div class="img-modal-ft">
+      <span class="img-modal-tip">💡 手機也可直接長按圖片存到相簿，或點右側下載／列印 PDF</span>
+      <div style="display:flex;gap:7px;flex-wrap:wrap">
+        <button type="button" class="btn" id="btnPrintLongImg">🖨️ 列印此長圖／存 PDF</button>
+        <a class="btn btn-primary" id="btnDownloadLongImg" download="五行部位_長圖.png" href="#" style="text-decoration:none">⬇️ 下載長圖 PNG</a>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1848,6 +1900,7 @@ function renderProfBanner(){
     '<div class="prof-banner-btns">'+
       '<button type="button" class="pb-btn" data-go-pane="pane-xiyong">📋 看全方位建議</button>'+
       '<button type="button" class="pb-btn" id="pbWearXi">👕 試穿喜用色</button>'+
+      '<button type="button" class="pb-btn" data-export-img="1">🖼️ 匯出長圖</button>'+
       '<button type="button" class="pb-btn" id="pbClearProf">✕ 取消帶入</button>'+
     '</div>';
 }
@@ -1948,6 +2001,10 @@ function renderXyResult(){
           '</div>'+
         '</div>'+
         '<ul class="xy-why-list">'+c.reasons.map(function(r){return '<li>'+esc(r)+'</li>';}).join("")+'</ul>'+
+        '<div class="z-actions" style="justify-content:flex-end;padding-top:4px">'+
+          '<button type="button" class="btn" data-export-img="1">🖼️ 匯出這份長圖（PNG）</button>'+
+          '<button type="button" class="btn btn-primary" id="btnPrintXy">🖨️ 列印／存 PDF</button>'+
+        '</div>'+
       '</div>'+
     '</article>';
 }
@@ -2141,6 +2198,8 @@ function runSearch(){
 }
 
 document.addEventListener("click", function(e){
+  if(e.target.closest("[data-export-img]")){ exportLongImage(); return; }
+  if(e.target.closest("#btnPrintXy")){ window.print(); return; }
   if(e.target.closest("#pbWearXi") && activeCalc){
     outfitMode = "self";
     selectKey(WX_TO_KEY[activeCalc.xiFirst], { keepInput:true });
@@ -2333,6 +2392,301 @@ document.getElementById("importDbFile").addEventListener("change", function(ev){
   rd.readAsText(f, "utf-8");
 });
 
+/* ============ 高畫質長圖檔（PNG）產生器（純前端 Canvas，零相依、離線可用） ============ */
+var imgModal = document.getElementById("imgModal");
+var imgModalTitle = document.getElementById("imgModalTitle");
+var longImgPreview = document.getElementById("longImgPreview");
+var btnDownloadLongImg = document.getElementById("btnDownloadLongImg");
+
+function rrPath(ctx, x, y, w, h, r){
+  var rad = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rad);
+  ctx.arcTo(x + w, y + h, x, y + h, rad);
+  ctx.arcTo(x, y + h, x, y, rad);
+  ctx.arcTo(x, y, x + w, y, rad);
+  ctx.closePath();
+}
+function fillRR(ctx, x, y, w, h, r, fill, stroke, lw){
+  rrPath(ctx, x, y, w, h, r);
+  if(fill){ ctx.fillStyle = fill; ctx.fill(); }
+  if(stroke){ ctx.strokeStyle = stroke; ctx.lineWidth = lw || 2; ctx.stroke(); }
+}
+function wrapLines(ctx, text, maxW){
+  var lines = [], cur = "", chars = String(text || "").split("");
+  for(var i = 0; i < chars.length; i++){
+    var ch = chars[i];
+    if(ch === "\n"){ lines.push(cur); cur = ""; continue; }
+    if(ctx.measureText(cur + ch).width > maxW && cur){ lines.push(cur); cur = ch; }
+    else cur += ch;
+  }
+  if(cur) lines.push(cur);
+  return lines;
+}
+function svgToImage(svgStr, cb){
+  var clean = svgStr.indexOf("xmlns=") >= 0 ? svgStr : svgStr.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ');
+  var img = new Image();
+  img.onload = function(){ cb(img); };
+  img.onerror = function(){ cb(null); };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(clean);
+}
+
+function exportLongImage(){
+  var W = 1080, PAD = 42, CW = W - PAD * 2;
+  var FONT = '"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif';
+  var EL_COLOR = { wood:"#3f7d31", fire:"#b82428", earth:"#b47e08", metal:"#495664", water:"#232327" };
+  var c = activeCalc;
+  var focusKey = c ? WX_TO_KEY[c.xiFirst] : activeKey;
+  var focusOut = OUTFIT[focusKey];
+  var focusMode = c ? focusOut.modes.self : (focusOut.modes[outfitMode] || focusOut.modes.self);
+  var zObj = c
+    ? (ZODIACS.filter(function(z){ return z.id === c.zodiacId; })[0] || ZODIACS[0])
+    : (ZODIACS.filter(function(z){ return z.id === activeZodiac; })[0] || ZODIACS[0]);
+
+  svgToImage(outfitLookSvg(focusMode), function(outfitImg){
+    /* 第一輪：估算總高度；第二輪：正式繪製 */
+    var mCanvas = document.createElement("canvas");
+    var mCtx = mCanvas.getContext("2d");
+
+    function buildAndDraw(ctx, dry){
+      var y = 36;
+      var headerColor = c ? "#1e4b40" : (EL_COLOR[activeKey] || "#1e4b40");
+      var d = DATA[activeKey];
+
+      /* 1. 頂部標題橫幅 */
+      var hdH = c ? 164 : 148;
+      if(!dry){
+        fillRR(ctx, PAD, y, CW, hdH, 24, headerColor);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 36px " + FONT;
+        var titleTxt = c
+          ? ("🔮 " + c.name + "・五行喜用神與穿搭全方位長圖")
+          : ("🌿 五行部位・" + d.moodTitle);
+        ctx.fillText(titleTxt, PAD + 30, y + 58);
+
+        ctx.fillStyle = "#f2f7f4";
+        ctx.font = "700 23px " + FONT;
+        var subTxt = c
+          ? (zObj.ico + "屬" + zObj.name + " ｜ 日主 " + c.dayGanName + "（" + c.strength + "） ｜ 首選喜用神：" + c.xiFirst + "★" + (c.xiWx.length > 1 ? "・次選：" + c.xiWx.slice(1).join("、") : "") + (c.jiWx.length ? " ｜ 忌：" + c.jiWx.join("、") : ""))
+          : ("化解原則：" + d.cureHead + "（" + d.cureRule.split("：")[0] + "） ｜ " + d.badge);
+        ctx.fillText(subTxt, PAD + 30, y + 102);
+
+        if(c){
+          ctx.fillStyle = "#ffe699";
+          ctx.font = "800 22px " + FONT;
+          var pilTxt = "四柱：" + c.pillars.map(function(it){ return it.k + " " + GAN[it.p.g] + ZHI[it.p.z] + "(" + GAN_WX[it.p.g] + ZHI_WX[it.p.z] + ")"; }).join("  ・  ");
+          ctx.fillText(pilTxt, PAD + 30, y + 140);
+        }else{
+          ctx.fillStyle = "#ffe699";
+          ctx.font = "800 21px " + FONT;
+          ctx.fillText("五臟：" + d.zang + "　五腑：" + d.fu + "　五官：" + d.guan + "　五體：" + d.ti + "　五志：" + d.zhi, PAD + 30, y + 132);
+        }
+      }
+      y += hdH + 22;
+
+      /* 2. 若有個人喜用神：五行比例條；否則：3 招立即可做消解 */
+      if(c){
+        var barH = 126;
+        if(!dry){
+          fillRR(ctx, PAD, y, CW, barH, 20, "#fffdf8", "#dfd5c3", 2);
+          ctx.fillStyle = "#1e4b40";
+          ctx.font = "900 25px " + FONT;
+          ctx.fillText("📊 命盤五行比例分布（依節氣四柱＋藏干加權）", PAD + 26, y + 40);
+          var bw = (CW - 52 - 48) / 5;
+          WX.forEach(function(w, idx){
+            var bx = PAD + 26 + idx * (bw + 12), by = y + 58;
+            var pct = Math.round(c.share[w] * 100);
+            var k = WX_TO_KEY[w];
+            var tag = w === c.xiFirst ? "★喜用" : (c.xiWx.indexOf(w) >= 0 ? "喜" : (c.jiWx.indexOf(w) >= 0 ? "忌" : ""));
+            ctx.fillStyle = "#2b231d";
+            ctx.font = "900 20px " + FONT;
+            ctx.fillText(w + (tag ? " " + tag : ""), bx, by + 20);
+            ctx.textAlign = "right";
+            ctx.fillText(pct + "%", bx + bw, by + 20);
+            ctx.textAlign = "left";
+            fillRR(ctx, bx, by + 32, bw, 14, 7, "#ece3d3");
+            fillRR(ctx, bx, by + 32, Math.max(14, bw * pct / 100), 14, 7, EL_COLOR[k]);
+          });
+        }
+        y += barH + 22;
+      }else{
+        ctx.font = "700 21px " + FONT;
+        var stepLines = d.doSteps.map(function(s){ return wrapLines(ctx, s.d, CW - 92); });
+        var doH = 66 + stepLines.reduce(function(sum, ls){ return sum + 40 + ls.length * 30 + 14; }, 0);
+        if(!dry){
+          fillRR(ctx, PAD, y, CW, doH, 20, "#edf6f0", "#9ec8ae", 2.5);
+          ctx.fillStyle = "#144636";
+          ctx.font = "900 26px " + FONT;
+          ctx.fillText("✅ 現在怎麼消解？照這 3 招做", PAD + 26, y + 44);
+          var sy = y + 66;
+          d.doSteps.forEach(function(s, idx){
+            var ls = stepLines[idx];
+            var sh = 38 + ls.length * 30;
+            fillRR(ctx, PAD + 24, sy, CW - 48, sh, 14, "#ffffff", "#c6dfd0", 1.5);
+            ctx.fillStyle = "#174a3a";
+            ctx.font = "900 22px " + FONT;
+            ctx.fillText((idx + 1) + ". " + s.t, PAD + 42, sy + 30);
+            ctx.fillStyle = "#2c2620";
+            ctx.font = "700 21px " + FONT;
+            ls.forEach(function(line, li){ ctx.fillText(line, PAD + 42, sy + 60 + li * 30); });
+            sy += sh + 12;
+          });
+        }
+        y += doH + 22;
+      }
+
+      /* 3. 生活穿搭全身視覺圖卡片（含 SVG 繪入＋色票＋單品） */
+      ctx.font = "700 20px " + FONT;
+      var descLs = wrapLines(ctx, focusMode.desc, CW - 360);
+      var avoidLs = wrapLines(ctx, "💡 " + focusMode.avoid, CW - 360);
+      var outH = Math.max(440, 290 + descLs.length * 29 + avoidLs.length * 28);
+      if(!dry){
+        fillRR(ctx, PAD, y, CW, outH, 20, "#fffdf8", "#dfd5c3", 2);
+        ctx.fillStyle = "#1e4b40";
+        ctx.font = "900 26px " + FONT;
+        ctx.fillText("👕 " + focusMode.label + "（" + focusOut.el + "行：" + focusOut.mainName + "）", PAD + 26, y + 44);
+
+        /* 左側全身穿搭 SVG */
+        fillRR(ctx, PAD + 24, y + 64, 292, outH - 88, 16, "#f7f1e6", "#e3dac8", 1.5);
+        if(outfitImg){
+          var iw = 266, ih = 327;
+          ctx.drawImage(outfitImg, PAD + 37, y + 76, iw, ih);
+        }
+
+        /* 右側說明、色票與單品 */
+        var rx = PAD + 338, rw = CW - 364, ry = y + 72;
+        ctx.fillStyle = "#3d352d";
+        ctx.font = "700 20px " + FONT;
+        descLs.forEach(function(line){ ctx.fillText(line, rx, ry + 18); ry += 29; });
+        ry += 8;
+
+        /* 色票圓點 */
+        var swx = rx;
+        focusOut.swatches.forEach(function(sw){
+          var tw = ctx.measureText(sw.n).width + 44;
+          if(swx + tw > rx + rw){ swx = rx; ry += 38; }
+          fillRR(ctx, swx, ry, tw, 30, 15, "#faf6ee", "#d8ccb8", 1.2);
+          ctx.beginPath(); ctx.arc(swx + 15, ry + 15, 8, 0, Math.PI * 2);
+          ctx.fillStyle = sw.c; ctx.fill();
+          ctx.strokeStyle = "rgba(43,35,29,.28)"; ctx.lineWidth = 1.2; ctx.stroke();
+          ctx.fillStyle = "#2b231d"; ctx.font = "800 17px " + FONT;
+          ctx.fillText(sw.n, swx + 28, ry + 21);
+          swx += tw + 8;
+        });
+        ry += 44;
+
+        /* 四項單品 */
+        var items = [
+          { k:"上衣", v:focusMode.top },
+          { k:"下身", v:focusMode.bottom },
+          { k:"包包", v:focusMode.bag },
+          { k:"鞋配件", v:focusMode.acc }
+        ];
+        var iw2 = (rw - 12) / 2;
+        items.forEach(function(it, idx){
+          var ix = rx + (idx % 2) * (iw2 + 12);
+          var iy = ry + Math.floor(idx / 2) * 74;
+          fillRR(ctx, ix, iy, iw2, 64, 12, "#faf6ee", "#e2d7c4", 1.2);
+          fillRR(ctx, ix + 10, iy + 14, 30, 36, 8, it.v.color, "rgba(43,35,29,.28)", 1.3);
+          ctx.fillStyle = "#685e52"; ctx.font = "800 15px " + FONT;
+          ctx.fillText(it.k, ix + 48, iy + 24);
+          ctx.fillStyle = "#2b231d"; ctx.font = "900 18px " + FONT;
+          ctx.fillText(it.v.name.slice(0, 14), ix + 48, iy + 48);
+        });
+        ry += 156;
+
+        /* 小提醒 */
+        fillRR(ctx, rx, ry, rw, avoidLs.length * 28 + 18, 12, "#fdf2ef", "#e6c0b6", 1.2);
+        ctx.fillStyle = "#7a1c1f"; ctx.font = "700 18px " + FONT;
+        avoidLs.forEach(function(line, li){ ctx.fillText(line, rx + 12, ry + 26 + li * 28); });
+      }
+      y += outH + 22;
+
+      /* 4. 下半部：全方位建議（喜用神 6 面向 OR 生肖弱點＋補養原理） */
+      var blocks = [];
+      if(c){
+        var lowD = DATA[WX_TO_KEY[c.lowWx]], highD = DATA[WX_TO_KEY[c.highWx]], xiLife = LIFE_GUIDE[focusKey];
+        var zElName = DATA[zObj.el].name;
+        blocks = [
+          { t:"🩺 身體易弱部位＆養生重點", b:"命盤最缺／偏弱（"+c.lowWx+" "+Math.round(c.share[c.lowWx]*100)+"%）：多顧「"+lowD.zang+lowD.fu+"、"+lowD.guan+"、"+lowD.ti+"」。\n命盤最旺易緊繃（"+c.highWx+" "+Math.round(c.share[c.highWx]*100)+"%）：留意"+highD.hurtHead.split("（")[0]+"（"+highD.hurtSyms.slice(0,3).join("、")+"）。" },
+          { t:"🧠 情緒調理與舒壓法（以情勝情）", b:"命盤中「"+c.highWx+"」較旺，壓力大時易偏向「"+highD.zhi+"」；專屬解法："+highD.cureHead+"（"+highD.cureRule.split("：")[0]+"）——"+highD.cureShort },
+          { t:"🥗 飲食五味＆作息調養", b:xiLife.diet },
+          { t:"🧭 幸運方位＆生活開運小物", b:xiLife.space + "\n隨身好物：" + xiLife.item },
+          { t:"🐾 生肖本命（"+zObj.ico+"屬"+zObj.name+"）vs 八字喜用對照", b:"生肖易弱部位："+zObj.weakMain+"。\n連動小心："+zObj.weakLink+"。\n穿搭順序：日常招好運以八字喜用神「"+c.xiFirst+"（"+focusOut.mainName+"）」優先，情緒急救則看當下情緒相剋平衡色。" }
+        ];
+      }else{
+        blocks = [
+          { t:"🩺 為什麼會不舒服？" + d.hurtHead, b:d.hurtDesc + "\n常見症狀：" + d.hurtSyms.join("、") + "。\n日常滋養：" + d.feedHead + "（" + d.feedRule.split("：")[0] + "）——" + d.feedDetail },
+          { t:"🐾 對應生肖易弱部位（" + zObj.ico + "屬" + zObj.name + "・" + zObj.zhi + "）", b:"主顧部位：" + zObj.weakMain + "。\n連動小心：" + zObj.weakLink + "。\n專屬穿搭公式：" + zObj.wearFormula }
+        ];
+      }
+
+      ctx.font = "700 21px " + FONT;
+      var blkHeights = blocks.map(function(bk){
+        var ls = wrapLines(ctx, bk.b, CW - 92);
+        return { bk:bk, ls:ls, h:54 + ls.length * 30 + 18 };
+      });
+      var secH = 60 + blkHeights.reduce(function(s, item){ return s + item.h + 14; }, 0);
+      if(!dry){
+        fillRR(ctx, PAD, y, CW, secH, 20, "#fffdf8", "#dfd5c3", 2);
+        ctx.fillStyle = "#8f161b";
+        ctx.font = "900 26px " + FONT;
+        ctx.fillText(c ? "📋 全方位個人調養與生活建議" : "🩺 身體對照・生肖弱點與補養重點", PAD + 26, y + 44);
+        var by2 = y + 62;
+        blkHeights.forEach(function(item){
+          fillRR(ctx, PAD + 24, by2, CW - 48, item.h, 14, "#faf6ee", "#e2d7c4", 1.3);
+          ctx.fillStyle = "#1e4b40"; ctx.font = "900 22px " + FONT;
+          ctx.fillText(item.bk.t, PAD + 42, by2 + 34);
+          ctx.fillStyle = "#2c2620"; ctx.font = "700 21px " + FONT;
+          item.ls.forEach(function(line, li){ ctx.fillText(line, PAD + 42, by2 + 66 + li * 30); });
+          by2 += item.h + 14;
+        });
+      }
+      y += secH + 24;
+
+      /* 5. 頁尾 */
+      if(!dry){
+        ctx.fillStyle = "#7a6e60";
+        ctx.font = "700 18px " + FONT;
+        ctx.textAlign = "center";
+        ctx.fillText("五行部位 v10｜傳統五行相生相剋、喜用神、生肖弱點與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.textAlign = "left";
+      }
+      return y + 42;
+    }
+
+    var totalH = buildAndDraw(mCtx, true);
+    var scale = 1.5;
+    var canvas = document.createElement("canvas");
+    canvas.width = Math.round(W * scale);
+    canvas.height = Math.round(totalH * scale);
+    var ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "#f4efe5";
+    ctx.fillRect(0, 0, W, totalH);
+    buildAndDraw(ctx, false);
+
+    var dataUrl = canvas.toDataURL("image/png");
+    var fileLabel = c ? (c.name.replace(/[\\/:*?"<>|]/g, "") + "_喜用神長圖.png") : ("五行部位_" + DATA[activeKey].name + "行穿搭長圖.png");
+    imgModalTitle.textContent = "🖼️ " + fileLabel.replace(".png", "") + "（高畫質長圖 PNG）";
+    longImgPreview.src = dataUrl;
+    btnDownloadLongImg.href = dataUrl;
+    btnDownloadLongImg.download = fileLabel;
+    imgModal.classList.add("on");
+  });
+}
+
+document.getElementById("btnLongImg").addEventListener("click", exportLongImage);
+document.getElementById("btnCloseImgModal").addEventListener("click", function(){ imgModal.classList.remove("on"); });
+imgModal.addEventListener("click", function(e){ if(e.target === imgModal) imgModal.classList.remove("on"); });
+document.getElementById("btnPrintLongImg").addEventListener("click", function(){
+  document.body.classList.add("printing-longimg");
+  window.print();
+  setTimeout(function(){ document.body.classList.remove("printing-longimg"); }, 600);
+});
+window.addEventListener("afterprint", function(){ document.body.classList.remove("printing-longimg"); });
+
 loadProfiles();
 renderPairResult();
 renderWhyGrid();
@@ -2343,7 +2697,7 @@ renderSlotGrid();
 renderXyResult();
 renderProfBanner();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=9").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=10").catch(function(){}); }
 })();
 </script>
 </body>
