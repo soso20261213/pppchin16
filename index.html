@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v21">
-<link rel="manifest" href="manifest.webmanifest?v=21">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=21">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=21">
+<meta name="app-version" content="v22">
+<link rel="manifest" href="manifest.webmanifest?v=22">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=22">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=22">
 <title>五行部位・喜用神資料庫・生肖太歲坐向穿搭</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -273,18 +273,7 @@ body{
 .next-btn:hover{background:#edf5f0}
 .empty-msg{padding:18px;border-radius:14px;background:#faf6ee;border:1.5px dashed var(--line-strong);text-align:center;color:var(--mut);font-weight:700}
 
-/* Clean Section Tabs Below */
-.sub-tabs{
-  display:flex;gap:6px;flex-wrap:wrap;
-  background:#e9e1d2;border:1px solid #dbd0bc;border-radius:14px;padding:5px;
-}
-.sub-tabs button{
-  flex:1 1 auto;min-height:42px;padding:6px 12px;border-radius:10px;border:1px solid transparent;
-  background:transparent;color:#4c4338;font:inherit;font-size:.94em;font-weight:800;cursor:pointer;white-space:nowrap;
-  transition:all .14s;
-}
-.sub-tabs button:hover{background:rgba(255,253,248,.65);color:var(--jade)}
-.sub-tabs button.on{background:linear-gradient(180deg,#276354 0%,#1a473c 100%);color:#fff;border-color:#15382f;box-shadow:0 3px 10px rgba(26,71,60,.24)}
+/* Tab Panes */
 .tab-pane{display:none}
 .tab-pane.on{display:block}
 #pane-mood.on{display:flex;flex-direction:column;gap:14px}
@@ -691,7 +680,7 @@ body{
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff;padding:0;font-size:10.5pt}
-  .hero-actions,.search-bar,.next-btns,.sub-tabs,.side-nav,.mob-menu-btn,.nav-backdrop,.seg-mini,.xy-form-box,.slot-grid,.prof-banner-btns,.z-actions,.outfit-mode-bar,.color-quick,.img-modal,.pillars-row,.xy-why-list,.xy-priv{display:none!important}
+  .hero-actions,.search-bar,.next-btns,.side-nav,.mob-menu-btn,.nav-backdrop,.seg-mini,.xy-form-box,.slot-grid,.prof-banner-btns,.z-actions,.outfit-mode-bar,.color-quick,.img-modal,.pillars-row,.xy-why-list,.xy-priv{display:none!important}
   .app-shell{display:block!important}
   .tab-pane{display:none!important}
   .tab-pane.on{display:block!important;margin-top:8px}
@@ -711,9 +700,9 @@ body{
   <header class="hero">
     <div class="hero-left">
       <button type="button" class="mob-menu-btn" id="btnMobMenu" aria-label="開啟左側分類選單" aria-expanded="false" aria-controls="sideNav">☰</button>
-      <img class="hero-ic" src="icon-192.png?v=21" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=22" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v21</span></h1>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v22</span></h1>
         <p class="hero-sub" id="heroSub">左側切換分類：情緒消解・喜用神資料庫・生肖弱點與流年太歲提示・穿搭圖</p>
       </div>
     </div>
@@ -1137,7 +1126,7 @@ body{
     </main>
   </div>
 
-  <footer class="foot">五行部位 v21｜傳統五行相生相剋、五行根本喜用神、流年太歲、12 生肖易弱部位、坐向與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v22｜傳統五行相生相剋、五行根本喜用神、流年太歲、12 生肖易弱部位、坐向與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 坐向判斷白話圖解彈窗（房向／書桌／床位一次搞懂） -->
@@ -1739,7 +1728,7 @@ var xyD = document.getElementById("xyD");
 var xyH = document.getElementById("xyH");
 var xyLunarYear = document.getElementById("xyLunarYear");
 
-/* 內建農曆表（1899–2051 農曆年，與「嫻嫻算算」同表） */
+/* 內建農曆表（1899–2051 農曆年） */
 var LUNAR_INFO = [88736,96840,59968,119968,91461,51552,86880,87252,44352,92960,95554,59968,111782,91296,84320,84341,21920,44384,46754,111904,119383,119360,107680,107941,84672,22208,88756,55936,120096,125250,119360,54470,42336,84704,76501,92992,55936,60467,59680,90743,86624,42336,41846,87456,44352,111796,95360,92448,108898,86688,87463,42688,87456,88405,46656,111776,119891,108864,45736,86752,43712,44710,88736,55872,60068,119968,51520,51683,86880,88903,44352,93472,95813,92736,91296,91492,84320,87400,21920,44448,46390,111904,111168,119460,107680,117162,84672,22208,24230,55968,120096,125509,119360,107712,42435,84704,88776,27456,55968,93477,59680,53856,86884,42336,84832,87490,44352,113319,95360,92448,109157,86688,42400,43940,87712,95561,47680,111776,119126,108864,103072,86980,43712,87712,88898,55872,60582,58528,51552,51941,103776,43840,44483,93472,125515,92736,91296,106870,84320,38240,22373,46496,93504,111938,111168,119975,107680,84640,84405,38592,46752,55891,121120];
 function lunarInfoMonthDays(code, m){ return (code >> (4 + m)) & 1 ? 30 : 29; }
 function lunarInfoYearDays(code){
@@ -1846,15 +1835,6 @@ function dayPillarIndex(y, m, d){
   var n = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(1949, 9, 1)) / 864e5) % 60;
   return (n + 60) % 60;
 }
-function shiShen(dayGan, otherGan){
-  var dw = WX.indexOf(GAN_WX[dayGan]), ow = WX.indexOf(GAN_WX[otherGan]);
-  var same = (dayGan % 2) === (otherGan % 2), rel = (ow - dw + 5) % 5;
-  if(rel === 0) return same ? "比肩" : "劫財";
-  if(rel === 1) return same ? "食神" : "傷官";
-  if(rel === 2) return same ? "偏財" : "正財";
-  if(rel === 3) return same ? "七殺" : "正官";
-  return same ? "偏印" : "正印";
-}
 function calcBaziProfile(inp){
   var y = parseInt(inp.y, 10), m = parseInt(inp.m, 10), d = parseInt(inp.d, 10), h = parseInt(inp.h, 10);
   if(!y || y < 1900 || y > 2050) return { error:"年份請填 1900–2050。" };
@@ -1908,7 +1888,6 @@ function calcBaziProfile(inp){
   else if(ratio > 0.44){ strength = "中和"; strong = null; }
   else if(ratio > 0.36){ strength = "偏弱"; strong = false; }
   else { strength = "身弱"; strong = false; }
-  var monthSS = shiShen(dayP.g, CANG_MAP[monthP.z][0][0]);
   var sc = {}; WX.forEach(function(w){ sc[w] = { fuyi:0, balance:0, total:0 }; });
   var reasons = [];
   var share = {}; WX.forEach(function(w){ share[w] = score[w] / total; });
@@ -2733,7 +2712,7 @@ document.getElementById("btnSaveXy").addEventListener("click", function(){
   applyProfileCalc(res, profiles.length - 1);
 });
 document.getElementById("btnExportDb").addEventListener("click", function(){
-  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v9", profiles:profiles }, null, 2)], { type:"application/json" });
+  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v22", profiles:profiles }, null, 2)], { type:"application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "五行部位_12人喜用神資料庫.json";
@@ -3017,7 +2996,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v21｜傳統五行相生相剋、五行根本喜用神、流年太歲、坐向與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v22｜傳統五行相生相剋、五行根本喜用神、流年太歲、坐向與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
@@ -3158,7 +3137,7 @@ renderSlotGrid();
 renderXyResult();
 renderProfBanner();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=21").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=22").catch(function(){}); }
 })();
 </script>
 </body>
