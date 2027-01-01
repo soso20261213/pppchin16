@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v35">
-<link rel="manifest" href="manifest.webmanifest?v=35">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=35">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=35">
+<meta name="app-version" content="v36">
+<link rel="manifest" href="manifest.webmanifest?v=36">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=36">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=36">
 <title>五行部位・喜用神・生肖太歲坐向穿搭</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -766,9 +766,9 @@ body{
   <header class="hero">
     <div class="hero-left">
       <button type="button" class="mob-menu-btn" id="btnMobMenu" aria-label="開啟左側分類選單" aria-expanded="false" aria-controls="sideNav">☰</button>
-      <img class="hero-ic" src="icon-192.png?v=35" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=36" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v35</span></h1>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v36</span></h1>
         <p class="hero-sub" id="heroSub">左側切換：情緒消解・五行喜用神・生肖太歲・坐向穿搭</p>
       </div>
     </div>
@@ -1214,7 +1214,7 @@ body{
     </main>
   </div>
 
-  <footer class="foot">五行部位 v35｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考，僅供參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v36｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考，僅供參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 快捷檢視彈窗（人體該顧部位圖／喜用色全身穿搭，不跳離原閱讀畫面） -->
@@ -2514,7 +2514,12 @@ function renderXyResult(){
   var highKey = WX_TO_KEY[c.highWx], highData = DATA[highKey];
   var zObj = ZODIACS.filter(function(z){ return z.id === c.zodiacId; })[0] || ZODIACS[0];
   var zElName = DATA[zObj.el].name;
-  var secXiSwatches = c.xiWx.length > 1 ? OUTFIT[WX_TO_KEY[c.xiWx[1]]].swatches.slice(0,2) : [];
+  var secXiWx = c.xiWx.length > 1 ? c.xiWx[1] : "";
+  var secXiKey = secXiWx ? WX_TO_KEY[secXiWx] : "";
+  var secXiOut = secXiKey ? OUTFIT[secXiKey] : null;
+  var secXiSwatches = secXiOut ? secXiOut.swatches.slice(0,3) : [];
+  var xiM1 = xiOut.modes.self;
+  var xiM2 = secXiOut ? secXiOut.modes.self : null;
   var jiNames = c.jiWx.map(function(w){ return w+"（"+OUTFIT[WX_TO_KEY[w]].mainName+"）"; }).join("、");
 
   xyResultArea.innerHTML =
@@ -2544,14 +2549,18 @@ function renderXyResult(){
         taiSuiBoxHtml(c.zodiacId, c)+
         '<div class="advice-grid">'+
           '<div class="adv-card">'+
-            '<h4>👕 1. 喜用屬色＆日常穿搭（長期 vs 短期分流）</h4>'+
+            '<h4>👕 1. 喜用屬色＆日常雙穿搭方案（首選＋次選）</h4>'+
             '<div class="swatch-row">'+
               xiOut.swatches.slice(0,3).map(function(s){return '<span class="swatch-pill"><span class="swatch-dot" style="background:'+s.c+'"></span>首選'+c.xiFirst+'：'+esc(s.n)+'</span>';}).join("")+
-              secXiSwatches.map(function(s){return '<span class="swatch-pill"><span class="swatch-dot" style="background:'+s.c+'"></span>次選'+c.xiWx[1]+'：'+esc(s.n)+'</span>';}).join("")+
+              secXiSwatches.map(function(s){return '<span class="swatch-pill"><span class="swatch-dot" style="background:'+s.c+'"></span>次選'+secXiWx+'：'+esc(s.n)+'</span>';}).join("")+
             '</div>'+
-            '<p><b>🌟 日常主色（長期）：</b>優先穿喜用神<b>「'+c.xiFirst+'行：'+esc(xiOut.mainName)+'」</b>。'+(jiNames?'忌神色（'+esc(jiNames)+'）僅作小面積點綴，避免整身同色。':'')+'</p>'+
-            '<p><b>🛡️ 情緒降溫色（短期）：</b>僅在當下生氣、亢奮、焦慮等情緒過旺時，臨時用「相剋五行色」中和降躁，平復後仍回到喜用色。</p>'+
-            '<div class="z-actions"><button type="button" class="next-btn" data-apply-xi="outfit">👕 看喜用色全身穿搭圖</button></div>'+
+            '<p><b>🌟 穿搭方案一（首選「'+c.xiFirst+'★」・'+esc(xiOut.mainName)+'）：</b>上衣「'+esc(xiM1.top.name)+'」＋下身「'+esc(xiM1.bottom.name)+'」＋包「'+esc(xiM1.bag.name)+'」＋配件「'+esc(xiM1.acc.name)+'」。</p>'+
+            (xiM2 ? '<p><b>✨ 穿搭方案二（次選「'+secXiWx+'」・'+esc(secXiOut.mainName)+'）：</b>上衣「'+esc(xiM2.top.name)+'」＋下身「'+esc(xiM2.bottom.name)+'」＋包「'+esc(xiM2.bag.name)+'」＋配件「'+esc(xiM2.acc.name)+'」（可單穿或與首選「'+c.xiFirst+'」混搭）。</p>' : '')+
+            '<p><b>🛡️ 忌神＆降溫提醒：</b>'+(jiNames?'忌神色（'+esc(jiNames)+'）僅作小面積點綴，避免整身同色。':'')+'僅在當下生氣、亢奮、焦慮過旺時，臨時用相剋色降溫，平復後回到喜用色。</p>'+
+            '<div class="z-actions">'+
+              '<button type="button" class="next-btn" data-apply-xi="outfit">👕 看首選「'+c.xiFirst+'」全身穿搭圖</button>'+
+              (xiM2 ? '<button type="button" class="next-btn" data-apply-xi="outfit2">✨ 看次選「'+secXiWx+'」全身穿搭圖</button>' : '')+
+            '</div>'+
           '</div>'+
           '<div class="adv-card">'+
             '<h4>🩺 2. 身體易弱部位＆五華五液自檢</h4>'+
@@ -2896,6 +2905,8 @@ document.addEventListener("click", function(e){
     var act = ap.getAttribute("data-apply-xi");
     if(act === "outfit"){
       openQuickOutfitModal(WX_TO_KEY[activeCalc.xiFirst], "self");
+    }else if(act === "outfit2" && activeCalc.xiWx.length > 1){
+      openQuickOutfitModal(WX_TO_KEY[activeCalc.xiWx[1]], "self");
     }else if(act === "body"){
       openQuickBodyModal(WX_TO_KEY[activeCalc.lowWx]);
     }
@@ -3035,7 +3046,7 @@ document.getElementById("btnNewXy").addEventListener("click", function(){
   xyName.focus();
 });
 document.getElementById("btnExportDb").addEventListener("click", function(){
-  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v35", profiles:profiles }, null, 2)], { type:"application/json" });
+  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v36", profiles:profiles }, null, 2)], { type:"application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "五行部位_喜用神紀錄.json";
@@ -3110,14 +3121,80 @@ function exportLongImage(){
   var focusKey = c ? WX_TO_KEY[c.xiFirst] : activeKey;
   var focusOut = OUTFIT[focusKey];
   var focusMode = c ? focusOut.modes.self : (focusOut.modes[outfitMode] || focusOut.modes.self);
+  var secWx = (c && c.xiWx.length > 1) ? c.xiWx[1] : "";
+  var secOut = secWx ? OUTFIT[WX_TO_KEY[secWx]] : null;
+  var secMode = secOut ? secOut.modes.self : null;
   var zObj = c
     ? (ZODIACS.filter(function(z){ return z.id === c.zodiacId; })[0] || ZODIACS[0])
     : (ZODIACS.filter(function(z){ return z.id === activeZodiac; })[0] || ZODIACS[0]);
 
-  svgToImage(outfitLookSvg(focusMode), function(outfitImg){
+  function runDraw(outfitImg, secOutfitImg){
     /* 第一輪：估算總高度；第二輪：正式繪製 */
     var mCanvas = document.createElement("canvas");
     var mCtx = mCanvas.getContext("2d");
+
+    function drawOutfitCard(ctx, dry, y, titleTxt, outObj, modeObj, svgImg){
+      ctx.font = "700 20px " + FONT;
+      var descLs = wrapLines(ctx, modeObj.desc, CW - 360);
+      var avoidLs = wrapLines(ctx, "💡 " + modeObj.avoid, CW - 360);
+      var outH = Math.max(440, 290 + descLs.length * 29 + avoidLs.length * 28);
+      if(!dry){
+        fillRR(ctx, PAD, y, CW, outH, 20, "#fffdf8", "#dfd5c3", 2);
+        ctx.fillStyle = "#1e4b40";
+        ctx.font = "900 25px " + FONT;
+        ctx.fillText(titleTxt, PAD + 26, y + 44);
+
+        fillRR(ctx, PAD + 24, y + 64, 292, outH - 88, 16, "#f7f1e6", "#e3dac8", 1.5);
+        if(svgImg){
+          var iw = 266, ih = 327;
+          ctx.drawImage(svgImg, PAD + 37, y + 76, iw, ih);
+        }
+
+        var rx = PAD + 338, rw = CW - 364, ry = y + 72;
+        ctx.fillStyle = "#3d352d";
+        ctx.font = "700 20px " + FONT;
+        descLs.forEach(function(line){ ctx.fillText(line, rx, ry + 18); ry += 29; });
+        ry += 8;
+
+        var swx = rx;
+        outObj.swatches.forEach(function(sw){
+          var tw = ctx.measureText(sw.n).width + 44;
+          if(swx + tw > rx + rw){ swx = rx; ry += 38; }
+          fillRR(ctx, swx, ry, tw, 30, 15, "#faf6ee", "#d8ccb8", 1.2);
+          ctx.beginPath(); ctx.arc(swx + 15, ry + 15, 8, 0, Math.PI * 2);
+          ctx.fillStyle = sw.c; ctx.fill();
+          ctx.strokeStyle = "rgba(43,35,29,.28)"; ctx.lineWidth = 1.2; ctx.stroke();
+          ctx.fillStyle = "#2b231d"; ctx.font = "800 17px " + FONT;
+          ctx.fillText(sw.n, swx + 28, ry + 21);
+          swx += tw + 8;
+        });
+        ry += 44;
+
+        var items = [
+          { k:"上衣", v:modeObj.top },
+          { k:"下身", v:modeObj.bottom },
+          { k:"包包", v:modeObj.bag },
+          { k:"鞋配件", v:modeObj.acc }
+        ];
+        var iw2 = (rw - 12) / 2;
+        items.forEach(function(it, idx){
+          var ix = rx + (idx % 2) * (iw2 + 12);
+          var iy = ry + Math.floor(idx / 2) * 74;
+          fillRR(ctx, ix, iy, iw2, 64, 12, "#faf6ee", "#e2d7c4", 1.2);
+          fillRR(ctx, ix + 10, iy + 14, 30, 36, 8, it.v.color, "rgba(43,35,29,.28)", 1.3);
+          ctx.fillStyle = "#685e52"; ctx.font = "800 15px " + FONT;
+          ctx.fillText(it.k, ix + 48, iy + 24);
+          ctx.fillStyle = "#2b231d"; ctx.font = "900 18px " + FONT;
+          ctx.fillText(it.v.name.slice(0, 14), ix + 48, iy + 48);
+        });
+        ry += 156;
+
+        fillRR(ctx, rx, ry, rw, avoidLs.length * 28 + 18, 12, "#fdf2ef", "#e6c0b6", 1.2);
+        ctx.fillStyle = "#7a1c1f"; ctx.font = "700 18px " + FONT;
+        avoidLs.forEach(function(line, li){ ctx.fillText(line, rx + 12, ry + 26 + li * 28); });
+      }
+      return outH;
+    }
 
     function buildAndDraw(ctx, dry){
       var y = 36;
@@ -3205,72 +3282,15 @@ function exportLongImage(){
         y += doH + 22;
       }
 
-      /* 3. 生活穿搭全身視覺圖卡片（含 SVG 繪入＋色票＋單品） */
-      ctx.font = "700 20px " + FONT;
-      var descLs = wrapLines(ctx, focusMode.desc, CW - 360);
-      var avoidLs = wrapLines(ctx, "💡 " + focusMode.avoid, CW - 360);
-      var outH = Math.max(440, 290 + descLs.length * 29 + avoidLs.length * 28);
-      if(!dry){
-        fillRR(ctx, PAD, y, CW, outH, 20, "#fffdf8", "#dfd5c3", 2);
-        ctx.fillStyle = "#1e4b40";
-        ctx.font = "900 26px " + FONT;
-        ctx.fillText("👕 " + focusMode.label + "（" + focusOut.el + "行：" + focusOut.mainName + "）", PAD + 26, y + 44);
-
-        /* 左側全身穿搭 SVG */
-        fillRR(ctx, PAD + 24, y + 64, 292, outH - 88, 16, "#f7f1e6", "#e3dac8", 1.5);
-        if(outfitImg){
-          var iw = 266, ih = 327;
-          ctx.drawImage(outfitImg, PAD + 37, y + 76, iw, ih);
-        }
-
-        /* 右側說明、色票與單品 */
-        var rx = PAD + 338, rw = CW - 364, ry = y + 72;
-        ctx.fillStyle = "#3d352d";
-        ctx.font = "700 20px " + FONT;
-        descLs.forEach(function(line){ ctx.fillText(line, rx, ry + 18); ry += 29; });
-        ry += 8;
-
-        /* 色票圓點 */
-        var swx = rx;
-        focusOut.swatches.forEach(function(sw){
-          var tw = ctx.measureText(sw.n).width + 44;
-          if(swx + tw > rx + rw){ swx = rx; ry += 38; }
-          fillRR(ctx, swx, ry, tw, 30, 15, "#faf6ee", "#d8ccb8", 1.2);
-          ctx.beginPath(); ctx.arc(swx + 15, ry + 15, 8, 0, Math.PI * 2);
-          ctx.fillStyle = sw.c; ctx.fill();
-          ctx.strokeStyle = "rgba(43,35,29,.28)"; ctx.lineWidth = 1.2; ctx.stroke();
-          ctx.fillStyle = "#2b231d"; ctx.font = "800 17px " + FONT;
-          ctx.fillText(sw.n, swx + 28, ry + 21);
-          swx += tw + 8;
-        });
-        ry += 44;
-
-        /* 四項單品 */
-        var items = [
-          { k:"上衣", v:focusMode.top },
-          { k:"下身", v:focusMode.bottom },
-          { k:"包包", v:focusMode.bag },
-          { k:"鞋配件", v:focusMode.acc }
-        ];
-        var iw2 = (rw - 12) / 2;
-        items.forEach(function(it, idx){
-          var ix = rx + (idx % 2) * (iw2 + 12);
-          var iy = ry + Math.floor(idx / 2) * 74;
-          fillRR(ctx, ix, iy, iw2, 64, 12, "#faf6ee", "#e2d7c4", 1.2);
-          fillRR(ctx, ix + 10, iy + 14, 30, 36, 8, it.v.color, "rgba(43,35,29,.28)", 1.3);
-          ctx.fillStyle = "#685e52"; ctx.font = "800 15px " + FONT;
-          ctx.fillText(it.k, ix + 48, iy + 24);
-          ctx.fillStyle = "#2b231d"; ctx.font = "900 18px " + FONT;
-          ctx.fillText(it.v.name.slice(0, 14), ix + 48, iy + 48);
-        });
-        ry += 156;
-
-        /* 小提醒 */
-        fillRR(ctx, rx, ry, rw, avoidLs.length * 28 + 18, 12, "#fdf2ef", "#e6c0b6", 1.2);
-        ctx.fillStyle = "#7a1c1f"; ctx.font = "700 18px " + FONT;
-        avoidLs.forEach(function(line, li){ ctx.fillText(line, rx + 12, ry + 26 + li * 28); });
+      /* 3. 生活穿搭全身視覺圖卡片（有次選喜用神時，同步繪出首選＋次選雙穿搭方案） */
+      var t1 = c
+        ? ("👕 穿搭方案一（首選喜用「" + c.xiFirst + "★」）：" + focusMode.label + "（" + focusOut.mainName + "）")
+        : ("👕 " + focusMode.label + "（" + focusOut.el + "行：" + focusOut.mainName + "）");
+      y += drawOutfitCard(ctx, dry, y, t1, focusOut, focusMode, outfitImg) + 22;
+      if(c && secOut && secMode){
+        var t2 = "✨ 穿搭方案二（次選喜用「" + secWx + "」）：" + secMode.label + "（" + secOut.mainName + "）";
+        y += drawOutfitCard(ctx, dry, y, t2, secOut, secMode, secOutfitImg) + 22;
       }
-      y += outH + 22;
 
       /* 4. 下半部：全方位建議（喜用神完整 17 欄 7 大區塊 OR 情緒消解＋17 欄養生總覽） */
       var blocks = [];
@@ -3323,7 +3343,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v35｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v36｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
@@ -3347,6 +3367,14 @@ function exportLongImage(){
     btnDownloadLongImg.href = dataUrl;
     btnDownloadLongImg.download = fileLabel;
     imgModal.classList.add("on");
+  }
+
+  svgToImage(outfitLookSvg(focusMode), function(outfitImg){
+    if(c && secMode){
+      svgToImage(outfitLookSvg(secMode), function(secOutfitImg){ runDraw(outfitImg, secOutfitImg); });
+    }else{
+      runDraw(outfitImg, null);
+    }
   });
 }
 
@@ -3582,7 +3610,7 @@ renderXyResult();
 renderProfBanner();
 selectKey("wood", { keepInput:true });
 selectTableCol(5, { switchTab:false, scrollCol:false });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=35").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=36").catch(function(){}); }
 })();
 </script>
 </body>
