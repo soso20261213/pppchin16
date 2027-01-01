@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v30">
-<link rel="manifest" href="manifest.webmanifest?v=30">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=30">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=30">
+<meta name="app-version" content="v31">
+<link rel="manifest" href="manifest.webmanifest?v=31">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=31">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=31">
 <title>五行部位・喜用神・生肖太歲坐向穿搭</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -715,9 +715,9 @@ body{
   <header class="hero">
     <div class="hero-left">
       <button type="button" class="mob-menu-btn" id="btnMobMenu" aria-label="開啟左側分類選單" aria-expanded="false" aria-controls="sideNav">☰</button>
-      <img class="hero-ic" src="icon-192.png?v=30" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=31" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v30</span></h1>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v31</span></h1>
         <p class="hero-sub" id="heroSub">左側切換：情緒消解・五行喜用神・生肖太歲・坐向穿搭</p>
       </div>
     </div>
@@ -1026,14 +1026,15 @@ body{
         <label class="xy-chk"><input type="checkbox" id="xyLunarYear"> 改以「農曆正月初一」換年定生肖（未勾選則依立春交節，例：1967/2/5 勾選即屬馬）</label>
       </div>
       <div class="xy-actions">
-        <button type="button" class="btn btn-primary" id="btnCalcXy">🔮 計算喜用神</button>
-        <button type="button" class="btn" id="btnSaveXy">💾 儲存資料</button>
+        <button type="button" class="btn btn-primary" id="btnCalcXy">🔮 計算並儲存</button>
+        <button type="button" class="btn" id="btnSaveXy">💾 儲存</button>
+        <button type="button" class="btn" id="btnNewXy" style="display:none">＋ 新增另一位</button>
         <span class="xy-err" id="xyErr" aria-live="polite"></span>
       </div>
     </div>
 
     <div class="card-hd" style="margin-top:2px">
-      <h2>🗂️ 已存紀錄</h2>
+      <h2>🗂️ 已存紀錄（點卡片可檢視或更改）</h2>
       <span class="hint" id="dbCountHint" style="margin:0">已存 0 筆</span>
     </div>
     <div class="slot-grid" id="slotGrid"></div>
@@ -1141,7 +1142,7 @@ body{
     </main>
   </div>
 
-  <footer class="foot">五行部位 v30｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考，僅供參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v31｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考，僅供參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 快捷檢視彈窗（人體該顧部位圖／喜用色全身穿搭，不跳離原閱讀畫面） -->
@@ -2352,25 +2353,34 @@ function renderProfBanner(){
     '</div>';
 }
 
+function syncXyEditButtons(){
+  var btnSave = document.getElementById("btnSaveXy");
+  var btnNew = document.getElementById("btnNewXy");
+  var isEditing = (activeProfileIdx >= 0 && profiles[activeProfileIdx]);
+  if(btnSave) btnSave.textContent = isEditing ? "💾 儲存修改" : "💾 儲存";
+  if(btnNew) btnNew.style.display = isEditing ? "" : "none";
+}
+
 function renderSlotGrid(){
   dbCountHint.textContent = "已存 " + profiles.length + " 筆";
+  syncXyEditButtons();
+  if(!profiles.length){
+    slotGrid.innerHTML = '<div class="hint" style="grid-column:1/-1;margin:4px 0">尚無已存紀錄，輸入上方生辰按「🔮 計算並儲存」即自動保存。</div>';
+    return;
+  }
   var html = "";
-  for(var i = 0; i < MAX_SLOTS; i++){
+  for(var i = 0; i < profiles.length; i++){
     var p = profiles[i];
-    if(p){
-      var calc = calcBaziProfile(p);
-      var zObj = calc && !calc.error ? ZODIACS.filter(function(z){ return z.id === calc.zodiacId; })[0] : null;
-      var ts = calc && !calc.error ? getTaiSui(calc.zodiacId) : { has:false };
-      html += '<div class="slot-card'+(i===activeProfileIdx?' on':'')+'" data-slot-load="'+i+'" tabindex="0" role="button">'+
-        '<button type="button" class="slot-del" data-slot-del="'+i+'" title="刪除此筆" aria-label="刪除第'+(i+1)+'筆">×</button>'+
-        '<div class="slot-top"><span>'+(zObj?zObj.ico+' ':'')+esc(p.name || ('第'+(i+1)+'位'))+'</span><span class="slot-num">#'+(i+1)+'</span></div>'+
-        '<div class="slot-meta">'+p.y+'/'+p.m+'/'+p.d+'・'+esc(hourLabel(p.h))+(p.lunarNewYear?'・農曆換年':'')+'</div>'+
-        (calc && !calc.error ? '<div class="slot-xi">喜用：'+esc(calc.xiWx.join("、"))+'（'+calc.strength+'）</div>' : '')+
-        (ts.has ? '<span class="slot-ts">🏮 '+esc(ts.shortText)+'</span>' : '')+
-      '</div>';
-    }else{
-      html += '<button type="button" class="slot-card empty" data-slot-empty="'+i+'">＋ 空位 #'+(i+1)+'<br><small>填好上方資料按儲存</small></button>';
-    }
+    var calc = calcBaziProfile(p);
+    var zObj = calc && !calc.error ? ZODIACS.filter(function(z){ return z.id === calc.zodiacId; })[0] : null;
+    var ts = calc && !calc.error ? getTaiSui(calc.zodiacId) : { has:false };
+    html += '<div class="slot-card'+(i===activeProfileIdx?' on':'')+'" data-slot-load="'+i+'" tabindex="0" role="button">'+
+      '<button type="button" class="slot-del" data-slot-del="'+i+'" title="刪除此筆" aria-label="刪除第'+(i+1)+'筆">×</button>'+
+      '<div class="slot-top"><span>'+(zObj?zObj.ico+' ':'')+esc(p.name || ('第'+(i+1)+'位'))+'</span><span class="slot-num">'+(i===activeProfileIdx?'✏️ 編輯中':'點擊更改')+'</span></div>'+
+      '<div class="slot-meta">'+p.y+'/'+p.m+'/'+p.d+'・'+esc(hourLabel(p.h))+(p.lunarNewYear?'・農曆換年':'')+'</div>'+
+      (calc && !calc.error ? '<div class="slot-xi">喜用：'+esc(calc.xiWx.join("、"))+'（'+calc.strength+'）</div>' : '')+
+      (ts.has ? '<span class="slot-ts">🏮 '+esc(ts.shortText)+'</span>' : '')+
+    '</div>';
   }
   slotGrid.innerHTML = html;
 }
@@ -2801,18 +2811,21 @@ document.getElementById("qClear").addEventListener("click", function(){
   qInput.focus();
 });
 document.getElementById("btnPrint").addEventListener("click", function(){ window.print(); });
-document.getElementById("btnCalcXy").addEventListener("click", function(){
-  xyErr.textContent = "";
-  var res = calcBaziProfile({ name:xyName.value, y:xyY.value, m:xyM.value, d:xyD.value, h:xyH.value, lunarNewYear:xyLunarYear.checked });
-  if(res.error){ xyErr.textContent = res.error; return; }
-  applyProfileCalc(res, -1);
-});
-document.getElementById("btnSaveXy").addEventListener("click", function(){
+function calcAndAutoSaveProfile(){
   xyErr.textContent = "";
   var inp = { name:(xyName.value || "").trim(), y:parseInt(xyY.value,10), m:parseInt(xyM.value,10), d:parseInt(xyD.value,10), h:parseInt(xyH.value,10), lunarNewYear:!!xyLunarYear.checked };
   var res = calcBaziProfile(inp);
   if(res.error){ xyErr.textContent = res.error; return; }
   inp.name = res.name;
+  /* 若正在編輯已存紀錄，直接原地更新該筆 */
+  if(activeProfileIdx >= 0 && profiles[activeProfileIdx]){
+    profiles[activeProfileIdx] = inp;
+    saveProfiles();
+    applyProfileCalc(res, activeProfileIdx);
+    xyErr.textContent = "✓ 已更新「" + (inp.name || "此筆資料") + "」。";
+    return;
+  }
+  /* 否則比對是否已有相同紀錄，有則更新、沒有則自動新增 */
   var existIdx = -1;
   for(var i = 0; i < profiles.length; i++){
     if(profiles[i].name === inp.name && profiles[i].y === inp.y && profiles[i].m === inp.m && profiles[i].d === inp.d && profiles[i].h === inp.h){ existIdx = i; break; }
@@ -2821,19 +2834,30 @@ document.getElementById("btnSaveXy").addEventListener("click", function(){
     profiles[existIdx] = inp;
     saveProfiles();
     applyProfileCalc(res, existIdx);
-    xyErr.textContent = "已更新第 "+(existIdx+1)+" 筆資料。";
+    xyErr.textContent = "✓ 已自動更新紀錄。";
     return;
   }
   if(profiles.length >= MAX_SLOTS){
-    xyErr.textContent = "已存紀錄已達上限，請先點卡片右上角「×」刪除一筆再存。";
+    applyProfileCalc(res, -1);
+    xyErr.textContent = "已計算完成（已存紀錄已滿，若要保存請先刪一筆舊紀錄）。";
     return;
   }
   profiles.push(inp);
   saveProfiles();
   applyProfileCalc(res, profiles.length - 1);
+  xyErr.textContent = "✓ 已自動儲存。";
+}
+document.getElementById("btnCalcXy").addEventListener("click", calcAndAutoSaveProfile);
+document.getElementById("btnSaveXy").addEventListener("click", calcAndAutoSaveProfile);
+document.getElementById("btnNewXy").addEventListener("click", function(){
+  activeProfileIdx = -1;
+  xyName.value = "";
+  xyErr.textContent = "已切換為新增模式，填好資料按「計算並儲存」即可新增。";
+  renderSlotGrid();
+  xyName.focus();
 });
 document.getElementById("btnExportDb").addEventListener("click", function(){
-  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v30", profiles:profiles }, null, 2)], { type:"application/json" });
+  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v31", profiles:profiles }, null, 2)], { type:"application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "五行部位_喜用神紀錄.json";
@@ -3117,7 +3141,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v30｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v31｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
