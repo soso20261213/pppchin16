@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v33">
-<link rel="manifest" href="manifest.webmanifest?v=33">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=33">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=33">
+<meta name="app-version" content="v34">
+<link rel="manifest" href="manifest.webmanifest?v=34">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=34">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=34">
 <title>五行部位・喜用神・生肖太歲坐向穿搭</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,6 +126,14 @@ body{
 .side-el-btn.on.earth{background:#c48e0c;border-color:#875d04;color:#fff}
 .side-el-btn.on.metal{background:#475569;border-color:#1e293b;color:#fff}
 .side-el-btn.on.water{background:#232327;border-color:#000;color:#fff}
+.side-col-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.side-col-btn{
+  min-height:30px;padding:3px 2px;border-radius:8px;border:1px solid #dfd5c3;
+  background:#faf6ee;color:#4a3f35;font:inherit;font-size:.76em;font-weight:800;
+  cursor:pointer;transition:all .14s;text-align:center;line-height:1.2;
+}
+.side-col-btn:hover{border-color:var(--jade2);background:#edf5f0;color:var(--jade)}
+.side-col-btn.on{background:var(--jade);border-color:#15382f;color:#fff;box-shadow:0 2px 6px rgba(30,75,64,.22)}
 .main-col{min-width:0;display:flex;flex-direction:column;gap:14px}
 
 /* Header */
@@ -387,7 +395,24 @@ body{
 .ref-tbl th,.ref-tbl td{border-bottom:1px solid rgba(110,92,68,.15);border-right:1px solid rgba(110,92,68,.09);padding:11px 9px;text-align:center;vertical-align:middle;white-space:nowrap}
 .ref-tbl th:last-child,.ref-tbl td:last-child{border-right:none}
 .ref-tbl tbody tr:last-child td{border-bottom:none}
-.ref-tbl thead th{background:linear-gradient(180deg,#25594c 0%,#1c463b 100%);color:#fdfaf3;font-weight:900;letter-spacing:.06em;border-bottom:2px solid #15362d;border-right-color:rgba(255,255,255,.12)}
+.ref-tbl thead th{background:linear-gradient(180deg,#25594c 0%,#1c463b 100%);color:#fdfaf3;font-weight:900;letter-spacing:.06em;border-bottom:2px solid #15362d;border-right-color:rgba(255,255,255,.12);cursor:pointer;transition:background .14s,box-shadow .14s}
+.ref-tbl thead th:hover{background:linear-gradient(180deg,#2f6e5e 0%,#235749 100%)}
+.ref-tbl thead th.col-hi{background:linear-gradient(180deg,#b87d14 0%,#8f5e0a 100%)!important;color:#fffdf6;box-shadow:inset 0 -3px 0 #ffe49c}
+.ref-tbl tbody td.col-hi:not(:first-child){box-shadow:inset 2px 0 0 rgba(164,113,25,.42),inset -2px 0 0 rgba(164,113,25,.42);font-weight:900!important;filter:brightness(.945)}
+.col-info-box{margin:0 0 11px;padding:11px 14px;border-radius:13px;background:#faf6ee;border:1.5px solid #d9cbb3;display:flex;flex-direction:column;gap:7px}
+.col-info-hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.96em;font-weight:900;color:var(--jade)}
+.col-info-badge{padding:2px 10px;border-radius:999px;background:var(--jade);color:#fff;font-size:.82em;font-weight:900}
+.col-info-desc{margin:0;font-size:.89em;color:#3c332b;line-height:1.55}
+.col-info-chips{display:flex;flex-wrap:wrap;gap:6px}
+.col-chip{border:1px solid #d5c7b0;background:#fff;border-radius:999px;padding:3px 10px;font:inherit;font-size:.82em;font-weight:800;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .14s}
+.col-chip:hover{border-color:var(--jade2);background:#edf5f0}
+.col-chip.on{border-color:var(--jade);background:#e7f3ec;color:#144636}
+.col-chip .cc-el{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:999px;color:#fff;font-size:.85em;font-weight:900}
+.col-chip .cc-el.wood{background:#2f6b47}
+.col-chip .cc-el.fire{background:#9e2a2b}
+.col-chip .cc-el.earth{background:#a47119}
+.col-chip .cc-el.metal{background:#5b6776}
+.col-chip .cc-el.water{background:#243447}
 .ref-tbl th:first-child,.ref-tbl td:first-child{position:sticky;left:0;z-index:2;font-weight:900;min-width:3.5em;letter-spacing:.08em}
 .ref-tbl thead th:first-child{z-index:3}
 .ref-tbl tbody td:first-child{box-shadow:2px 0 6px rgba(43,35,29,.10)}
@@ -735,9 +760,9 @@ body{
   <header class="hero">
     <div class="hero-left">
       <button type="button" class="mob-menu-btn" id="btnMobMenu" aria-label="開啟左側分類選單" aria-expanded="false" aria-controls="sideNav">☰</button>
-      <img class="hero-ic" src="icon-192.png?v=33" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=34" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v33</span></h1>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v34</span></h1>
         <p class="hero-sub" id="heroSub">左側切換：情緒消解・五行喜用神・生肖太歲・坐向穿搭</p>
       </div>
     </div>
@@ -772,6 +797,26 @@ body{
         <button type="button" class="side-el-btn earth" data-pick="earth">土</button>
         <button type="button" class="side-el-btn metal" data-pick="metal">金</button>
         <button type="button" class="side-el-btn water" data-pick="water">水</button>
+      </div>
+      <div class="side-sep"></div>
+      <div class="side-lbl"><span>📚 17 欄分類點選</span></div>
+      <div class="side-col-grid" id="sideColGrid" aria-label="快速點選五行17欄分類">
+        <button type="button" class="side-col-btn" data-col-idx="1">五向</button>
+        <button type="button" class="side-col-btn" data-col-idx="2">五味</button>
+        <button type="button" class="side-col-btn" data-col-idx="3">五色</button>
+        <button type="button" class="side-col-btn" data-col-idx="4">五氣</button>
+        <button type="button" class="side-col-btn" data-col-idx="5">五季</button>
+        <button type="button" class="side-col-btn" data-col-idx="6">五臟</button>
+        <button type="button" class="side-col-btn" data-col-idx="7">五腑</button>
+        <button type="button" class="side-col-btn" data-col-idx="8">五官</button>
+        <button type="button" class="side-col-btn" data-col-idx="9">五體</button>
+        <button type="button" class="side-col-btn" data-col-idx="10">五華</button>
+        <button type="button" class="side-col-btn" data-col-idx="11">五液</button>
+        <button type="button" class="side-col-btn" data-col-idx="12">五志</button>
+        <button type="button" class="side-col-btn" data-col-idx="13">五音</button>
+        <button type="button" class="side-col-btn" data-col-idx="14">五常</button>
+        <button type="button" class="side-col-btn" data-col-idx="15">生肖</button>
+        <button type="button" class="side-col-btn" data-col-idx="16">干支</button>
       </div>
     </aside>
 
@@ -1142,11 +1187,12 @@ body{
     <div class="card-hd">
       <h2>📊 五行對應總表（17 欄完整核對表・點任一列切換上方消解指引）</h2>
     </div>
-    <p class="hint">已補齊傳統《黃帝內經》五華、五液、五音、五常，手機與窄螢幕可左右滑動核對完整 17 欄，最左欄「五行」固定不動。</p>
-    <div class="tbl-wrap">
+    <p class="hint">點左側「📚 17 欄分類點選」或直接點下方任一表頭，即可看白話解說並自動定位該欄；手機可左右滑動，最左欄「五行」固定不動。</p>
+    <div class="col-info-box" id="colInfoBox" aria-live="polite"></div>
+    <div class="tbl-wrap" id="tblWrap">
       <table class="ref-tbl" id="refTbl">
         <thead>
-          <tr><th>五行</th><th>五向</th><th>五味</th><th>五色</th><th>五氣</th><th>五季</th><th>五臟</th><th>五腑</th><th>五官</th><th>五體</th><th>五華</th><th>五液</th><th>五志</th><th>五音</th><th>五常</th><th>生肖</th><th>干支</th></tr>
+          <tr><th data-col-idx="0" title="五行：木火土金水五種自然能量">五行</th><th data-col-idx="1" title="五向：對應開運與坐向方位">五向</th><th data-col-idx="2" title="五味：對應飲食調味與養生味道">五味</th><th data-col-idx="3" title="五色：對應日常穿搭與空間配色">五色</th><th data-col-idx="4" title="五氣：自然界五種氣候變化與防病重點">五氣</th><th data-col-idx="5" title="五季：順應四季與長夏的養生節律">五季</th><th data-col-idx="6" title="五臟：人體核心內臟系統">五臟</th><th data-col-idx="7" title="五腑：與五臟互為表裡的消化排泄器官">五腑</th><th data-col-idx="8" title="五官：五臟氣血開竅於頭面的感官">五官</th><th data-col-idx="9" title="五體：五臟所主掌的身體組織結構">五體</th><th data-col-idx="10" title="五華：臟腑健康顯現在外表的徵兆">五華</th><th data-col-idx="11" title="五液：臟腑化生的體液與身體訊號">五液</th><th data-col-idx="12" title="五志：與五臟直接連動的情緒反應">五志</th><th data-col-idx="13" title="五音：中醫五音療癒法對應音階">五音</th><th data-col-idx="14" title="五常：傳統修身養性的五種品德心法">五常</th><th data-col-idx="15" title="生肖：十二地支生肖所屬五行">生肖</th><th data-col-idx="16" title="干支：十天干所屬五行">干支</th></tr>
         </thead>
         <tbody>
           <tr class="r-wood sel" data-pick="wood"><td>木</td><td>東</td><td>酸</td><td>青（綠）</td><td>風</td><td>春</td><td>肝</td><td>膽</td><td>目</td><td>筋</td><td>爪</td><td>淚</td><td>怒</td><td>角</td><td>仁</td><td>虎兔</td><td>甲乙</td></tr>
@@ -1162,7 +1208,7 @@ body{
     </main>
   </div>
 
-  <footer class="foot">五行部位 v33｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考，僅供參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v34｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考，僅供參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 快捷檢視彈窗（人體該顧部位圖／喜用色全身穿搭，不跳離原閱讀畫面） -->
@@ -1890,37 +1936,82 @@ var LIFE_GUIDE = {
     space:"幸運方位「東方／東南」；桌面或居家適合放小盆栽、原木筆筒、木質餐具，多去公園步道或森林散步最補能量。",
     seat:"宜「坐西朝東」或「坐西北向東南」（面向正東／東南納木生氣）；書桌、床頭靠東或面東最佳，避開正西強風口（金剋木）。",
     caution:"忌長期熬夜耗肝血、忌久坐不動把氣悶住；居家與穿搭少用整片冰冷死白／銀灰（金剋木），多接觸綠植與舒展運動最保運。",
-    item:"青綠／鼠尾草綠衣著、木質手鍊、綠色水壺或植栽筆記本。"
+    item:"青綠／鼠尾草綠衣著、木質手鍊、綠色水壺或植栽筆記本。",
+    season:"旺季「春」・五氣「風」：春季萬物生發最得氣，適合啟動新計畫與戶外踏青；風大時注意頭頸保暖，秋天「燥」氣（金剋木）記得多保濕與早睡護肝。",
+    huaYe:"看五華「爪（指甲）」是否紅潤平整（肝血不足易乾裂有豎紋）；看五液「淚」是否眼乾澀或迎風流淚。",
+    music:"五音「角音（Mi）」：旋律舒展悠揚的竹笛、古箏、森林自然音或輕快木吉他，能疏肝解鬱、打開悶氣。",
+    virtue:"五常「仁」：慈愛包容、願意助人與保持成長彈性，心寬不計較最能養旺木氣與貴人緣。",
+    ally:"同行生肖「虎、兔」・開運天干「甲、乙」"
   },
   fire:{
     diet:"五味屬「苦」：可適量喝溫熱花草茶、紅棗枸杞茶、番茄、南瓜、胡蘿蔔、苦瓜（微苦清心），少喝冰飲。",
     space:"幸運方位「南方」；居家適合暖黃燈光、多拉開窗簾曬太陽，早上出門曬 10 分鐘日光最能提振心陽。",
     seat:"宜「坐北朝南」（面向正南採光納暖氣），或面向東南（木生火）；書桌辦公位面南背後有靠最提神，忌陰冷面北（水剋火）。",
     caution:"忌常喝冰飲吹冷氣受寒、忌長期待在陰暗潮濕無光處；穿搭少整身全黑或陰沉深藍（水剋火），維持溫暖作息與適度日曬最旺。",
-    item:"珊瑚粉／酒紅／暖橘或紫色衣飾、暖色系包包、香氛蠟燭。"
+    item:"珊瑚粉／酒紅／暖橘或紫色衣飾、暖色系包包、香氛蠟燭。",
+    season:"旺季「夏」・五氣「熱」：夏季陽氣充足最助運，早上曬溫和日光最補心火；冬天「寒」氣（水剋火）務必暖好手腳、喝溫熱飲護陽氣。",
+    huaYe:"看五華「面（臉色）」是否紅潤有光澤（心氣弱易蒼白或暗沉）；看五液「汗」是否動輒盜汗或完全不出汗。",
+    music:"五音「徵音（Sol）」：節奏明朗溫暖的弦樂、二胡、歡快鋼琴曲或陽光輕音樂，能振奮心陽、驅散低落。",
+    virtue:"五常「禮」：真誠有禮、待人熱情有分寸，主動微笑打招呼與表達感謝，最能聚攏好人緣與貴人運。",
+    ally:"同行生肖「蛇、馬」・開運天干「丙、丁」"
   },
   earth:{
     diet:"五味屬「甘（天然微甜）」：適合小米粥、地瓜、南瓜、山藥、玉米、紅豆，三餐定時吃溫熱熟食最養脾胃。",
     space:"幸運方位「中央／東北與西南」；適合陶瓷馬克杯、大地色抱枕、整潔收納的書桌，赤腳踩草地或慢走最接地氣。",
     seat:"宜「坐西南向東北」或「坐東北向西南」，也適合居室中央穩重處（靠實牆最旺土氣）；書桌忌對正東風口直吹（木剋土）。",
     caution:"忌三餐不定、邊吃飯邊操心煩惱或過食生冷瓜果傷脾胃；忌過度鑽牛角尖；穿搭少整身刺眼亮綠（木剋土），凡事穩步累積最吉。",
-    item:"奶茶杏／卡其／焦糖棕衣著、皮質包袋、黃玉或陶瓷小物。"
+    item:"奶茶杏／卡其／焦糖棕衣著、皮質包袋、黃玉或陶瓷小物。",
+    season:"旺季「長夏（夏秋交接）」・五氣「濕」：換季最利扎根整合，但濕氣重時室內開除濕、少吃冰甜生冷，春天「風」大（木剋土）留意腸胃保暖。",
+    huaYe:"看五華「唇（嘴唇）」是否紅潤不乾裂（脾胃虛易唇白脫皮）；看五液「涎（口水）」是否睡覺流口水或口黏膩。",
+    music:"五音「宮音（Do）」：渾厚沉穩的大提琴、古琴低音、溫暖民謠或頌缽共振，能安撫焦慮、幫助脾胃運化。",
+    virtue:"五常「信」：說到做到、穩重踏實、守時守諾，累積長期口碑與信任感就是最強的土行財運。",
+    ally:"同行生肖「牛、龍、羊、狗」・開運天干「戊、己」"
   },
   metal:{
     diet:"五味屬「辛（溫和辛香潤肺）」：適合白蘿蔔、水梨、銀耳、蓮藕、杏仁茶、百合、蔥薑蒜適量，保持呼吸道濕潤。",
     space:"幸運方位「西方／西北」；適合簡約留白的空間、不鏽鋼保溫杯、俐落收納，晨起做 5 分鐘深呼吸最養肺氣。",
     seat:"宜「坐東朝西」或「坐東南向西北」（面向正西／西北納金氣），利專注與決策；避開面對爐火或強南向燥熱處（火剋金）。",
     caution:"忌乾燥熬夜上火、少吃過度辛辣油炸耗損肺氣；空間雜亂最傷金氣，保持書桌衣櫃整潔斷捨離；穿搭少整身大紅燥熱（火剋金）。",
-    item:"純白／米白／銀灰／香檳金衣飾、金屬手錶、珍珠飾品。"
+    item:"純白／米白／銀灰／香檳金衣飾、金屬手錶、珍珠飾品。",
+    season:"旺季「秋」・五氣「燥」：秋季收斂清爽最利專注決策與衝刺成果；秋燥記得多補溫水潤喉，夏天「熱」氣（火剋金）避開高溫曝曬與煩躁。",
+    huaYe:"看五華「毛（皮膚與毫毛）」是否細緻潤澤（肺氣弱易乾癢過敏）；看五液「涕（鼻涕）」是否常流清涕或鼻乾塞。",
+    music:"五音「商音（Re）」：清亮俐落的鋼琴獨奏、編鐘、豎琴或清脆金屬敲擊樂，能宣肺提神、理清思緒。",
+    virtue:"五常「義」：果斷公正、有原則有擔當、該斷則斷不拖泥帶水，俐落決策力最能帶旺金行事業運。",
+    ally:"同行生肖「猴、雞」・開運天干「庚、辛」"
   },
   water:{
     diet:"五味屬「鹹（天然海味滋腎）」：適合黑豆、黑芝麻、黑木耳、海帶紫菜、核桃，多喝溫開水、避免過鹹重口味。",
     space:"幸運方位「北方」；適合水邊散步、泡腳／泡澡暖身、安靜閱讀環境，晚上減少過度刺激幫助深眠養腎。",
     seat:"宜「坐南朝北」（面向正北清涼靜心），或「坐東朝西」（金生水助思考）；書桌與床頭朝北最安神，避開雜亂厚土壓迫（土剋水）。",
     caution:"忌喝水太少、過度操勞熬夜透支腎氣；避免久待悶熱乾燥環境；穿搭少整身厚重暗咖啡土色（土剋水），多補溫水與深眠最養元氣。",
-    item:"藏青／牛仔深藍／霧霾藍／炭黑衣著、藍色水杯、黑曜石或水波紋配件。"
+    item:"藏青／牛仔深藍／霧霾藍／炭黑衣著、藍色水杯、黑曜石或水波紋配件。",
+    season:"旺季「冬」・五氣「寒」：冬季收藏養精蓄銳最利沉澱學習與累積實力；天寒護好腰腹雙腳，長夏「濕」悶（土剋水）多補水代謝、避免久坐水腫。",
+    huaYe:"看五華「髮（頭髮）」是否烏黑濃密（腎精不足易掉髮早白）；看五液「唾（唾液）」是否口乾咽燥或腎氣不足。",
+    music:"五音「羽音（La）」：柔潤深沉的流水雨聲、低音大提琴、空靈長笛或慢板古典樂，能寧心安腎、幫助深層好眠。",
+    virtue:"五常「智」：冷靜觀察、靈活變通、持續學習與換位思考，以柔克剛的智慧最能打開水行機運。",
+    ally:"同行生肖「豬、鼠」・開運天干「壬、癸」"
   }
 };
+var COL_META = [
+  { name:"五行", desc:"木、火、土、金、水五種自然循環能量，是中醫養生、情緒平衡與命理喜用神的核心分類。", vals:{wood:"木",fire:"火",earth:"土",metal:"金",water:"水"} },
+  { name:"五向", desc:"對應日常居家採光、書桌與床頭的方位參考（喜用神方位優先）。", vals:{wood:"東",fire:"南",earth:"中央",metal:"西",water:"北"} },
+  { name:"五味", desc:"對應日常飲食的五種天然味道；適量攝取喜用神之味可助補養，過量則反傷該臟。", vals:{wood:"酸",fire:"苦",earth:"甘（微甜）",metal:"辛",water:"鹹"} },
+  { name:"五色", desc:"對應日常穿搭與空間配件主色系，可依喜用神長期補運，或情緒過旺時用相剋色降溫。", vals:{wood:"青（綠）",fire:"紅（紫粉橘）",earth:"黃（棕卡其）",metal:"白（金銀灰）",water:"黑（深藍）"} },
+  { name:"五氣", desc:"自然界五種主要氣候特徵（風、熱、濕、燥、寒），氣候劇烈變化時最易影響對應臟腑。", vals:{wood:"風",fire:"熱",earth:"濕",metal:"燥",water:"寒"} },
+  { name:"五季", desc:"順應四季與「長夏」（夏秋交接濕熱期）的養生節律：春養肝、夏養心、長夏養脾、秋養肺、冬藏腎。", vals:{wood:"春",fire:"夏",earth:"長夏",metal:"秋",water:"冬"} },
+  { name:"五臟", desc:"人體五大核心內臟系統，各自對應情緒、感官與身體組織。", vals:{wood:"肝",fire:"心",earth:"脾",metal:"肺",water:"腎"} },
+  { name:"五腑", desc:"與五臟互為表裡的器官，負責消化、吸收與排泄，與對應五臟互相影響。", vals:{wood:"膽",fire:"小腸",earth:"胃",metal:"大腸",water:"膀胱"} },
+  { name:"五官", desc:"《黃帝內經》稱「開竅於頭面」——五臟氣血是否充足，會直接反映在對應感官。", vals:{wood:"目（眼）",fire:"舌",earth:"口",metal:"鼻",water:"耳"} },
+  { name:"五體", desc:"五臟所主掌的身體結構：肝主筋、心主脈、脾主肉、肺主皮毛、腎主骨。", vals:{wood:"筋",fire:"脈",earth:"肉",metal:"皮毛",water:"骨"} },
+  { name:"五華", desc:"「其華在…」＝臟腑健康顯現在外表的部位，平常照鏡子看指甲、臉色、嘴唇、皮膚與頭髮就能初步自檢。", vals:{wood:"爪（指甲）",fire:"面（臉色）",earth:"唇（嘴唇）",metal:"毛（毫毛）",water:"髮（頭髮）"} },
+  { name:"五液", desc:"由五臟化生的體液訊號：眼乾流淚看肝、盜汗看心、口水看脾、鼻涕看肺、口乾唾液看腎。", vals:{wood:"淚",fire:"汗",earth:"涎（口水）",metal:"涕（鼻涕）",water:"唾（唾液）"} },
+  { name:"五志", desc:"與五臟直接連動的五種情緒（怒、喜、思、悲、恐），情緒過頭會傷臟，也能靠五行相剋「以情勝情」消解。", vals:{wood:"怒",fire:"喜",earth:"思",metal:"悲",water:"恐"} },
+  { name:"五音", desc:"中醫「五音療癒法」對應傳統五聲音階（角、徵、宮、商、羽），聽對應音階與樂器可柔和調養五臟與情緒。", vals:{wood:"角（Mi）",fire:"徵（Sol）",earth:"宮（Do）",metal:"商（Re）",water:"羽（La）"} },
+  { name:"五常", desc:"傳統「仁、禮、信、義、智」五種修心品德，修養喜用神對應的心性，最能由內而外養出好運勢。", vals:{wood:"仁",fire:"禮",earth:"信",metal:"義",water:"智"} },
+  { name:"生肖", desc:"十二生肖所屬五行，可用於流年太歲、本命弱點與貴人同行參考。", vals:{wood:"虎、兔",fire:"蛇、馬",earth:"牛、龍、羊、狗",metal:"猴、雞",water:"豬、鼠"} },
+  { name:"干支", desc:"十天干對應五行（甲乙木、丙丁火、戊己土、庚辛金、壬癸水），是八字日主與喜用神計算的基礎。", vals:{wood:"甲、乙",fire:"丙、丁",earth:"戊、己",metal:"庚、辛",water:"壬、癸"} }
+];
+var activeTableCol = 1;
 var termCache = {};
 function sunLon(ms){
   var JD = ms / 864e5 + 2440587.5, T = (JD - 2451545) / 36525;
@@ -2413,7 +2504,7 @@ function renderXyResult(){
   var c = activeCalc;
   var xiKey = WX_TO_KEY[c.xiFirst];
   var xiData = DATA[xiKey], xiOut = OUTFIT[xiKey], xiLife = LIFE_GUIDE[xiKey];
-  var lowKey = WX_TO_KEY[c.lowWx], lowData = DATA[lowKey];
+  var lowKey = WX_TO_KEY[c.lowWx], lowData = DATA[lowKey], lowLife = LIFE_GUIDE[lowKey];
   var highKey = WX_TO_KEY[c.highWx], highData = DATA[highKey];
   var zObj = ZODIACS.filter(function(z){ return z.id === c.zodiacId; })[0] || ZODIACS[0];
   var zElName = DATA[zObj.el].name;
@@ -2441,7 +2532,7 @@ function renderXyResult(){
           }).join("")+
         '</div>'+
         '<div class="xy-summary">'+
-          '<b>結論先看：</b>你的喜用神為 <b>'+esc(c.xiWx.map(function(w,i){return i===0?w+"（首選★）":w;}).join("、"))+'</b>'+(c.jiWx.length?'，平時少碰過多 <b>'+esc(c.jiWx.join("、"))+'</b>':'')+'。以下已幫你把「喜用神＋五行強弱＋生肖＋流年太歲」整合成 6 大生活建議：'+
+          '<b>結論先看：</b>你的喜用神為 <b>'+esc(c.xiWx.map(function(w,i){return i===0?w+"（首選★）":w;}).join("、"))+'</b>'+(c.jiWx.length?'，平時少碰過多 <b>'+esc(c.jiWx.join("、"))+'</b>':'')+'。以下已把 17 欄五行對應（五色／五向／五味／五季五氣／五臟五華五液／五志五音五常／生肖干支）整合成 8 大生活建議：'+
           '<div style="margin-top:6px;padding-top:6px;border-top:1px dashed #9fc5b0;font-size:.86em;color:#2c5243">※ <b>簡化估算說明：</b>本系統採「節氣四柱＋五行比例＋日主扶抑＋通關」簡化估算，未涵蓋從格、專旺格、地支刑沖合害與大運流年，僅供日常養生與穿搭參考。</div>'+
         '</div>'+
         taiSuiBoxHtml(c.zodiacId, c)+
@@ -2457,8 +2548,9 @@ function renderXyResult(){
             '<div class="z-actions"><button type="button" class="next-btn" data-apply-xi="outfit">👕 看喜用色全身穿搭圖</button></div>'+
           '</div>'+
           '<div class="adv-card">'+
-            '<h4>🩺 2. 身體易弱部位＆養生重點</h4>'+
+            '<h4>🩺 2. 身體易弱部位＆五華五液自檢</h4>'+
             '<p><b>命盤最缺／偏弱（'+c.lowWx+'，'+Math.round(c.share[c.lowWx]*100)+'%）：</b>多顧<b>'+lowData.zang+lowData.fu+'、'+lowData.guan+'、'+lowData.ti+'</b>。</p>'+
+            '<p><b>🔍 日常自檢訊號（五華・五液）：</b>'+esc(lowLife.huaYe)+'</p>'+
             '<p><b>命盤最旺易緊繃（'+c.highWx+'，'+Math.round(c.share[c.highWx]*100)+'%）：</b>注意「'+highData.hurtHead.split("（")[0]+'」，常見不適：'+highData.hurtSyms.slice(0,3).join("、")+'。</p>'+
             '<div class="z-actions"><button type="button" class="next-btn" data-apply-xi="body">🧍 看人體該顧部位圖</button></div>'+
           '</div>'+
@@ -2483,6 +2575,17 @@ function renderXyResult(){
             '<h4>🐾 6. 五行喜用為主 vs 生肖本命參考</h4>'+
             '<p><b>以五行喜用神為主：</b>你的五行首選喜用是<b>「'+c.xiFirst+'（'+esc(xiOut.mainName)+'）」</b>'+(c.jiWx.length?'，平時少碰忌神「'+esc(c.jiWx.join("、"))+'」':'')+'，日常穿搭、飲食與坐向都優先照這一行調養。</p>'+
             '<p><b>生肖輔助參考（'+zObj.ico+'屬'+zObj.name+'・年支屬'+zElName+'）：</b>天生要多顧'+esc(zObj.weakMain)+'；'+(zElName===c.xiFirst?'生肖與五行喜用同屬「'+c.xiFirst+'」，穿'+esc(xiOut.mainName)+'最合拍！':'若生肖色與喜用色不同，一律以五行喜用神色優先。')+'</p>'+
+          '</div>'+
+          '<div class="adv-card">'+
+            '<h4>🌤️ 7. 五季＆五氣順時養生（順天時補喜用）</h4>'+
+            '<p><b>喜用「'+c.xiFirst+'★」得氣季節與氣候：</b>'+esc(xiLife.season)+'</p>'+
+            '<p><b>生活空間能量：</b>'+esc(xiLife.space)+'</p>'+
+          '</div>'+
+          '<div class="adv-card">'+
+            '<h4>🎼 8. 五音療癒・五常修心＆貴人生肖／干支</h4>'+
+            '<p><b>🎵 五音療癒：</b>'+esc(xiLife.music)+'</p>'+
+            '<p><b>🪷 五常修心：</b>'+esc(xiLife.virtue)+'</p>'+
+            '<p><b>✨ 喜用同行參考：</b>'+esc(xiLife.ally)+'（日常合作夥伴、吉祥物或開運符號可優先參考）。</p>'+
           '</div>'+
         '</div>'+
         '<ul class="xy-why-list">'+c.reasons.map(function(r){return '<li>'+esc(r)+'</li>';}).join("")+'</ul>'+
@@ -2646,6 +2749,45 @@ function updateVisuals(keys){
   });
 }
 
+function renderColInfoBox(){
+  var box = document.getElementById("colInfoBox");
+  var cm = COL_META[activeTableCol];
+  if(!box || !cm) return;
+  box.innerHTML =
+    '<div class="col-info-hd"><span class="col-info-badge">第 '+(activeTableCol+1)+' 欄・'+esc(cm.name)+'</span><span>點任一五行可切換上方消解指引</span></div>'+
+    '<p class="col-info-desc">'+esc(cm.desc)+'</p>'+
+    '<div class="col-info-chips">'+
+      ORDER.map(function(k){
+        return '<button type="button" class="col-chip'+(k===activeKey?' on':'')+'" data-pick="'+k+'"><span class="cc-el '+k+'">'+DATA[k].name+'</span><span>'+esc(cm.vals[k])+'</span></button>';
+      }).join("")+
+    '</div>';
+}
+
+function selectTableCol(idx, opts){
+  if(idx < 0 || idx >= COL_META.length) return;
+  activeTableCol = idx;
+  if(opts && opts.switchTab) switchPane("pane-table", true);
+  document.querySelectorAll("#sideColGrid .side-col-btn").forEach(function(b){
+    b.classList.toggle("on", parseInt(b.getAttribute("data-col-idx"), 10) === idx);
+  });
+  var tbl = document.getElementById("refTbl");
+  if(tbl){
+    tbl.querySelectorAll("thead th").forEach(function(th, i){ th.classList.toggle("col-hi", i === idx); });
+    tbl.querySelectorAll("tbody tr").forEach(function(tr){
+      tr.querySelectorAll("td").forEach(function(td, i){ td.classList.toggle("col-hi", i === idx); });
+    });
+    if(opts && opts.scrollCol){
+      var wrap = document.getElementById("tblWrap");
+      var targetTh = tbl.querySelector('thead th[data-col-idx="'+idx+'"]');
+      if(wrap && targetTh && idx > 0){
+        var left = Math.max(0, targetTh.offsetLeft - wrap.clientWidth / 2 + targetTh.offsetWidth / 2);
+        wrap.scrollTo({ left:left, behavior:"smooth" });
+      }
+    }
+  }
+  renderColInfoBox();
+}
+
 function selectKey(k, opts){
   if(!DATA[k]) return;
   activeKey = k;
@@ -2661,6 +2803,7 @@ function selectKey(k, opts){
   renderZodiac();
   renderOutfitStage();
   updateVisuals([k]);
+  renderColInfoBox();
   if(opts && opts.scrollTop) reliefArea.scrollIntoView({ behavior:"smooth", block:"nearest" });
 }
 
@@ -2769,6 +2912,15 @@ document.addEventListener("click", function(e){
   }
   var om = e.target.closest("[data-omode]");
   if(om){ outfitMode = om.getAttribute("data-omode"); renderOutfitStage(); return; }
+  var colBtn = e.target.closest("[data-col-idx]");
+  if(colBtn){
+    var ci = parseInt(colBtn.getAttribute("data-col-idx"), 10);
+    if(!isNaN(ci)){
+      if(colBtn.closest("#sideNav")) setSideOpen(false);
+      selectTableCol(ci, { switchTab:true, scrollCol:true });
+    }
+    return;
+  }
   var gp = e.target.closest("[data-go-pane]");
   if(gp){ switchPane(gp.getAttribute("data-go-pane"), true); return; }
   var tb = e.target.closest("#subTabs button");
@@ -2877,7 +3029,7 @@ document.getElementById("btnNewXy").addEventListener("click", function(){
   xyName.focus();
 });
 document.getElementById("btnExportDb").addEventListener("click", function(){
-  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v33", profiles:profiles }, null, 2)], { type:"application/json" });
+  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v34", profiles:profiles }, null, 2)], { type:"application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "五行部位_喜用神紀錄.json";
@@ -3161,7 +3313,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v33｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v34｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
@@ -3419,7 +3571,8 @@ renderSlotGrid();
 renderXyResult();
 renderProfBanner();
 selectKey("wood", { keepInput:true });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=29").catch(function(){}); }
+selectTableCol(5, { switchTab:false, scrollCol:false });
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=34").catch(function(){}); }
 })();
 </script>
 </body>
