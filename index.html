@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v34">
-<link rel="manifest" href="manifest.webmanifest?v=34">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=34">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=34">
+<meta name="app-version" content="v35">
+<link rel="manifest" href="manifest.webmanifest?v=35">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=35">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=35">
 <title>五行部位・喜用神・生肖太歲坐向穿搭</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -744,7 +744,13 @@ body{
   .dir-link{border:0!important;background:transparent!important;color:inherit!important;padding:0!important}
   .tab-pane{display:none!important}
   .tab-pane.on{display:block!important;margin-top:8px}
-  .card,.relief-card,.xy-res-card{box-shadow:none;break-inside:avoid}
+  .card,.relief-card,.xy-res-card{box-shadow:none;break-inside:auto}
+  .adv-card,.mini-box,.do-step,.col-info-box{break-inside:avoid}
+  .advice-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .tbl-wrap{overflow:visible!important;border-radius:6px}
+  .ref-tbl{min-width:0!important;width:100%!important;font-size:7.6pt}
+  .ref-tbl th,.ref-tbl td{padding:5px 2px!important;white-space:normal}
+  .ref-tbl th:first-child,.ref-tbl td:first-child{position:static!important;box-shadow:none!important}
   .vis-grid{grid-template-columns:1fr 1fr}
   body.printing-longimg .wrap{display:none!important}
   body.printing-longimg .img-modal{display:block!important;position:static;background:#fff;padding:0}
@@ -760,9 +766,9 @@ body{
   <header class="hero">
     <div class="hero-left">
       <button type="button" class="mob-menu-btn" id="btnMobMenu" aria-label="開啟左側分類選單" aria-expanded="false" aria-controls="sideNav">☰</button>
-      <img class="hero-ic" src="icon-192.png?v=34" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=35" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v34</span></h1>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v35</span></h1>
         <p class="hero-sub" id="heroSub">左側切換：情緒消解・五行喜用神・生肖太歲・坐向穿搭</p>
       </div>
     </div>
@@ -1208,7 +1214,7 @@ body{
     </main>
   </div>
 
-  <footer class="foot">五行部位 v34｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考，僅供參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v35｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考，僅供參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 快捷檢視彈窗（人體該顧部位圖／喜用色全身穿搭，不跳離原閱讀畫面） -->
@@ -3029,7 +3035,7 @@ document.getElementById("btnNewXy").addEventListener("click", function(){
   xyName.focus();
 });
 document.getElementById("btnExportDb").addEventListener("click", function(){
-  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v34", profiles:profiles }, null, 2)], { type:"application/json" });
+  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v35", profiles:profiles }, null, 2)], { type:"application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "五行部位_喜用神紀錄.json";
@@ -3266,21 +3272,25 @@ function exportLongImage(){
       }
       y += outH + 22;
 
-      /* 4. 下半部：全方位建議（喜用神 6 面向 OR 生肖弱點＋補養原理） */
+      /* 4. 下半部：全方位建議（喜用神完整 17 欄 7 大區塊 OR 情緒消解＋17 欄養生總覽） */
       var blocks = [];
       if(c){
-        var lowD = DATA[WX_TO_KEY[c.lowWx]], highD = DATA[WX_TO_KEY[c.highWx]], xiLife = LIFE_GUIDE[focusKey];
-        var zElName = DATA[zObj.el].name;
+        var lowKey2 = WX_TO_KEY[c.lowWx], lowD = DATA[lowKey2], lowLife2 = LIFE_GUIDE[lowKey2];
+        var highD = DATA[WX_TO_KEY[c.highWx]], xiLife = LIFE_GUIDE[focusKey];
         blocks = [
-          { t:"🩺 身體易弱部位＆養生重點", b:"命盤最缺／偏弱（"+c.lowWx+" "+Math.round(c.share[c.lowWx]*100)+"%）：多顧「"+lowD.zang+lowD.fu+"、"+lowD.guan+"、"+lowD.ti+"」。\n命盤最旺易緊繃（"+c.highWx+" "+Math.round(c.share[c.highWx]*100)+"%）：留意"+highD.hurtHead.split("（")[0]+"（"+highD.hurtSyms.slice(0,3).join("、")+"）。" },
-          { t:"🧠 情緒調理與舒壓法（以情勝情）", b:"命盤中「"+c.highWx+"」較旺，壓力大時易偏向「"+highD.zhi+"」；專屬解法："+highD.cureHead+"（"+highD.cureRule.split("：")[0]+"）——"+highD.cureShort },
-          { t:"🥗 飲食作息＆喜用「"+c.xiFirst+"★」該注意的事", b:"飲食作息："+xiLife.diet+"\n⚠️ 避雷提醒："+xiLife.caution },
-          { t:"🧭 適合坐向（喜用神優先）＆開運小物", b:"喜用神「"+c.xiFirst+"★」坐向："+xiLife.seat+"\n生肖「屬"+zObj.name+"」坐向：宜"+zObj.seatGood+"（"+zObj.seatAvoid+"）。\n隨身好物："+xiLife.item },
-          { t:"🐾 五行喜用為主・生肖＆"+getActiveTaiSuiYears().map(function(y){return y.year+y.gz;}).join("／")+"太歲與流年提醒", b:"日常穿搭、飲食與坐向一律以五行喜用神「"+c.xiFirst+"（"+focusOut.mainName+"）」優先。\n生肖輔助（"+zObj.ico+"屬"+zObj.name+"）：易弱部位為"+zObj.weakMain+"。\n"+taiSuiPlainText(zObj.id, c) }
+          { t:"🩺 1. 身體易弱部位＆五華五液日常自檢", b:"命盤最缺／偏弱（"+c.lowWx+" "+Math.round(c.share[c.lowWx]*100)+"%）：多顧「"+lowD.zang+lowD.fu+"、"+lowD.guan+"、"+lowD.ti+"」。\n🔍 五華・五液自檢："+lowLife2.huaYe+"\n命盤最旺易緊繃（"+c.highWx+" "+Math.round(c.share[c.highWx]*100)+"%）：留意"+highD.hurtHead.split("（")[0]+"（"+highD.hurtSyms.slice(0,3).join("、")+"）。" },
+          { t:"🧠 2. 情緒調理與舒壓法（五志・以情勝情）", b:"命盤中「"+c.highWx+"」較旺，壓力大時易偏向「"+highD.zhi+"」；專屬解法："+highD.cureHead+"（"+highD.cureRule.split("：")[0]+"）——"+highD.cureShort },
+          { t:"🥗 3. 飲食五味＆喜用「"+c.xiFirst+"★」避雷提醒", b:"飲食作息："+xiLife.diet+"\n⚠️ 避雷提醒："+xiLife.caution },
+          { t:"🧭 4. 適合坐向（五向・喜用神優先）＆開運小物", b:"喜用神「"+c.xiFirst+"★」坐向："+xiLife.seat+"\n生肖「屬"+zObj.name+"」坐向：宜"+zObj.seatGood+"（"+zObj.seatAvoid+"）。\n隨身好物："+xiLife.item },
+          { t:"🌤️ 5. 五季＆五氣順時養生＋空間能量", b:"得氣季節與氣候："+xiLife.season+"\n空間佈置："+xiLife.space },
+          { t:"🎼 6. 五音療癒・五常修心＆貴人生肖／干支", b:"🎵 五音療癒："+xiLife.music+"\n🪷 五常修心："+xiLife.virtue+"\n✨ 喜用同行參考："+xiLife.ally },
+          { t:"🐾 7. 五行喜用為主・生肖＆"+getActiveTaiSuiYears().map(function(y){return y.year+y.gz;}).join("／")+"太歲與流年提醒", b:"日常穿搭、飲食與坐向一律以五行喜用神「"+c.xiFirst+"（"+focusOut.mainName+"）」優先。\n生肖輔助（"+zObj.ico+"屬"+zObj.name+"）：易弱部位為"+zObj.weakMain+"。\n"+taiSuiPlainText(zObj.id, c) }
         ];
       }else{
+        var actLife = LIFE_GUIDE[activeKey];
         blocks = [
-          { t:"🩺 為什麼會不舒服？" + d.hurtHead, b:d.hurtDesc + "\n常見症狀：" + d.hurtSyms.join("、") + "。\n日常滋養：" + d.feedHead + "（" + d.feedRule.split("：")[0] + "）——" + d.feedDetail },
+          { t:"🩺 身體對應與五華五液自檢（" + d.hurtHead + "）", b:d.hurtDesc + "\n常見症狀：" + d.hurtSyms.join("、") + "。\n🔍 五華・五液自檢：" + actLife.huaYe + "\n日常滋養：" + d.feedHead + "（" + d.feedRule.split("：")[0] + "）——" + d.feedDetail },
+          { t:"🌤️ 五季五氣・五味・五音五常全方位調養", b:"五季五氣：" + actLife.season + "\n飲食五味：" + actLife.diet + "\n🎵 五音療癒：" + actLife.music + "\n🪷 五常修心：" + actLife.virtue },
           { t:"🐾 對應生肖易弱部位（" + zObj.ico + "屬" + zObj.name + "・" + zObj.zhi + "）＆ 坐向・太歲", b:"主顧部位：" + zObj.weakMain + "。\n適合坐向：宜" + zObj.seatGood + "（" + zObj.seatAvoid + "）。\n流年太歲：" + taiSuiPlainText(zObj.id) + "\n專屬穿搭公式：" + zObj.wearFormula }
         ];
       }
@@ -3313,7 +3323,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v34｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v35｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
@@ -3572,7 +3582,7 @@ renderXyResult();
 renderProfBanner();
 selectKey("wood", { keepInput:true });
 selectTableCol(5, { switchTab:false, scrollCol:false });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=34").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=35").catch(function(){}); }
 })();
 </script>
 </body>
