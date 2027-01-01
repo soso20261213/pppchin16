@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v31">
-<link rel="manifest" href="manifest.webmanifest?v=31">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=31">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=31">
+<meta name="app-version" content="v32">
+<link rel="manifest" href="manifest.webmanifest?v=32">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=32">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=32">
 <title>五行部位・喜用神・生肖太歲坐向穿搭</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -381,21 +381,41 @@ body{
 .emo-hurt{font-size:.88em;font-weight:800;color:#8f161b}
 .emo-say{font-size:.86em;color:#50463c;line-height:1.55}
 
-/* 13-Column Reference Table */
-.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line-strong);border-radius:12px;background:#fff}
-.ref-tbl{width:100%;min-width:700px;border-collapse:collapse;font-size:.94em;text-align:center}
-.ref-tbl th,.ref-tbl td{border:1px solid rgba(43,35,29,.22);padding:10px 7px;text-align:center;vertical-align:middle;white-space:nowrap}
-.ref-tbl thead th{background:#e5e1d8;color:#231e18;font-weight:900}
-.ref-tbl th:first-child,.ref-tbl td:first-child{position:sticky;left:0;z-index:2;font-weight:900;min-width:3.2em}
+/* 13-Column Reference Table：典雅東方礦物色票（首欄五行色塊＋內文淡雅底色，高對比易讀） */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line-strong);border-radius:14px;background:var(--card);box-shadow:0 4px 16px rgba(43,35,29,.06)}
+.ref-tbl{width:100%;min-width:720px;border-collapse:separate;border-spacing:0;font-size:.94em;text-align:center}
+.ref-tbl th,.ref-tbl td{border-bottom:1px solid rgba(110,92,68,.15);border-right:1px solid rgba(110,92,68,.09);padding:11px 9px;text-align:center;vertical-align:middle;white-space:nowrap}
+.ref-tbl th:last-child,.ref-tbl td:last-child{border-right:none}
+.ref-tbl tbody tr:last-child td{border-bottom:none}
+.ref-tbl thead th{background:linear-gradient(180deg,#25594c 0%,#1c463b 100%);color:#fdfaf3;font-weight:900;letter-spacing:.06em;border-bottom:2px solid #15362d;border-right-color:rgba(255,255,255,.12)}
+.ref-tbl th:first-child,.ref-tbl td:first-child{position:sticky;left:0;z-index:2;font-weight:900;min-width:3.5em;letter-spacing:.08em}
 .ref-tbl thead th:first-child{z-index:3}
-.ref-tbl tbody tr{cursor:pointer;transition:filter .12s}
-.ref-tbl tbody tr:hover{filter:brightness(1.06)}
-.ref-tbl tbody tr.sel td{outline:3px solid #1e4b40;outline-offset:-3px}
-.ref-tbl tr.r-wood td{background:#66a34a;color:#111;font-weight:700}
-.ref-tbl tr.r-fire td{background:#c61a14;color:#fff;font-weight:700}
-.ref-tbl tr.r-earth td{background:#bd8c08;color:#111;font-weight:700}
-.ref-tbl tr.r-metal td{background:#ffffff;color:#111;font-weight:700}
-.ref-tbl tr.r-water td{background:#181818;color:#fff;font-weight:700}
+.ref-tbl tbody td:first-child{box-shadow:2px 0 6px rgba(43,35,29,.10)}
+.ref-tbl tbody tr{cursor:pointer;transition:background-color .14s ease,filter .14s ease}
+.ref-tbl tbody tr:hover td:not(:first-child){filter:brightness(.965)}
+.ref-tbl tbody tr:hover td:first-child{filter:brightness(1.08)}
+.ref-tbl tbody tr.sel td{box-shadow:inset 0 2px 0 #1e4b40,inset 0 -2px 0 #1e4b40;font-weight:900}
+.ref-tbl tbody tr.sel td:first-child{box-shadow:inset 0 2px 0 #1e4b40,inset 0 -2px 0 #1e4b40,2px 0 6px rgba(43,35,29,.14)}
+/* 木：松竹青 */
+.ref-tbl tr.r-wood td{background:#f2f7f2;color:#1e3a28;font-weight:600}
+.ref-tbl tr.r-wood td:first-child{background:#2f6b47;color:#f6fbf7;border-right-color:rgba(255,255,255,.18)}
+.ref-tbl tr.r-wood.sel td:not(:first-child){background:#e4f1e6}
+/* 火：硃砂紅 */
+.ref-tbl tr.r-fire td{background:#fcf3f2;color:#4a1c1c;font-weight:600}
+.ref-tbl tr.r-fire td:first-child{background:#9e2a2b;color:#fff8f7;border-right-color:rgba(255,255,255,.18)}
+.ref-tbl tr.r-fire.sel td:not(:first-child){background:#f8e4e2}
+/* 土：琥珀赭 */
+.ref-tbl tr.r-earth td{background:#fbf6e9;color:#4a3510;font-weight:600}
+.ref-tbl tr.r-earth td:first-child{background:#a47119;color:#fffcf4;border-right-color:rgba(255,255,255,.18)}
+.ref-tbl tr.r-earth.sel td:not(:first-child){background:#f5ead0}
+/* 金：月白銀 */
+.ref-tbl tr.r-metal td{background:#f5f7f9;color:#26303c;font-weight:600}
+.ref-tbl tr.r-metal td:first-child{background:#5b6776;color:#f8fafc;border-right-color:rgba(255,255,255,.18)}
+.ref-tbl tr.r-metal.sel td:not(:first-child){background:#e8edf2}
+/* 水：玄墨藍 */
+.ref-tbl tr.r-water td{background:#eff3f8;color:#1a2736;font-weight:600}
+.ref-tbl tr.r-water td:first-child{background:#243447;color:#f2f6fa;border-right-color:rgba(255,255,255,.18)}
+.ref-tbl tr.r-water.sel td:not(:first-child){background:#dfe7f1}
 
 /* Outfit & Color Visual Guide */
 .color-strip{
@@ -715,9 +735,9 @@ body{
   <header class="hero">
     <div class="hero-left">
       <button type="button" class="mob-menu-btn" id="btnMobMenu" aria-label="開啟左側分類選單" aria-expanded="false" aria-controls="sideNav">☰</button>
-      <img class="hero-ic" src="icon-192.png?v=31" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=32" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v31</span></h1>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v32</span></h1>
         <p class="hero-sub" id="heroSub">左側切換：情緒消解・五行喜用神・生肖太歲・坐向穿搭</p>
       </div>
     </div>
@@ -1142,7 +1162,7 @@ body{
     </main>
   </div>
 
-  <footer class="foot">五行部位 v31｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考，僅供參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v32｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考，僅供參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 快捷檢視彈窗（人體該顧部位圖／喜用色全身穿搭，不跳離原閱讀畫面） -->
@@ -2857,7 +2877,7 @@ document.getElementById("btnNewXy").addEventListener("click", function(){
   xyName.focus();
 });
 document.getElementById("btnExportDb").addEventListener("click", function(){
-  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v31", profiles:profiles }, null, 2)], { type:"application/json" });
+  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v32", profiles:profiles }, null, 2)], { type:"application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "五行部位_喜用神紀錄.json";
@@ -3141,7 +3161,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v31｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v32｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
