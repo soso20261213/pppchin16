@@ -6,11 +6,11 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v29">
-<link rel="manifest" href="manifest.webmanifest?v=29">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=29">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=29">
-<title>五行部位・喜用神資料庫・生肖太歲坐向穿搭</title>
+<meta name="app-version" content="v30">
+<link rel="manifest" href="manifest.webmanifest?v=30">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=30">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=30">
+<title>五行部位・喜用神・生肖太歲坐向穿搭</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -715,10 +715,10 @@ body{
   <header class="hero">
     <div class="hero-left">
       <button type="button" class="mob-menu-btn" id="btnMobMenu" aria-label="開啟左側分類選單" aria-expanded="false" aria-controls="sideNav">☰</button>
-      <img class="hero-ic" src="icon-192.png?v=29" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=30" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v29</span></h1>
-        <p class="hero-sub" id="heroSub">左側切換分類：情緒消解・喜用神資料庫・生肖弱點與流年太歲提示・穿搭圖</p>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v30</span></h1>
+        <p class="hero-sub" id="heroSub">左側切換：情緒消解・五行喜用神・生肖太歲・坐向穿搭</p>
       </div>
     </div>
     <div class="hero-actions" style="display:flex;gap:7px;flex-wrap:wrap">
@@ -738,7 +738,7 @@ body{
       <nav class="side-list" id="subTabs" role="tablist" aria-label="切換功能類別">
         <button type="button" class="side-btn on" data-pane="pane-mood"><span class="sb-ico">💡</span><span>情緒消解＆速查</span></button>
         <button type="button" class="side-btn" data-pane="pane-visual"><span class="sb-ico">🎨</span><span>人體圖＋生剋星圖</span></button>
-        <button type="button" class="side-btn" data-pane="pane-xiyong"><span class="sb-ico">🔮</span><span>喜用神・12人庫</span></button>
+        <button type="button" class="side-btn" data-pane="pane-xiyong"><span class="sb-ico">🔮</span><span>五行喜用神</span></button>
         <button type="button" class="side-btn" data-pane="pane-outfit"><span class="sb-ico">👕</span><span>生肖太歲＆屬色穿搭</span></button>
         <button type="button" class="side-btn" data-pane="pane-why"><span class="sb-ico">🌱</span><span>木剋土原理＆兩行查</span></button>
         <button type="button" class="side-btn" data-pane="pane-remedy"><span class="sb-ico">🧠</span><span>情緒對治＆臟腑滋養</span></button>
@@ -972,17 +972,17 @@ body{
     </div>
   </section>
 
-  <!-- 頁籤 2：喜用神判定＆12人資料庫（帶入即跑全方面建議） -->
-  <section class="card tab-pane" id="pane-xiyong" aria-label="喜用神與12人資料庫">
+  <!-- 頁籤 2：五行喜用神 -->
+  <section class="card tab-pane" id="pane-xiyong" aria-label="五行喜用神">
     <div class="card-hd">
-      <h2>🔮 五行喜用神判定＆12 人資料庫（以五行為主→全方位建議）</h2>
+      <h2>🔮 五行喜用神</h2>
       <div class="xy-actions">
         <button type="button" class="btn" id="btnExportDb">📤 匯出備份</button>
         <button type="button" class="btn" id="btnImportDb">📥 匯入還原</button>
         <input type="file" id="importDbFile" accept=".json,application/json" style="display:none">
       </div>
     </div>
-    <p class="hint">輸入「國曆 年・月・日・時辰」，依<b>「五行根本」</b>（日主強弱扶抑＋五行偏旺／偏缺補偏救弊＋相生通關）自動判斷喜用神，直接對照五行比例一眼看懂；可存最多 <b>12 位親友資料</b>，帶入即產出穿搭、養生、情緒、飲食、坐向全方位建議。</p>
+    <p class="hint">輸入國曆生辰，快速看喜用五行與日常建議。</p>
 
     <div class="xy-form-box">
       <div class="xy-fields">
@@ -1026,15 +1026,15 @@ body{
         <label class="xy-chk"><input type="checkbox" id="xyLunarYear"> 改以「農曆正月初一」換年定生肖（未勾選則依立春交節，例：1967/2/5 勾選即屬馬）</label>
       </div>
       <div class="xy-actions">
-        <button type="button" class="btn btn-primary" id="btnCalcXy">🔮 立即算喜用神＋全方位建議</button>
-        <button type="button" class="btn" id="btnSaveXy">💾 存進 12 人資料庫</button>
+        <button type="button" class="btn btn-primary" id="btnCalcXy">🔮 計算喜用神</button>
+        <button type="button" class="btn" id="btnSaveXy">💾 儲存資料</button>
         <span class="xy-err" id="xyErr" aria-live="polite"></span>
       </div>
     </div>
 
     <div class="card-hd" style="margin-top:2px">
-      <h2>🗂️ 12 人個人資料庫（點一下立即帶入＋套用建議）</h2>
-      <span class="hint" id="dbCountHint" style="margin:0">已存 0 / 12 筆</span>
+      <h2>🗂️ 已存紀錄</h2>
+      <span class="hint" id="dbCountHint" style="margin:0">已存 0 筆</span>
     </div>
     <div class="slot-grid" id="slotGrid"></div>
 
@@ -1141,7 +1141,7 @@ body{
     </main>
   </div>
 
-  <footer class="foot">五行部位 v29｜傳統五行相生相剋、五行根本喜用神、十神流年提醒、流年太歲、12 生肖易弱部位與五色穿搭對照，僅供養生與命理參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v30｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考，僅供參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 快捷檢視彈窗（人體該顧部位圖／喜用色全身穿搭，不跳離原閱讀畫面） -->
@@ -2353,7 +2353,7 @@ function renderProfBanner(){
 }
 
 function renderSlotGrid(){
-  dbCountHint.textContent = "已存 " + profiles.length + " / " + MAX_SLOTS + " 筆";
+  dbCountHint.textContent = "已存 " + profiles.length + " 筆";
   var html = "";
   for(var i = 0; i < MAX_SLOTS; i++){
     var p = profiles[i];
@@ -2377,7 +2377,7 @@ function renderSlotGrid(){
 
 function renderXyResult(){
   if(!activeCalc){
-    xyResultArea.innerHTML = '<div class="empty-msg">👆 在上方輸入國曆年、月、日、時辰並按「🔮 立即算喜用神」，或點選上方 12 人資料庫中已存的卡片，立即產出 6 大面向全方位個人建議！</div>';
+    xyResultArea.innerHTML = '<div class="empty-msg">👆 輸入國曆生辰並按「🔮 計算喜用神」，或點選下方已存紀錄即可帶入查看。</div>';
     return;
   }
   var c = activeCalc;
@@ -2825,7 +2825,7 @@ document.getElementById("btnSaveXy").addEventListener("click", function(){
     return;
   }
   if(profiles.length >= MAX_SLOTS){
-    xyErr.textContent = "12 人資料庫已滿，請先點卡片右上角「×」刪除一筆再存。";
+    xyErr.textContent = "已存紀錄已達上限，請先點卡片右上角「×」刪除一筆再存。";
     return;
   }
   profiles.push(inp);
@@ -2833,10 +2833,10 @@ document.getElementById("btnSaveXy").addEventListener("click", function(){
   applyProfileCalc(res, profiles.length - 1);
 });
 document.getElementById("btnExportDb").addEventListener("click", function(){
-  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v29", profiles:profiles }, null, 2)], { type:"application/json" });
+  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v30", profiles:profiles }, null, 2)], { type:"application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "五行部位_12人喜用神資料庫.json";
+  a.download = "五行部位_喜用神紀錄.json";
   a.click();
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
 });
@@ -3117,7 +3117,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v29｜傳統五行相生相剋、五行根本喜用神、十神流年提醒、太歲與生活穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v30｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
