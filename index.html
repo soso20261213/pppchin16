@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v38">
-<link rel="manifest" href="manifest.webmanifest?v=38">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=38">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=38">
+<meta name="app-version" content="v39">
+<link rel="manifest" href="manifest.webmanifest?v=39">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=39">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=39">
 <title>五行部位・喜用神・生肖太歲坐向穿搭</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -770,14 +770,14 @@ body{
   <header class="hero">
     <div class="hero-left">
       <button type="button" class="mob-menu-btn" id="btnMobMenu" aria-label="開啟左側分類選單" aria-expanded="false" aria-controls="sideNav">☰</button>
-      <img class="hero-ic" src="icon-192.png?v=38" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=39" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v38</span></h1>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v39</span></h1>
         <p class="hero-sub" id="heroSub">左側切換：情緒消解・五行喜用神・生肖太歲・坐向穿搭</p>
       </div>
     </div>
     <div class="hero-actions" style="display:flex;gap:7px;flex-wrap:wrap">
-      <button type="button" class="btn" id="btnLongImg">🖼️ 匯出長圖（PNG）</button>
+      <button type="button" class="btn" id="btnLongImg">🖼️ 匯出圖檔</button>
       <button type="button" class="btn btn-primary" id="btnPrint">🖨️ 列印／存 PDF</button>
     </div>
   </header>
@@ -1218,7 +1218,7 @@ body{
     </main>
   </div>
 
-  <footer class="foot">五行部位 v38｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考，僅供參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v39｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考，僅供參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 快捷檢視彈窗（人體該顧部位圖／喜用色全身穿搭，不跳離原閱讀畫面） -->
@@ -1272,7 +1272,7 @@ body{
 <div class="img-modal" id="imgModal" role="dialog" aria-modal="true" aria-label="長圖檔預覽與下載">
   <div class="img-modal-box">
     <div class="img-modal-hd">
-      <h3 id="imgModalTitle">🖼️ 高畫質長圖預覽（PNG）</h3>
+      <h3 id="imgModalTitle">🖼️ 高畫質圖檔預覽</h3>
       <button type="button" class="pb-btn" id="btnCloseImgModal">✕ 關閉</button>
     </div>
     <div class="img-modal-bd">
@@ -1281,8 +1281,8 @@ body{
     <div class="img-modal-ft">
       <span class="img-modal-tip">🔒 預設已自動隱藏出生日期、時辰與四柱八字，安心列印或傳給親友</span>
       <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
-        <button type="button" class="btn" id="btnPrintLongImg">🖨️ 列印此長圖／存 PDF</button>
-        <a class="btn btn-primary" id="btnDownloadLongImg" download="五行部位_長圖.png" href="#" style="text-decoration:none">⬇️ 下載長圖 PNG</a>
+        <button type="button" class="btn" id="btnPrintLongImg">🖨️ 列印此圖檔／存 PDF</button>
+        <a class="btn btn-primary" id="btnDownloadLongImg" download="五行部位_長圖.png" href="#" style="text-decoration:none">⬇️ 下載圖檔</a>
       </div>
     </div>
   </div>
@@ -2469,7 +2469,7 @@ function renderProfBanner(){
     '<div class="prof-banner-btns">'+
       '<button type="button" class="pb-btn" data-go-pane="pane-xiyong">📋 看全方位建議</button>'+
       '<button type="button" class="pb-btn" id="pbWearXi">👕 看喜用穿搭</button>'+
-      '<button type="button" class="pb-btn" data-export-img="1">🖼️ 匯出長圖</button>'+
+      '<button type="button" class="pb-btn" data-export-img="1">🖼️ 匯出圖檔</button>'+
       '<button type="button" class="pb-btn" id="pbClearProf">✕ 取消帶入</button>'+
     '</div>';
 }
@@ -2659,7 +2659,7 @@ function renderXyResult(){
         '</div>'+
         '<ul class="xy-why-list">'+c.reasons.map(function(r){return '<li>'+esc(r)+'</li>';}).join("")+'</ul>'+
         '<div class="z-actions" style="justify-content:flex-end;padding-top:4px">'+
-          '<button type="button" class="btn" data-export-img="1">🖼️ 匯出這份長圖（PNG）</button>'+
+          '<button type="button" class="btn" data-export-img="1">🖼️ 匯出這份圖檔</button>'+
           '<button type="button" class="btn btn-primary" id="btnPrintXy">🖨️ 列印／存 PDF</button>'+
         '</div>'+
       '</div>'+
@@ -3100,7 +3100,7 @@ document.getElementById("btnNewXy").addEventListener("click", function(){
   xyName.focus();
 });
 document.getElementById("btnExportDb").addEventListener("click", function(){
-  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v38", profiles:profiles }, null, 2)], { type:"application/json" });
+  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v39", profiles:profiles }, null, 2)], { type:"application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "五行部位_喜用神紀錄.json";
@@ -3397,7 +3397,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v38｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v39｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
@@ -3416,7 +3416,7 @@ function exportLongImage(){
 
     var dataUrl = canvas.toDataURL("image/png");
     var fileLabel = c ? (c.safeName.replace(/[\\/:*?"<>|]/g, "") + "_喜用神長圖.png") : ("五行部位_" + DATA[activeKey].name + "行穿搭長圖.png");
-    imgModalTitle.textContent = "🖼️ " + fileLabel.replace(".png", "") + "（高畫質長圖 PNG）";
+    imgModalTitle.textContent = "🖼️ " + fileLabel.replace(".png", "") + "（高畫質圖檔）";
     longImgPreview.src = dataUrl;
     btnDownloadLongImg.href = dataUrl;
     btnDownloadLongImg.download = fileLabel;
@@ -3664,7 +3664,7 @@ renderXyResult();
 renderProfBanner();
 selectKey("wood", { keepInput:true });
 selectTableCol(5, { switchTab:false, scrollCol:false });
-if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=38").catch(function(){}); }
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js?v=39").catch(function(){}); }
 })();
 </script>
 </body>
