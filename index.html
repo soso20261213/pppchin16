@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1e4b40">
-<meta name="app-version" content="v32">
-<link rel="manifest" href="manifest.webmanifest?v=32">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=32">
-<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=32">
+<meta name="app-version" content="v33">
+<link rel="manifest" href="manifest.webmanifest?v=33">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=33">
+<link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png?v=33">
 <title>五行部位・喜用神・生肖太歲坐向穿搭</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -383,7 +383,7 @@ body{
 
 /* 13-Column Reference Table：典雅東方礦物色票（首欄五行色塊＋內文淡雅底色，高對比易讀） */
 .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line-strong);border-radius:14px;background:var(--card);box-shadow:0 4px 16px rgba(43,35,29,.06)}
-.ref-tbl{width:100%;min-width:720px;border-collapse:separate;border-spacing:0;font-size:.94em;text-align:center}
+.ref-tbl{width:100%;min-width:960px;border-collapse:separate;border-spacing:0;font-size:.94em;text-align:center}
 .ref-tbl th,.ref-tbl td{border-bottom:1px solid rgba(110,92,68,.15);border-right:1px solid rgba(110,92,68,.09);padding:11px 9px;text-align:center;vertical-align:middle;white-space:nowrap}
 .ref-tbl th:last-child,.ref-tbl td:last-child{border-right:none}
 .ref-tbl tbody tr:last-child td{border-bottom:none}
@@ -735,9 +735,9 @@ body{
   <header class="hero">
     <div class="hero-left">
       <button type="button" class="mob-menu-btn" id="btnMobMenu" aria-label="開啟左側分類選單" aria-expanded="false" aria-controls="sideNav">☰</button>
-      <img class="hero-ic" src="icon-192.png?v=32" alt="五行部位">
+      <img class="hero-ic" src="icon-192.png?v=33" alt="五行部位">
       <div>
-        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v32</span></h1>
+        <h1 class="hero-title"><span class="g">五行</span><span class="r">部位</span><span class="ver-pill">v33</span></h1>
         <p class="hero-sub" id="heroSub">左側切換：情緒消解・五行喜用神・生肖太歲・坐向穿搭</p>
       </div>
     </div>
@@ -762,7 +762,7 @@ body{
         <button type="button" class="side-btn" data-pane="pane-outfit"><span class="sb-ico">👕</span><span>生肖太歲＆屬色穿搭</span></button>
         <button type="button" class="side-btn" data-pane="pane-why"><span class="sb-ico">🌱</span><span>木剋土原理＆兩行查</span></button>
         <button type="button" class="side-btn" data-pane="pane-remedy"><span class="sb-ico">🧠</span><span>情緒對治＆臟腑滋養</span></button>
-        <button type="button" class="side-btn" data-pane="pane-table"><span class="sb-ico">📊</span><span>13 欄五行核對總表</span></button>
+        <button type="button" class="side-btn" data-pane="pane-table"><span class="sb-ico">📊</span><span>17 欄五行核對總表</span></button>
       </nav>
       <div class="side-sep"></div>
       <div class="side-lbl"><span>⚡ 五行快選</span></div>
@@ -1137,32 +1137,32 @@ body{
     <div class="emo-grid" id="emoGrid"></div>
   </section>
 
-  <!-- 頁籤 4：13 欄核對總表 -->
-  <section class="card tab-pane" id="pane-table" aria-label="五行13欄核對總表">
+  <!-- 頁籤 4：17 欄核對總表 -->
+  <section class="card tab-pane" id="pane-table" aria-label="五行17欄核對總表">
     <div class="card-hd">
-      <h2>📊 五行對應總表（13 欄核對表・點任一列切換上方消解指引）</h2>
+      <h2>📊 五行對應總表（17 欄完整核對表・點任一列切換上方消解指引）</h2>
     </div>
-    <p class="hint">手機可左右滑動核對完整 13 欄，最左欄「五行」固定不動。</p>
+    <p class="hint">已補齊傳統《黃帝內經》五華、五液、五音、五常，手機與窄螢幕可左右滑動核對完整 17 欄，最左欄「五行」固定不動。</p>
     <div class="tbl-wrap">
       <table class="ref-tbl" id="refTbl">
         <thead>
-          <tr><th>五行</th><th>五向</th><th>五味</th><th>五色</th><th>五氣</th><th>五季</th><th>五臟</th><th>五腑</th><th>五官</th><th>五體</th><th>五志</th><th>生肖</th><th>干支</th></tr>
+          <tr><th>五行</th><th>五向</th><th>五味</th><th>五色</th><th>五氣</th><th>五季</th><th>五臟</th><th>五腑</th><th>五官</th><th>五體</th><th>五華</th><th>五液</th><th>五志</th><th>五音</th><th>五常</th><th>生肖</th><th>干支</th></tr>
         </thead>
         <tbody>
-          <tr class="r-wood sel" data-pick="wood"><td>木</td><td>東</td><td>酸</td><td>青（綠）</td><td>風</td><td>春</td><td>肝</td><td>膽</td><td>目</td><td>筋</td><td>怒</td><td>虎兔</td><td>甲乙</td></tr>
-          <tr class="r-fire" data-pick="fire"><td>火</td><td>南</td><td>苦</td><td>紅（紫粉橘）</td><td>熱</td><td>夏</td><td>心</td><td>小腸</td><td>舌</td><td>脈</td><td>喜</td><td>蛇馬</td><td>丙丁</td></tr>
-          <tr class="r-earth" data-pick="earth"><td>土</td><td>中央</td><td>甘</td><td>黃（棕卡其）</td><td>濕</td><td>長夏</td><td>脾</td><td>胃</td><td>口</td><td>肉</td><td>思</td><td>牛龍羊狗</td><td>戊己</td></tr>
-          <tr class="r-metal" data-pick="metal"><td>金</td><td>西</td><td>辛</td><td>白（金銀灰）</td><td>燥</td><td>秋</td><td>肺</td><td>大腸</td><td>鼻</td><td>皮毛</td><td>悲</td><td>猴雞</td><td>庚辛</td></tr>
-          <tr class="r-water" data-pick="water"><td>水</td><td>北</td><td>鹹</td><td>黑（深藍）</td><td>寒</td><td>冬</td><td>腎</td><td>膀胱</td><td>耳</td><td>骨</td><td>恐</td><td>豬鼠</td><td>壬癸</td></tr>
+          <tr class="r-wood sel" data-pick="wood"><td>木</td><td>東</td><td>酸</td><td>青（綠）</td><td>風</td><td>春</td><td>肝</td><td>膽</td><td>目</td><td>筋</td><td>爪</td><td>淚</td><td>怒</td><td>角</td><td>仁</td><td>虎兔</td><td>甲乙</td></tr>
+          <tr class="r-fire" data-pick="fire"><td>火</td><td>南</td><td>苦</td><td>紅（紫粉橘）</td><td>熱</td><td>夏</td><td>心</td><td>小腸</td><td>舌</td><td>脈</td><td>面</td><td>汗</td><td>喜</td><td>徵</td><td>禮</td><td>蛇馬</td><td>丙丁</td></tr>
+          <tr class="r-earth" data-pick="earth"><td>土</td><td>中央</td><td>甘</td><td>黃（棕卡其）</td><td>濕</td><td>長夏</td><td>脾</td><td>胃</td><td>口</td><td>肉</td><td>唇</td><td>涎</td><td>思</td><td>宮</td><td>信</td><td>牛龍羊狗</td><td>戊己</td></tr>
+          <tr class="r-metal" data-pick="metal"><td>金</td><td>西</td><td>辛</td><td>白（金銀灰）</td><td>燥</td><td>秋</td><td>肺</td><td>大腸</td><td>鼻</td><td>皮毛</td><td>毛</td><td>涕</td><td>悲</td><td>商</td><td>義</td><td>猴雞</td><td>庚辛</td></tr>
+          <tr class="r-water" data-pick="water"><td>水</td><td>北</td><td>鹹</td><td>黑（深藍）</td><td>寒</td><td>冬</td><td>腎</td><td>膀胱</td><td>耳</td><td>骨</td><td>髮</td><td>唾</td><td>恐</td><td>羽</td><td>智</td><td>豬鼠</td><td>壬癸</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="hint" style="margin:8px 0 0">※ 五體依傳統《黃帝內經》正確對應校正：肝主筋（木）、心主脈（火）、脾主肉（土）、肺主皮毛（金）、腎主骨（水）。五色延伸穿搭色系可切換至左側「👕 生肖弱點＆屬色穿搭」檢視。</p>
+    <p class="hint" style="margin:8px 0 0">※ 依傳統《黃帝內經》與五行對應校正：五體（筋、脈、肉、皮毛、骨）、五華（其華在爪、面、唇、毛、髮）、五液（淚、汗、涎、涕、唾）、五音（角、徵、宮、商、羽）、五常（仁、禮、信、義、智）。五色延伸穿搭色系可切換至左側「👕 生肖弱點＆屬色穿搭」檢視。</p>
   </section>
     </main>
   </div>
 
-  <footer class="foot">五行部位 v32｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考，僅供參考；身體不適請以專業醫師診斷為準。</footer>
+  <footer class="foot">五行部位 v33｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考，僅供參考；身體不適請以專業醫師診斷為準。</footer>
 </div>
 
 <!-- 快捷檢視彈窗（人體該顧部位圖／喜用色全身穿搭，不跳離原閱讀畫面） -->
@@ -1259,7 +1259,7 @@ var DATA = {
     feedHead:"滋水涵木（補腎水來養肝木）",
     feedRule:"水生木：腎屬水為母；肝屬木為子",
     feedDetail:"腎精充足、睡眠夠，肝血才不會乾枯，眼睛較不乾澀、平常也比較不容易動怒。",
-    meta:"方位：東｜味：酸｜色：青綠｜季：春｜氣：風｜生肖：虎、兔｜天干：甲、乙",
+    meta:"方位：東｜味：酸｜色：青綠｜季：春｜氣：風｜華：爪｜液：淚｜音：角｜常：仁｜生肖：虎、兔｜天干：甲、乙",
     whyKeTitle:"金為什麼剋木？",
     whyKeShort:"金屬斧頭與剪刀能砍伐、修剪過旺的樹木枝葉。",
     whyKeDetail:"就像樹枝長太狂需要金屬剪刀修剪，肝火過旺暴怒時，用屬「金」的收斂宣洩（大哭、深呼吸）就能把怒氣修平冷靜。",
@@ -1267,7 +1267,7 @@ var DATA = {
     whyShengTitle:"水為什麼生木？",
     whyShengShort:"雨水澆灌土壤，樹木喝飽水分才能抽芽茁壯。",
     whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="水生木：雨水澆灌樹木"><rect width="220" height="118" fill="#eef6f2"/><rect x="0" y="92" width="220" height="26" fill="#dfd2bc"/><path d="M58 22 Q58 38 48 38 Q38 38 38 22 Q48 8 58 22 Z" fill="#2c3e50"/><path d="M84 36 Q84 48 76 48 Q68 48 68 36 Q76 24 84 36 Z" fill="#3b5978"/><path d="M86 58 Q106 58 118 66" fill="none" stroke="#2e7d52" stroke-width="2.4" stroke-dasharray="4 2"/><rect x="140" y="50" width="14" height="44" rx="3" fill="#7c5333"/><circle cx="147" cy="38" r="22" fill="#52943e"/><circle cx="133" cy="46" r="14" fill="#63a84d"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">雨水潤木：腎精充足養肝氣</text></svg>',
-    keys:"木 東 酸 青 綠 綠色 青綠 墨綠 鼠尾草綠 薄荷綠 橄欖綠 森林綠 翡翠綠 抹茶綠 穿搭 衣服 顏色 配色 風 春 肝 膽 目 眼 眼睛 視力 筋 筋膜 指甲 肩頸 抽筋 怒 生氣 火大 發怒 暴怒 煩躁 脾氣 胸悶 鬱結 血壓 虎 兔 甲 乙 哭 大哭 悲勝怒 金剋木 水生木 滋水涵木 養肝"
+    keys:"木 東 酸 青 綠 綠色 青綠 墨綠 鼠尾草綠 薄荷綠 橄欖綠 森林綠 翡翠綠 抹茶綠 穿搭 衣服 顏色 配色 風 春 肝 膽 目 眼 眼睛 視力 筋 筋膜 指甲 爪 五華 淚 眼淚 五液 怒 生氣 火大 發怒 暴怒 煩躁 脾氣 胸悶 鬱結 血壓 角 五音 仁 五常 虎 兔 甲 乙 哭 大哭 悲勝怒 金剋木 水生木 滋水涵木 養肝"
   },
   fire:{
     key:"fire", name:"火", moodTitle:"太亢奮睡不著 → 傷的是「心（火）」", badge:"用「冷靜敬畏（水）」來穩心神",
@@ -1290,7 +1290,7 @@ var DATA = {
     feedHead:"疏肝養心（木火通明・順肝氣助心血）",
     feedRule:"木生火：肝屬木為母；心屬火為子",
     feedDetail:"肝負責藏血與疏通氣機，像幫心臟備好燃料；肝血充足、心情舒展，心臟循環與睡眠就穩。",
-    meta:"方位：南｜味：苦｜色：紅｜季：夏｜氣：熱｜生肖：蛇、馬｜天干：丙、丁",
+    meta:"方位：南｜味：苦｜色：紅｜季：夏｜氣：熱｜華：面｜液：汗｜音：徵｜常：禮｜生肖：蛇、馬｜天干：丙、丁",
     whyKeTitle:"水為什麼剋火？",
     whyKeShort:"清水澆在熊熊烈火上，能立刻降溫、熄滅過旺火勢。",
     whyKeDetail:"就像滾燙火焰遇水立刻降溫，當心神太嗨亢奮、睡不著（火過旺）時，用屬「水」的冷靜敬畏與沉澱，就能讓浮躁心火平靜下來。",
@@ -1298,7 +1298,7 @@ var DATA = {
     whyShengTitle:"木為什麼生火？",
     whyShengShort:"乾燥木柴燃燒生火，木頭是火焰持續發亮的燃料。",
     whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="木生火：木柴燃燒生火"><rect width="220" height="118" fill="#fdf5ee"/><rect x="0" y="92" width="220" height="26" fill="#e5d6c0"/><rect x="66" y="76" width="88" height="12" rx="5" fill="#7c5333" transform="rotate(-10 110 82)"/><rect x="66" y="76" width="88" height="12" rx="5" fill="#5e3d23" transform="rotate(10 110 82)"/><path d="M110 22 C130 42 136 62 122 76 C114 82 104 82 98 76 C84 62 92 40 102 34 C100 44 106 44 110 22 Z" fill="#c62828"/><path d="M110 46 C119 56 121 68 113 74 C108 77 102 74 101 66 C100 58 106 52 110 46 Z" fill="#fbbf24"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">木柴生火：肝氣順暢助心血</text></svg>',
-    keys:"火 南 苦 紅 紅色 正紅 酒紅 磚紅 珊瑚粉 粉紅 粉色 橘紅 橘色 紫色 紫紅 薰衣草紫 桃紅 穿搭 衣服 顏色 配色 熱 夏 心 心臟 小腸 舌 舌頭 口破 脈 血脈 血管 循環 喜 開心 亢奮 興奮 大喜 激動 心悸 失眠 睡不著 心神不寧 蛇 馬 丙 丁 恐勝喜 水剋火 木生火 養心 疏肝養心"
+    keys:"火 南 苦 紅 紅色 正紅 酒紅 磚紅 珊瑚粉 粉紅 粉色 橘紅 橘色 紫色 紫紅 薰衣草紫 桃紅 穿搭 衣服 顏色 配色 熱 夏 心 心臟 小腸 舌 舌頭 口破 脈 血脈 血管 循環 面 面色 臉色 五華 汗 流汗 出汗 五液 喜 開心 亢奮 興奮 大喜 激動 心悸 失眠 睡不著 心神不寧 徵 五音 禮 五常 蛇 馬 丙 丁 恐勝喜 水剋火 木生火 養心 疏肝養心"
   },
   earth:{
     key:"earth", name:"土", moodTitle:"想太多焦慮 → 傷的是「脾胃（土）」", badge:"用「行動果斷（木）」破開鑽牛角尖",
@@ -1321,7 +1321,7 @@ var DATA = {
     feedHead:"暖心健脾（補火生土・心情暖腸胃順）",
     feedRule:"火生土：心屬火為母；脾胃屬土為子",
     feedDetail:"吃飯時保持輕鬆好心情、身體暖起來，就像爐火溫熱脾胃，消化吸收自然順暢。",
-    meta:"方位：中央｜味：甘（甜）｜色：黃｜季：長夏｜氣：濕｜生肖：牛、龍、羊、狗｜天干：戊、己",
+    meta:"方位：中央｜味：甘（甜）｜色：黃｜季：長夏｜氣：濕｜華：唇｜液：涎｜音：宮｜常：信｜生肖：牛、龍、羊、狗｜天干：戊、己",
     whyKeTitle:"木為什麼剋土？",
     whyKeShort:"樹根深深扎進土裡、破開板結硬土並吸收土壤養分！",
     whyKeDetail:"泥土太硬板結時，只有樹根能鑽進去「鬆土破土」。想太多鑽牛角尖（土鬱板結）時，用屬「木」的舒展與果斷行動（運動流汗、說出想法），就能把打結的思緒一舉破開！",
@@ -1329,7 +1329,7 @@ var DATA = {
     whyShengTitle:"火為什麼生土？",
     whyShengShort:"烈火燒盡草木化成溫暖灰燼，滋養肥沃泥土。",
     whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="火生土：火焰化灰成土"><rect width="220" height="118" fill="#fdf6eb"/><path d="M58 24 C74 42 78 58 66 72 C58 78 46 76 42 68 C34 54 44 38 50 32 C48 42 54 42 58 24 Z" fill="#c62828"/><path d="M84 58 L114 58" stroke="#2e7d52" stroke-width="2.5" stroke-dasharray="4 2"/><path d="M112 90 Q152 44 196 90 Z" fill="#c48e0c"/><path d="M126 90 Q154 62 184 90 Z" fill="#d9a520"/><rect x="0" y="90" width="220" height="28" fill="#eadcc4"/><text x="110" y="109" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">火化灰成土：心陽溫暖助脾胃</text></svg>',
-    keys:"土 中央 甘 甜 黃 黃色 鵝黃 芥末黃 卡其 卡其色 駝色 奶茶 奶茶色 杏色 焦糖 棕色 咖啡 咖啡色 大地色 米黃 穿搭 衣服 顏色 配色 濕 長夏 脾 胃 腸胃 消化 脹氣 胃痛 胃口 口 嘴 嘴唇 肉 肌肉 四肢 水腫 疲倦 思 思慮 焦慮 操心 多慮 鑽牛角尖 想太多 牛 龍 羊 狗 戊 己 怒勝思 木剋土 為什麼木剋土 樹根 火生土 健脾 暖胃"
+    keys:"土 中央 甘 甜 黃 黃色 鵝黃 芥末黃 卡其 卡其色 駝色 奶茶 奶茶色 杏色 焦糖 棕色 咖啡 咖啡色 大地色 米黃 穿搭 衣服 顏色 配色 濕 長夏 脾 胃 腸胃 消化 脹氣 胃痛 胃口 口 嘴 嘴唇 唇 五華 涎 口水 流口水 五液 肉 肌肉 四肢 水腫 疲倦 思 思慮 焦慮 操心 多慮 鑽牛角尖 想太多 宮 五音 信 五常 牛 龍 羊 狗 戊 己 怒勝思 木剋土 為什麼木剋土 樹根 火生土 健脾 暖胃"
   },
   metal:{
     key:"metal", name:"金", moodTitle:"難過悲傷低落 → 傷的是「肺（金）」", badge:"用「喜悅溫暖（火）」化開憂傷",
@@ -1352,7 +1352,7 @@ var DATA = {
     feedHead:"培土生金（顧好脾胃就是最好的養肺法）",
     feedRule:"土生金：脾胃屬土為母；肺屬金為子",
     feedDetail:"脾胃吸收的營養是肺氣的直接補給；少喝冰飲、三餐溫熱顧好腸胃，鼻過敏與氣管都會跟著強健。",
-    meta:"方位：西｜味：辛｜色：白｜季：秋｜氣：燥｜生肖：猴、雞｜天干：庚、辛",
+    meta:"方位：西｜味：辛｜色：白｜季：秋｜氣：燥｜華：毛｜液：涕｜音：商｜常：義｜生肖：猴、雞｜天干：庚、辛",
     whyKeTitle:"火為什麼剋金？",
     whyKeShort:"高溫烈火能把冰冷堅硬的金屬燒紅、熔化並重新塑形。",
     whyKeDetail:"金屬又冷又硬，但遇到熊熊爐火就會軟化流動。心情陷入悲傷低落、胸口悶硬（金鬱）時，用屬「火」的陽光、笑聲與溫暖陪伴就能化開憂鬱。",
@@ -1360,7 +1360,7 @@ var DATA = {
     whyShengTitle:"土為什麼生金？",
     whyShengShort:"金屬礦石埋藏在山川大地之中，從厚實泥土孕育而出。",
     whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="土生金：大地孕育礦石"><rect width="220" height="118" fill="#f8f4ea"/><path d="M22 92 L92 26 L150 92 Z" fill="#c48e0c"/><path d="M94 92 L152 38 L206 92 Z" fill="#a87708"/><polygon points="94,76 110,58 128,74 112,88" fill="#ffffff" stroke="#596573" stroke-width="2.2"/><polygon points="134,82 146,70 158,82 146,90" fill="#f1f5f9" stroke="#596573" stroke-width="1.8"/><rect x="0" y="92" width="220" height="26" fill="#e5d7be"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">土藏金礦：脾胃強健養肺氣</text></svg>',
-    keys:"金 西 辛 辣 白 白色 純白 米白 乳白 珍珠白 銀色 銀灰 淺灰 灰色 香檳金 金色 金屬 穿搭 衣服 顏色 配色 燥 秋 肺 氣管 呼吸 咳嗽 乾咳 氣短 大腸 便秘 排便 鼻 鼻子 過敏 鼻塞 皮毛 皮膚 乾燥 毛髮 悲 悲傷 難過 憂鬱 低落 委屈 嘆氣 哭 猴 雞 庚 辛 喜勝悲 火剋金 土生金 培土生金 養肺"
+    keys:"金 西 辛 辣 白 白色 純白 米白 乳白 珍珠白 銀色 銀灰 淺灰 灰色 香檳金 金色 金屬 穿搭 衣服 顏色 配色 燥 秋 肺 氣管 呼吸 咳嗽 乾咳 氣短 大腸 便秘 排便 鼻 鼻子 過敏 鼻塞 皮毛 皮膚 乾燥 毛 毫毛 五華 涕 鼻涕 流鼻水 五液 悲 悲傷 難過 憂鬱 低落 委屈 嘆氣 哭 商 五音 義 五常 猴 雞 庚 辛 喜勝悲 火剋金 土生金 培土生金 養肺"
   },
   water:{
     key:"water", name:"水", moodTitle:"害怕緊張慌張 → 傷的是「腎（水）」", badge:"用「理性思考（土）」築堤止慌",
@@ -1383,7 +1383,7 @@ var DATA = {
     feedHead:"金水相生（潤肺氣往下滋補腎水）",
     feedRule:"金生水：肺屬金為母；腎屬水為子",
     feedDetail:"肺像天上雲氣，把呼吸的清氣與津液往下送進腎；多深呼吸、多喝溫水潤肺，腎氣與體力才飽滿。",
-    meta:"方位：北｜味：鹹｜色：黑｜季：冬｜氣：寒｜生肖：豬、鼠｜天干：壬、癸",
+    meta:"方位：北｜味：鹹｜色：黑｜季：冬｜氣：寒｜華：髮｜液：唾｜音：羽｜常：智｜生肖：豬、鼠｜天干：壬、癸",
     whyKeTitle:"土為什麼剋水？",
     whyKeShort:"厚實泥土能築起堤防與水壩，擋住氾濫奔流的洪水！",
     whyKeDetail:"洪水到處亂流時，堆起土石堤防就能把水擋住、引導歸位。感到恐懼驚慌（水亂流）時，用屬「土」的理性思考（寫下事實與步驟）築好堤防，恐懼立刻安定。",
@@ -1391,7 +1391,7 @@ var DATA = {
     whyShengTitle:"金為什麼生水？",
     whyShengShort:"冰涼金屬表面能凝結清晨露水，受熱也能化作液態流泉。",
     whyShengSvg:'<svg viewBox="0 0 220 118" role="img" aria-label="金生水：金屬凝露成水"><rect width="220" height="118" fill="#f3f5f8"/><rect x="44" y="28" width="52" height="36" rx="8" fill="#ffffff" stroke="#596573" stroke-width="2.4"/><path d="M100 46 L128 46" stroke="#2e7d52" stroke-width="2.4" stroke-dasharray="4 2"/><path d="M156 26 Q174 52 156 66 Q138 52 156 26 Z" fill="#232327"/><path d="M132 62 Q142 76 132 84 Q122 76 132 62 Z" fill="#3a4556"/><rect x="0" y="92" width="220" height="26" fill="#e4dccb"/><text x="110" y="110" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e4b40">金凝水露：肺氣充足生腎水</text></svg>',
-    keys:"水 北 鹹 黑 黑色 純黑 炭黑 深藍 藏青 藏青色 靛藍 牛仔藍 霧霾藍 藍色 灰藍 穿搭 衣服 顏色 配色 寒 冬 腎 腎臟 膀胱 泌尿 頻尿 水腫 耳 耳朵 聽力 耳鳴 骨 骨骼 牙齒 腰痠 掉髮 畏冷 恐 恐懼 害怕 驚嚇 緊張 慌張 豬 鼠 壬 癸 思勝恐 土剋水 金生水 金水相生 養腎"
+    keys:"水 北 鹹 黑 黑色 純黑 炭黑 深藍 藏青 藏青色 靛藍 牛仔藍 霧霾藍 藍色 灰藍 穿搭 衣服 顏色 配色 寒 冬 腎 腎臟 膀胱 泌尿 頻尿 水腫 耳 耳朵 聽力 耳鳴 骨 骨骼 牙齒 腰痠 髮 頭髮 掉髮 五華 唾 唾液 五液 畏冷 恐 恐懼 害怕 驚嚇 緊張 慌張 羽 五音 智 五常 豬 鼠 壬 癸 思勝恐 土剋水 金生水 金水相生 養腎"
   }
 };
 
@@ -2877,7 +2877,7 @@ document.getElementById("btnNewXy").addEventListener("click", function(){
   xyName.focus();
 });
 document.getElementById("btnExportDb").addEventListener("click", function(){
-  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v32", profiles:profiles }, null, 2)], { type:"application/json" });
+  var blob = new Blob([JSON.stringify({ app:"pppchin16", version:"v33", profiles:profiles }, null, 2)], { type:"application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "五行部位_喜用神紀錄.json";
@@ -3161,7 +3161,7 @@ function exportLongImage(){
         ctx.fillStyle = "#7a6e60";
         ctx.font = "700 18px " + FONT;
         ctx.textAlign = "center";
-        ctx.fillText("五行部位 v32｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
+        ctx.fillText("五行部位 v33｜傳統五行相生相剋、喜用神、流年太歲與穿搭參考（身體不適請以專業醫師診斷為準）", W / 2, y + 18);
         ctx.textAlign = "left";
       }
       return y + 42;
